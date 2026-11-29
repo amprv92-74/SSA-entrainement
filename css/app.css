@@ -1,4 +1,4 @@
-/* Application SSA · univers sombre, cartes vives, scènes voxel. Texte en Atkinson Hyperlegible. */
+/* Application SSA · univers sombre, cartes vives, scènes voxel. Texte en Nunito (arrondie, lisible). */
 :root{
   color-scheme:dark;
   --app:#0B1222; --surface:#151F36; --surface-2:#1E2A45; --line:#2B3858;
@@ -7,8 +7,8 @@
   --coral:#D9604E; --water:#4F86C9;
   --ok:#5CCB93; --ok-bg:#163326; --warn:#E9C46A; --warn-bg:#352B13; --ko:#F08A80; --ko-bg:#3A1E1C;
   --paper:#FFFFFF; --ink:#10162A; --ink-2:#3A4257;
-  --font:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --pixel:"Silkscreen","Courier New",monospace;
+  --font:"Nunito",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --pixel:"Nunito",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --nav-h:64px;
 }
 html[data-texte="grand"]{font-size:112.5%}
@@ -257,3 +257,17 @@ html[data-mouvement="reduit"] *{animation:none!important;transition:none!importa
 .deroule .pt{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--surface-2)}
 .deroule .fait .pt{background:var(--ok-bg);color:var(--ok)}.deroule .prochaine{border-color:var(--gold)}.deroule .prochaine .pt{background:var(--gold);color:var(--gold-ink)}
 .deroule .a-venir{opacity:.75}
+/* v0.7 · dossiers par date d'intervention, en-tête de séance avec l'icône du bloc */
+.ligne-exam{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.ligne-exam small{display:block;color:var(--muted)}.ligne-exam b{display:block}
+.dossiers{display:flex;flex-direction:column;gap:10px}
+.dossier{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit}
+.dossier .dic{width:52px;height:52px;flex:none;border-radius:16px;background:var(--surface-2);display:grid;place-items:center}.dossier .dic svg{width:44px;height:44px}
+.dossier .dtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dossier small{color:var(--muted)}.dossier b{font-size:1.05rem;line-height:1.25}
+.dossier em{font-style:normal;font-size:.8rem;color:var(--gold)}.dossier .go{font-size:1.4rem;color:var(--muted)}
+.dossier.prochaine{border-color:var(--gold);background:var(--surface-2)}.dossier.a-venir{opacity:.75}
+.seance-tete{display:flex;gap:14px;align-items:center;padding:16px;border-radius:22px;background:var(--surface);border:1px solid var(--gold)}
+.seance-tete .sic{width:78px;height:78px;flex:none;border-radius:50%;background:var(--surface-2);display:grid;place-items:center}.seance-tete .sic svg{width:64px;height:64px}
+.seance-tete small{color:var(--gold);font-weight:700}.seance-tete h1{margin:2px 0 4px;font-size:1.35rem;line-height:1.2}.seance-tete p{margin:0;color:var(--muted)}
+.bloc-s{display:flex;flex-direction:column;gap:8px}
+.vu{margin:0;padding:12px 16px 12px 34px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}

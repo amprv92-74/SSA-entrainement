@@ -1,6 +1,6 @@
 // Outil BC6-M13 « Compose ton petit-déj · Calcule ta dépense » (6.3 Hygiène de vie et préparation physique).
 // Trois onglets : un guide progressif (calorie → étiquette → saisie → jauge → MET → comparaison), la composition du petit-déjeuner
-// (kcal, glucides, protéines, jauge du réservoir sur 5) et le calcul de la dépense sur les ateliers du circuit (pixel art).
+// (kcal, glucides, protéines, jauge du réservoir sur 5) et le calcul de la dépense sur les ateliers du circuit (illustrations animées).
 // Données : tableau des portions types (ordres de grandeur Ciqual) et ateliers du circuit. Base de calcul 70 kg pour tous.
 import { esc } from './qcm.js';
 import { pixelAtelier } from '../ui/pixel.js';
@@ -86,10 +86,8 @@ const CSS = `.oc-bloc{font-size:.8rem;color:var(--muted)}.oc-cat{margin:14px 0 6
 .oc-l{margin:6px 0;padding-left:18px}.oc-l li{padding:2px 0}
 .oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .oc-at{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.oc-at .px{width:100%;padding:4px;height:auto;background:#0E1730;border-radius:8px;image-rendering:pixelated}.oc-at b{font-weight:600;line-height:1.25}.oc-at small{color:var(--muted)}
-.px-a{animation:pxa 1.4s steps(1) infinite}.px-b{animation:pxb 1.4s steps(1) infinite}
-@keyframes pxa{0%{opacity:1}50%{opacity:0}}@keyframes pxb{0%{opacity:0}50%{opacity:1}}
-html[data-mouvement="reduit"] .px-b{display:none}`;
+.oc-at .px{width:100%;padding:4px;height:auto;background:linear-gradient(#16224A,#0E1730);border-radius:10px}.oc-at b{font-weight:600;line-height:1.25}.oc-at small{color:var(--muted)}
+`;
 
 export function renderOutilCarburant(main, quitter) {
   const etat = { onglet: 'calc', w: 0, etape: 0, rep: {}, q: {}, eau: false, moment: 'bon', passages: {}, duree: 40, forfaits: true };

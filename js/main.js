@@ -10,7 +10,7 @@ import { suivi, suivreTemps } from './core/suivi.js';
 
 const app = document.getElementById('app');
 const main = document.getElementById('main');
-let M = null, themeCourant = 'prepa', session = null, nettoyer = null;
+let M = null, themeCourant = 'prepa', session = null, nettoyer = null, retourVers = 'modules';
 
 const reduire = () => store.reglages().mouvement === 'reduites' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 function appliquerReglages() {
@@ -30,57 +30,77 @@ async function router() {
   if (session && session.timer) clearInterval(session.timer);
   session = null;
   const r = (location.hash || '#accueil').slice(1);
-  if (r.startsWith('groupe-') && M.parcours && M.parcours[r.slice(7)]) { nav('accueil'); app.classList.remove('en-activite'); await ecranGroupe(r.slice(7)); main.scrollTop = 0; window.scrollTo(0, 0); return; }
+  const mg = r.match(/^groupe-(\w+)(?:\/(\d{4}-\d{2}-\d{2}))?$/);
+  if (mg && M.parcours && M.parcours[mg[1]]) { nav('accueil'); app.classList.remove('en-activite'); await (mg[2] ? ecranSeance(mg[1], mg[2]) : ecranGroupe(mg[1])); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const f = ECRANS[r] || ecranAccueil; nav(ECRANS[r] ? r : 'accueil');
   app.classList.remove('en-activite');
   await f(); main.scrollTop = 0; window.scrollTo(0, 0);
 }
 function aller(r) { if (location.hash === '#' + r) router(); else location.hash = r; }
 
-// ---------- Accueil ----------
+// ---------- Accueil : les trois territoires, l'examen blanc, la dernière activité ----------
 async function ecranAccueil() {
-  const couleurs = { navy: 'c-navy', gold: 'c-gold', coral: 'c-coral', water: 'c-water' };
-  const prog = t => { if (!t.lecons) return null; const v = t.lecons.map(l => store.meilleur(l)).filter(x => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
   const der = store.get().essais[0];
   const moi = (suivi.identite() || {}).groupe;
   main.innerHTML = `<div class="scr">
     <div class="topbar"><span class="eyebrow">SSA · Entraînement</span></div>
     <h1 class="big">Prêt pour<br>le poste ?</h1>
     ${M.parcours ? `<div class="grp-zone"><span class="eyebrow">Mon groupe</span><div class="grp-btns">${Object.entries(M.parcours).map(([g, p]) => `<a class="grp ${moi === g ? 'moi' : ''}" href="#groupe-${g}"><b>${g}</b><small>${esc(p.lieu)}</small>${moi === g ? '<i>moi</i>' : ''}</a>`).join('')}</div></div>` : ''}
-    <div class="grid4">${M.themes.map(t => { const p = prog(t); return `
-      <button type="button" class="card ${couleurs[t.couleur]}" data-theme="${t.id}">
-        <span class="ic">${voxelSVG(t.icone)}</span><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small>
-        ${p !== null ? `<span class="mini"><i style="width:${p}%"></i></span>` : ''}</button>`; }).join('')}</div>
     ${der ? `<button type="button" class="reprendre" data-lecon="${der.lecon}"><span><small>Dernière activité</small><b>${esc(der.titre)}</b></span><span>${Math.round(100 * der.pts / der.total)} % ›</span></button>` : ''}
-    <div class="links"><a href="#modules">‹ Plan de formation</a><a href="#progression">Ma progression ›</a></div>
+    <button type="button" class="ligne-exam" data-a="examen"><span><small>Entraînement à l'épreuve</small><b>Examen blanc chronométré</b></span><span>›</span></button>
+    <div class="links"><a href="#modules">‹ Toutes les leçons</a><a href="#progression">Ma progression ›</a></div>
   </div>`;
-  main.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => {
-    const t = M.themes.find(x => x.id === b.dataset.theme);
-    if (t.mode === 'examen') lancerExamen(); else { themeCourant = t.id; aller('modules'); }
-  }));
+  main.querySelector('[data-a=examen]').addEventListener('click', lancerExamen);
   const rep = main.querySelector('.reprendre'); if (rep) rep.addEventListener('click', () => lancerLecon(rep.dataset.lecon));
 }
 
-// ---------- Déroulé d'un groupe : où on en est et la prochaine leçon (un seul groupe affiché) ----------
+// ---------- Territoire : où on en est, puis un dossier par date d'intervention (un seul groupe affiché) ----------
+const ICONE_BLOC = b => (M.blocs && M.blocs[b] && M.blocs[b].icone) || 'cube3d';
+const dateFR = (d, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', o);
+const ETAT = { fait: 'Fait', prochaine: 'Prochaine séance', 'a-venir': 'À venir' };
+// Ordre des dossiers : la prochaine séance en tête, puis les séances faites de la plus récente à la plus ancienne, puis celles à venir
+function ordreSeances(p) {
+  const r = { prochaine: 0, fait: 1, 'a-venir': 2 };
+  return [...p.seances].sort((x, y) => r[x.etat] - r[y.etat] || (x.etat === 'a-venir' ? x.date.localeCompare(y.date) : y.date.localeCompare(x.date)));
+}
 async function ecranGroupe(g) {
   const p = M.parcours[g], niv = p.niveau, pct = Math.round(100 * niv.faits / niv.total);
-  const date = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-  const lec = id => { const l = M.lecons[id]; if (!l) return ''; const best = store.meilleur(id);
-    return `<button type="button" class="seance-l" data-${l.format === 'outil' ? 'o' : 'l'}="${id}">${l.format === 'outil' ? '<span class="b3d">OUTIL</span> ' : ''}${esc(l.titre)}${best !== null ? ` · ${best} %` : ''} ›</button>`; };
-  const ETAT = { fait: ['✓', 'Fait'], prochaine: ['▶', 'Prochaine séance'], 'a-venir': ['○', 'À venir'] };
-  const proch = p.seances.find(s => s.etat === 'prochaine');
   main.innerHTML = `<div class="scr">
     <div class="topbar"><a class="round" href="#accueil" aria-label="Retour à l'accueil">‹</a><span class="eyebrow">Groupe ${g} · ${esc(p.lieu)}</span><span></span></div>
     <div class="grp-niv"><span class="eyebrow">Où on en est</span><h2>${esc(niv.bloc)} · ${esc(niv.libelle)}</h2>
       <div class="bar"><i style="width:${pct}%"></i></div><p class="small">${niv.faits} séances faites sur ${niv.total} prévues dans ce bloc</p></div>
-    ${proch ? `<div class="grp-proch"><span class="eyebrow">Prochaine séance · ${date(proch.date)}</span><h2>${esc(proch.titre)}</h2>
-      ${(proch.lecons || []).length ? `<p>Prépare-la dans l'application :</p>${proch.lecons.map(lec).join('')}` : ''}</div>` : ''}
-    <span class="eyebrow">Le déroulé</span>
-    <ol class="deroule">${p.seances.map(s => `<li class="${s.etat}"><span class="pt">${ETAT[s.etat][0]}</span><div><small>${date(s.date)} · ${esc(s.bloc)} · ${ETAT[s.etat][1]}</small><b>${esc(s.titre)}</b>
-      ${s.etat !== 'prochaine' ? (s.lecons || []).map(lec).join('') : ''}</div></li>`).join('')}</ol>
+    <span class="eyebrow">Mes séances</span>
+    <div class="dossiers">${ordreSeances(p).map(s => {
+      const nb = (s.lecons || []).length;
+      return `<a class="dossier ${s.etat}" href="#groupe-${g}/${s.date}">
+        <span class="dic">${voxelSVG(ICONE_BLOC(s.bloc))}</span>
+        <span class="dtx"><small>${dateFR(s.date)} · ${esc(s.bloc)}${s.etat !== 'fait' ? ' · ' + ETAT[s.etat] : ''}</small><b>${esc(s.titre)}</b>
+        <em>${nb ? nb + (nb > 1 ? ' activités' : ' activité') : 'Contenu de la séance'}</em></span><span class="go">›</span></a>`;
+    }).join('')}</div>
   </div>`;
-  main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => lancerLecon(b.dataset.l)));
-  main.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => lancerOutil(b.dataset.o, 'groupe-' + g)));
+}
+
+// ---------- Séance : en-tête du bloc, ce qu'on a vu, les activités de l'app, pour aller plus loin ----------
+async function ecranSeance(g, d) {
+  const p = M.parcours[g], s = p.seances.find(x => x.date === d);
+  if (!s) return aller('groupe-' + g);
+  const ici = `groupe-${g}/${d}`, bloc = (M.blocs && M.blocs[s.bloc]) || {};
+  const act = id => { const l = M.lecons[id]; if (!l) return '';
+    if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
+    const best = store.meilleur(id);
+    return `<button type="button" class="lesson" data-l="${id}"><div class="grow"><h3>${l.format === '3d' ? '<span class="b3d">3D</span> ' : ''}${esc(l.titre)}</h3><p>Questionnaire · ${diff(l.difficulte || 1)}</p>
+      ${best !== null ? `<div class="bar"><i style="width:${best}%"></i></div><p class="small">Meilleur score : ${best} % · ${STATUTS[statut(best)].lib}</p>` : '<p class="small">Pas encore fait</p>'}</div><span class="go">›</span></button>`; };
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><a class="round" href="#groupe-${g}" aria-label="Retour aux séances du groupe">‹</a><span class="eyebrow">Groupe ${g} · ${esc(p.lieu)}</span><span></span></div>
+    <div class="seance-tete"><span class="sic">${voxelSVG(ICONE_BLOC(s.bloc))}</span>
+      <div><small>${esc(s.bloc)}${bloc.nom ? ' · ' + esc(bloc.nom) : ''}</small><h1>${esc(s.titre)}</h1><p>${dateFR(s.date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${ETAT[s.etat]}</p></div></div>
+    ${(s.vu || []).length ? `<div class="bloc-s"><span class="eyebrow">${s.etat === 'fait' ? "Ce qu'on a vu" : 'Ce que tu vas voir'}</span><ul class="vu">${s.vu.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>` : ''}
+    <div class="bloc-s"><span class="eyebrow">À faire dans l'app</span>
+      ${(s.lecons || []).length ? `<div class="lecons">${s.lecons.map(act).join('')}</div>` : `<p class="small">Pas d'activité dans l'application pour cette séance.</p>`}</div>
+    ${(s.plus || []).length ? `<div class="bloc-s"><span class="eyebrow">Pour aller plus loin</span><div class="lecons">${s.plus.map(act).join('')}</div></div>` : ''}
+  </div>`;
+  main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => lancerLecon(b.dataset.l, ici)));
+  main.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => lancerOutil(b.dataset.o, ici)));
 }
 
 // ---------- Modules (leçons d'un thème) ----------
@@ -117,7 +137,8 @@ function lancerOutil(id, retour = 'modules') {
   nettoyer = renderOutilCarburant(main, () => aller(retour));
   main.scrollTop = 0; window.scrollTo(0, 0);
 }
-async function lancerLecon(id) {
+async function lancerLecon(id, retour = 'modules') {
+  retourVers = retour;
   const l = M.lecons[id]; const questions = await tirageLecon(id);
   demarrer({ type: 'lecon', lecon: id, titre: l.titre, questions });
 }
@@ -161,7 +182,7 @@ function afficherQuestion() {
   }
   main.querySelector('[data-act=quitter]').addEventListener('click', e => {
     const fait = s.resultats.length || (s.reponses && Object.keys(s.reponses).length);
-    if (fait) confirmer(e.currentTarget, 'Quitter ? Ta progression sur cette activité sera perdue.', () => aller('modules')); else aller(s.type === 'examen' ? 'accueil' : 'modules');
+    if (fait) confirmer(e.currentTarget, 'Quitter ? Ta progression sur cette activité sera perdue.', () => aller(s.type === 'examen' ? 'accueil' : retourVers)); else aller(s.type === 'examen' ? 'accueil' : retourVers);
   });
   main.scrollTop = 0; window.scrollTo(0, 0);
   const h = main.querySelector('.q-enonce'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -212,7 +233,7 @@ function finLecon() {
       <button type="button" class="btn gold" data-a="retour">Continuer</button></div></div>`;
   const ref = main.querySelector('[data-a=refaire]');
   if (ref) ref.addEventListener('click', () => demarrer({ type: 'lecon', lecon: s.lecon, titre: s.titre, questions: melange(rates.map(r => r.q)) }));
-  main.querySelector('[data-a=retour]').addEventListener('click', () => aller(s.lecon === 'revision' ? 'progression' : 'modules'));
+  main.querySelector('[data-a=retour]').addEventListener('click', () => aller(s.lecon === 'revision' ? 'progression' : retourVers));
   app.classList.remove('en-activite'); nav('progression'); main.scrollTop = 0; window.scrollTo(0, 0);
 }
 const fmtPts = p => Number.isInteger(p) ? p : p.toFixed(1).replace('.', ',');

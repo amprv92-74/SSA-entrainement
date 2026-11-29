@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "themes": [
     {
       "id": "surveillance",
@@ -222,13 +222,23 @@
           "date": "2026-11-10",
           "bloc": "BC2",
           "titre": "Les métiers de la natation et ton parcours",
-          "etat": "fait"
+          "etat": "fait",
+          "vu": [
+            "Les métiers de la natation et leur champ d'action",
+            "Les évolutions possibles après le SSA",
+            "Formaliser ton parcours professionnel"
+          ]
         },
         {
           "date": "2026-11-16",
           "bloc": "BC2",
           "titre": "Emploi, convention collective et fiche de paie",
-          "etat": "fait"
+          "etat": "fait",
+          "vu": [
+            "Lire une fiche de paie : brut, net, cotisations",
+            "Ce que garantit la convention collective",
+            "Les obligations de l'employeur et du salarié"
+          ]
         },
         {
           "date": "2026-11-17",
@@ -237,6 +247,11 @@
           "etat": "fait",
           "lecons": [
             "bc6-surcompensation"
+          ],
+          "vu": [
+            "Ce qu'est la surcompensation",
+            "Fatigue, récupération, puis progression",
+            "Le lien avec les filières énergétiques"
           ]
         },
         {
@@ -246,6 +261,11 @@
           "etat": "fait",
           "lecons": [
             "bc6-circuit-training"
+          ],
+          "vu": [
+            "Les curseurs d'un circuit : effort, récupération, ateliers",
+            "Choisir la filière que tu fais travailler",
+            "Le gainage et la pratique en salle"
           ]
         },
         {
@@ -256,6 +276,11 @@
           "lecons": [
             "outil-carburant",
             "bc6-carburant"
+          ],
+          "vu": [
+            "Calculer la valeur calorique de ton petit-déjeuner",
+            "Évaluer sa qualité avec la jauge du réservoir",
+            "Comparer à la dépense du circuit (MET)"
           ]
         }
       ]
@@ -273,7 +298,11 @@
           "date": "2026-11-12",
           "bloc": "BC6",
           "titre": "Les cinq capacités physiques et l'étirement",
-          "etat": "fait"
+          "etat": "fait",
+          "vu": [
+            "Les cinq capacités physiques",
+            "L'entrée dans l'étirement"
+          ]
         },
         {
           "date": "2026-11-19",
@@ -282,6 +311,11 @@
           "etat": "fait",
           "lecons": [
             "bc6-filieres-stretching"
+          ],
+          "vu": [
+            "Les filières énergétiques (début)",
+            "Le stretching, priorité aux membres inférieurs",
+            "Récupérer après l'effort"
           ]
         },
         {
@@ -290,7 +324,14 @@
           "titre": "Les filières (suite) et la surcompensation",
           "etat": "fait",
           "lecons": [
-            "bc6-filieres-suite",
+            "bc6-filieres-suite"
+          ],
+          "vu": [
+            "Les filières énergétiques (fin)",
+            "La surcompensation",
+            "Musculation, endurance et endurance de force"
+          ],
+          "plus": [
             "bc6-revision"
           ]
         },
@@ -301,6 +342,11 @@
           "etat": "prochaine",
           "lecons": [
             "bc6-circuit-training"
+          ],
+          "vu": [
+            "Ton QCM de révision corrigé ensemble",
+            "Écrire ta semaine d'entraînement",
+            "Le circuit training"
           ]
         }
       ]
@@ -318,7 +364,12 @@
           "date": "2026-11-09",
           "bloc": "BC2",
           "titre": "Ton projet professionnel",
-          "etat": "fait"
+          "etat": "fait",
+          "vu": [
+            "Les parcours possibles après le SSA",
+            "Ton projet à trois ans",
+            "Se préparer à l'entretien"
+          ]
         },
         {
           "date": "2026-11-23",
@@ -327,6 +378,11 @@
           "etat": "fait",
           "lecons": [
             "bc6-surcompensation"
+          ],
+          "vu": [
+            "Reprise des filières énergétiques",
+            "La surcompensation et les délais de récupération",
+            "Construire ta semaine"
           ]
         },
         {
@@ -336,15 +392,37 @@
           "etat": "prochaine",
           "lecons": [
             "bc6-circuit-training"
+          ],
+          "vu": [
+            "Reprise de la surcompensation",
+            "Le circuit training"
           ]
         },
         {
           "date": "2026-12-04",
           "bloc": "BC4",
           "titre": "Ouverture : éducateur aquatique et sport-santé",
-          "etat": "a-venir"
+          "etat": "a-venir",
+          "vu": [
+            "Le sport-santé en piscine",
+            "La place du surveillant-sauveteur"
+          ]
         }
       ]
+    }
+  },
+  "blocs": {
+    "BC2": {
+      "nom": "Parcours professionnel et insertion",
+      "icone": "bouee"
+    },
+    "BC4": {
+      "nom": "Éducateur aquatique et sport-santé",
+      "icone": "trousse"
+    },
+    "BC6": {
+      "nom": "Législation, hygiène et prévention",
+      "icone": "haltere"
     }
   }
 }

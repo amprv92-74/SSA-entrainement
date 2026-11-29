@@ -1,68 +1,77 @@
-// Ateliers du circuit en pixel art : un personnage tracé pixel par pixel, deux positions qui alternent (début / fin du mouvement).
-// Grille 24 × 20, sol en bas. Chaque pose = articulations ; les membres sont tracés par segments (algorithme de Bresenham).
-const COUL = { maillot: '#4F86C9', corps: '#E9EEF8', arriere: '#7F90B3', tete: '#F2C9A0', cheveux: '#3A2A1E', or: '#C9A84C', elas: '#E9C46A', ballon: '#D9604E', tapis: '#4F86C9', sol: '#2B3858' };
+// Ateliers du circuit en illustration vectorielle : un personnage aux membres arrondis qui passe en douceur
+// de la position de départ à la position d'arrivée (animation SVG). Repère 24 × 20, sol en bas.
+// Chaque pose donne les articulations : H tête, S épaules, P bassin, K1/F1 jambe avant, K2/F2 jambe arrière,
+// E1/M1 bras avant (coude, main), E2/M2 bras arrière. Le matériel suit la main avant (ou les deux mains).
+const C = { maillot: '#4F86C9', short: '#1F3864', peau: '#F2C9A0', cheveux: '#3A2A1E', avant: '#F3F5FA', arriere: '#9AA8C6',
+  or: '#C9A84C', elas: '#E9C46A', ballon: '#D9604E', tapis: '#3E6FAE', sol: '#2B3858', poteau: '#7F90B3' };
 
-function ligne(px, a, b, c) {
-  let [x0, y0] = a; const [x1, y1] = b; const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy;
-  for (;;) { px.set(`${x0},${y0}`, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
-}
-function bloc(px, x, y, w, h, c) { for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) px.set(`${x + i},${y + j}`, c); }
-
-// p = { H tête, S épaules, P bassin, K1 F1 jambe avant, K2 F2 jambe arrière, E1 M1 bras avant, E2 M2 bras arrière, extra: [...] }
-function pose(p, decor) {
-  const px = new Map();
-  bloc(px, 0, 19, 24, 1, COUL.sol);
-  (decor || []).forEach(d => d(px));
-  const arr = COUL.arriere, c = COUL.corps;
-  // Épaisseur 2 pour le tronc et les cuisses, 1 pour le reste ; un pixel de pied vers l'avant
-  const epais = (a, b, col) => { ligne(px, a, b, col); ligne(px, [a[0] + 1, a[1]], [b[0] + 1, b[1]], col); };
-  const pied = (F, col) => { if (F[1] >= 17) px.set(`${F[0] + 1},${F[1]}`, col); };
-  if (p.K2) { epais(p.P, p.K2, arr); ligne(px, p.K2, p.F2, arr); pied(p.F2, arr); }
-  if (p.E2) { ligne(px, p.S, p.E2, arr); ligne(px, p.E2, p.M2, arr); }
-  epais(p.S, p.P, COUL.maillot);
-  if (p.K1) { epais(p.P, p.K1, c); ligne(px, p.K1, p.F1, c); pied(p.F1, c); }
-  if (p.E1) { ligne(px, p.S, p.E1, c); ligne(px, p.E1, p.M1, c); }
-  const [hx, hy] = p.H; bloc(px, hx - 1, hy - 1, 3, 3, COUL.tete); bloc(px, hx - 1, hy - 2, 3, 1, COUL.cheveux);
-  (p.extra || []).forEach(d => d(px));
-  return px;
-}
-const kb = (x, y) => px => { bloc(px, x, y, 3, 2, COUL.or); px.set(`${x + 1},${y - 1}`, COUL.or); };
-const halt = (x, y) => px => { bloc(px, x - 1, y, 3, 1, COUL.or); px.set(`${x - 1},${y - 1}`, COUL.or); px.set(`${x + 1},${y - 1}`, COUL.or); };
-const ballon = (x, y) => px => bloc(px, x, y, 3, 3, COUL.ballon);
-const tapis = (x0, x1) => px => bloc(px, x0, 18, x1 - x0, 1, COUL.tapis);
-const elas = (a, b) => px => ligne(px, a, b, COUL.elas);
-const poteau = px => bloc(px, 22, 4, 1, 15, COUL.arriere);
-
-const DEBOUT = { H: [12, 3], S: [12, 6], P: [12, 11], K1: [12, 15], F1: [12, 18], K2: [11, 15], F2: [11, 18] };
-export const SPRITES = {
-  'Squat gobelet': [
-    pose({ ...DEBOUT, E1: [13, 8], M1: [14, 7], extra: [kb(13, 7)] }),
-    pose({ H: [13, 7], S: [12, 10], P: [8, 13], K1: [13, 14], F1: [12, 18], K2: [12, 15], F2: [11, 18], E1: [14, 12], M1: [14, 11], extra: [kb(14, 10)] })],
-  'Tirage horizontal': [
-    pose({ ...DEBOUT, E1: [16, 9], M1: [19, 9], E2: [15, 9], M2: [18, 9], extra: [elas([19, 9], [22, 9])] }, [poteau]),
-    pose({ ...DEBOUT, E1: [8, 9], M1: [12, 9], E2: [9, 9], M2: [12, 9], extra: [elas([12, 9], [22, 9])] }, [poteau])],
-  'Planche': [
-    pose({ H: [4, 13], S: [6, 15], P: [13, 15], K1: [17, 16], F1: [20, 17], E1: [6, 17], M1: [9, 17] }, [tapis(1, 23)]),
-    pose({ H: [4, 13], S: [6, 15], P: [13, 15], K1: [17, 16], F1: [20, 17], E1: [6, 17], M1: [9, 17], E2: [4, 15], M2: [1, 14] }, [tapis(1, 23)])],
-  'Kettlebell swing': [
-    pose({ H: [16, 8], S: [14, 10], P: [9, 11], K1: [11, 15], F1: [11, 18], K2: [10, 15], F2: [10, 18], E1: [14, 13], M1: [13, 15], extra: [kb(12, 16)] }),
-    pose({ ...DEBOUT, E1: [15, 7], M1: [18, 7], extra: [kb(18, 6)] })],
-  "Écarté d'élastique": [
-    pose({ H: [12, 3], S: [12, 6], P: [12, 11], K1: [13, 15], F1: [14, 18], K2: [11, 15], F2: [10, 18], E1: [14, 7], M1: [13, 7], E2: [10, 7], M2: [11, 7], extra: [elas([11, 7], [13, 7])] }),
-    pose({ H: [12, 3], S: [12, 6], P: [12, 11], K1: [13, 15], F1: [14, 18], K2: [11, 15], F2: [10, 18], E1: [16, 7], M1: [19, 7], E2: [8, 7], M2: [5, 7], extra: [elas([5, 7], [19, 7])] })],
-  'Rotations assises (russian twist)': [
-    pose({ H: [13, 9], S: [12, 12], P: [9, 17], K1: [15, 14], F1: [19, 15], E1: [10, 14], M1: [8, 14], extra: [ballon(6, 13)] }, [tapis(3, 22)]),
-    pose({ H: [13, 9], S: [12, 12], P: [9, 17], K1: [15, 14], F1: [19, 15], E1: [15, 13], M1: [17, 13], extra: [ballon(17, 12)] }, [tapis(3, 22)])],
-  'Fentes alternées': [
-    pose({ ...DEBOUT, E1: [12, 10], M1: [12, 13], extra: [halt(12, 14)] }),
-    pose({ H: [12, 6], S: [12, 9], P: [12, 13], K1: [16, 14], F1: [16, 18], K2: [9, 18], F2: [6, 18], E1: [12, 12], M1: [12, 15], extra: [halt(12, 16)] })],
-  'Rowing un bras': [
-    pose({ H: [18, 7], S: [15, 9], P: [9, 12], K1: [14, 15], F1: [15, 18], K2: [7, 15], F2: [4, 18], E2: [13, 12], M2: [12, 13], E1: [15, 12], M1: [15, 15], extra: [halt(15, 16)] }),
-    pose({ H: [18, 7], S: [15, 9], P: [9, 12], K1: [14, 15], F1: [15, 18], K2: [7, 15], F2: [4, 18], E2: [13, 12], M2: [12, 13], E1: [11, 9], M1: [13, 11], extra: [halt(13, 12)] })]
+const DEBOUT = (x = 12) => ({ H: [x, 3.2], S: [x, 6.2], P: [x, 11], K1: [x + 0.4, 15], F1: [x + 0.2, 18.6], K2: [x - 0.4, 15], F2: [x - 0.6, 18.6] });
+const POSES = {
+  'Squat gobelet': { mat: 'kb', A: { ...DEBOUT(11.5), E1: [13.2, 8.6], M1: [13.4, 7.4], E2: [12.8, 8.8], M2: [13, 7.6] },
+    B: { H: [13.2, 7.6], S: [12.4, 10.2], P: [8.6, 13.6], K1: [13, 13.8], F1: [11.8, 18.6], K2: [12.4, 14.2], F2: [11.2, 18.6], E1: [13.8, 12], M1: [14, 10.8], E2: [13.4, 12.2], M2: [13.6, 11] } },
+  'Tirage horizontal': { mat: 'elas-poteau', A: { ...DEBOUT(10), E1: [13, 7.6], M1: [16, 7.8], E2: [12.6, 7.8], M2: [15.6, 8] },
+    B: { ...DEBOUT(10), E1: [7.6, 8], M1: [10.6, 7.8], E2: [8, 8.2], M2: [11, 8] } },
+  'Planche': { mat: 'tapis', A: { H: [3.6, 13.4], S: [6, 14.8], P: [13, 15.3], K1: [16.5, 16.3], F1: [20, 17.4], K2: [16.5, 16.5], F2: [20, 17.6], E1: [6, 17.6], M1: [8.6, 17.6], E2: [6.4, 17.6], M2: [9, 17.6] },
+    B: { H: [3.6, 13.4], S: [6, 14.8], P: [13, 15.3], K1: [16.5, 16.3], F1: [20, 17.4], K2: [16.5, 16.5], F2: [20, 17.6], E1: [6, 17.6], M1: [8.6, 17.6], E2: [4, 14.6], M2: [1.4, 14.2] } },
+  'Kettlebell swing': { mat: 'kb-bas', A: { H: [15.6, 8.4], S: [13.8, 10], P: [9, 11], K1: [10.6, 15], F1: [10.4, 18.6], K2: [10, 15], F2: [9.8, 18.6], E1: [13.2, 12.8], M1: [12.4, 15.2], E2: [13.4, 12.9], M2: [12.6, 15.3] },
+    B: { ...DEBOUT(11), E1: [14, 6.8], M1: [17, 6.4], E2: [14, 7], M2: [17, 6.6] } },
+  "Écarté d'élastique": { mat: 'elas-mains', A: { H: [12, 3.2], S: [12, 6.2], P: [12, 11], K1: [13, 15], F1: [13.6, 18.6], K2: [11, 15], F2: [10.4, 18.6], E1: [14.2, 7.8], M1: [12.9, 7.2], E2: [9.8, 7.8], M2: [11.1, 7.2] },
+    B: { H: [12, 3.2], S: [12, 6.2], P: [12, 11], K1: [13, 15], F1: [13.6, 18.6], K2: [11, 15], F2: [10.4, 18.6], E1: [15.6, 6.8], M1: [19, 6.8], E2: [8.4, 6.8], M2: [5, 6.8] } },
+  'Rotations assises (russian twist)': { mat: 'ballon-tapis', A: { H: [12.6, 9], S: [11.8, 11.6], P: [9, 16.4], K1: [14, 13.6], F1: [18.2, 15], K2: [13.6, 14], F2: [17.8, 15.4], E1: [11.4, 14], M1: [8.6, 13.6], E2: [11.8, 14.2], M2: [9, 13.8] },
+    B: { H: [12.6, 9], S: [11.8, 11.6], P: [9, 16.4], K1: [14, 13.6], F1: [18.2, 15], K2: [13.6, 14], F2: [17.8, 15.4], E1: [14, 13], M1: [16.6, 12.6], E2: [14.2, 13.2], M2: [16.8, 12.8] } },
+  'Fentes alternées': { mat: 'halteres', A: { ...DEBOUT(12), E1: [12.4, 8.8], M1: [12.6, 11.6], E2: [11.6, 8.8], M2: [11.4, 11.6] },
+    B: { H: [12, 6], S: [12, 9], P: [12, 13.6], K1: [16, 13.8], F1: [16, 18.6], K2: [9, 18.2], F2: [6.4, 18.6], E1: [12.4, 11.6], M1: [12.6, 14.4], E2: [11.6, 11.6], M2: [11.4, 14.4] } },
+  'Rowing un bras': { mat: 'haltere', A: { H: [17.4, 7.4], S: [15, 9], P: [9, 11.6], K1: [14, 14.6], F1: [14.6, 18.6], K2: [7, 15.2], F2: [4.6, 18.6], E2: [13.6, 11.6], M2: [12.8, 13.2], E1: [15, 11.8], M1: [15, 14.8] },
+    B: { H: [17.4, 7.4], S: [15, 9], P: [9, 11.6], K1: [14, 14.6], F1: [14.6, 18.6], K2: [7, 15.2], F2: [4.6, 18.6], E2: [13.6, 11.6], M2: [12.8, 13.2], E1: [11.4, 8.6], M1: [12.8, 11.2] } }
 };
 
-const svgFrame = (px, cls) => `<g class="${cls}">${[...px].map(([k, c]) => { const [x, y] = k.split(','); return `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`; }).join('')}</g>`;
-export function pixelAtelier(nom) {
-  const s = SPRITES[nom]; if (!s) return '';
-  return `<svg class="px" viewBox="0 0 24 20" shape-rendering="crispEdges" role="img" aria-label="${nom} : début et fin du mouvement">${svgFrame(s[0], 'px-a')}${svgFrame(s[1], 'px-b')}</svg>`;
+const DUR = '1.8s';
+const f = n => n.toFixed(2);
+// Valeur fixe si identique dans les deux poses, sinon animation aller-retour avec accélération douce
+function attr(nom, a, b, anim) {
+  if (!anim || a === b) return ` ${nom}="${f(a)}"`;
+  return ` ${nom}="${f(a)}"`;
 }
+function anims(pairs, anim) {
+  if (!anim) return '';
+  return pairs.filter(([, a, b]) => a !== b).map(([n, a, b]) => `<animate attributeName="${n}" values="${f(a)};${f(b)};${f(a)}" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${DUR}" repeatCount="indefinite"/>`).join('');
+}
+function seg(A, B, j1, j2, couleur, ep, anim) {
+  const [a1, b1] = [A[j1], B[j1]], [a2, b2] = [A[j2], B[j2]];
+  return `<line${attr('x1', a1[0], b1[0])}${attr('y1', a1[1], b1[1])}${attr('x2', a2[0], b2[0])}${attr('y2', a2[1], b2[1])} stroke="${couleur}" stroke-width="${ep}" stroke-linecap="round">` +
+    anims([['x1', a1[0], b1[0]], ['y1', a1[1], b1[1]], ['x2', a2[0], b2[0]], ['y2', a2[1], b2[1]]], anim) + '</line>';
+}
+// Groupe déplacé avec une articulation (tête, matériel)
+function suit(A, B, j, contenu, anim, dx = 0, dy = 0) {
+  const a = A[j], b = B[j];
+  const t = (p) => `${f(p[0] + dx)} ${f(p[1] + dy)}`;
+  const am = anim && (a[0] !== b[0] || a[1] !== b[1]) ? `<animateTransform attributeName="transform" type="translate" values="${t(a)};${t(b)};${t(a)}" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${DUR}" repeatCount="indefinite"/>` : '';
+  return `<g transform="translate(${t(a)})">${contenu}${am}</g>`;
+}
+const KB = `<path d="M-0.7 -0.2 Q0 -1.5 0.7 -0.2" fill="none" stroke="${C.or}" stroke-width=".45"/><circle cx="0" cy="0.8" r="1.1" fill="${C.or}"/>`;
+const HALT = `<rect x="-1.3" y="-0.18" width="2.6" height="0.36" rx="0.18" fill="${C.or}"/><rect x="-1.5" y="-0.6" width="0.6" height="1.2" rx="0.2" fill="${C.or}"/><rect x="0.9" y="-0.6" width="0.6" height="1.2" rx="0.2" fill="${C.or}"/>`;
+const BALLON = `<circle r="1.3" fill="${C.ballon}"/><path d="M-1.2 0 H1.2" stroke="#9E3B2E" stroke-width=".2"/>`;
+const TETE = `<circle r="1.55" fill="${C.peau}"/><path d="M-1.55 -0.1 A1.55 1.55 0 0 1 1.55 -0.1 Q0.2 -0.9 -1.55 -0.1Z" fill="${C.cheveux}"/>`;
+
+export function pixelAtelier(nom) {
+  const p = POSES[nom]; if (!p) return '';
+  const anim = document.documentElement.dataset.mouvement !== 'reduit';
+  const { A, B, mat } = p;
+  let decor = `<rect x="0" y="18.9" width="24" height="1.1" fill="${C.sol}"/>`;
+  if (mat.includes('tapis')) decor += `<rect x="1" y="18.2" width="22" height="0.8" rx="0.4" fill="${C.tapis}"/>`;
+  if (mat === 'elas-poteau') decor += `<rect x="21" y="3" width="1" height="16" rx="0.5" fill="${C.poteau}"/>`;
+  let back = seg(A, B, 'P', 'K2', C.short, 1.9, anim) + seg(A, B, 'K2', 'F2', C.arriere, 1.3, anim) +
+    seg(A, B, 'S', 'E2', C.arriere, 1.1, anim) + seg(A, B, 'E2', 'M2', C.arriere, 1, anim);
+  let front = seg(A, B, 'S', 'P', C.maillot, 3, anim) + seg(A, B, 'P', 'K1', C.short, 2, anim) + seg(A, B, 'K1', 'F1', C.avant, 1.4, anim) +
+    seg(A, B, 'S', 'E1', C.avant, 1.2, anim) + seg(A, B, 'E1', 'M1', C.avant, 1.1, anim) + suit(A, B, 'H', TETE, anim);
+  let equip = '';
+  if (mat === 'kb') equip = suit(A, B, 'M1', KB, anim, 0.2, 0.2);
+  if (mat === 'kb-bas') equip = suit(A, B, 'M1', KB, anim, 0, 0.3);
+  if (mat === 'haltere') equip = suit(A, B, 'M1', HALT, anim, 0, 0.4);
+  if (mat === 'halteres') equip = suit(A, B, 'M1', HALT, anim, 0, 0.5) + suit(A, B, 'M2', HALT, anim, 0, 0.5);
+  if (mat.startsWith('ballon')) equip = suit(A, B, 'M1', BALLON, anim, 0, -0.3);
+  if (mat === 'elas-poteau') equip = `<line x1="${f(A.M1[0])}" y1="${f(A.M1[1])}" x2="21" y2="7.9" stroke="${C.elas}" stroke-width=".45" stroke-linecap="round">${anims([['x1', A.M1[0], B.M1[0]], ['y1', A.M1[1], B.M1[1]]], anim)}</line>`;
+  if (mat === 'elas-mains') equip = `<line x1="${f(A.M1[0])}" y1="${f(A.M1[1])}" x2="${f(A.M2[0])}" y2="${f(A.M2[1])}" stroke="${C.elas}" stroke-width=".45" stroke-linecap="round">${anims([['x1', A.M1[0], B.M1[0]], ['x2', A.M2[0], B.M2[0]], ['y1', A.M1[1], B.M1[1]], ['y2', A.M2[1], B.M2[1]]], anim)}</line>`;
+  return `<svg class="px" viewBox="0 0 24 20" role="img" aria-label="${nom} : du départ à l'arrivée du mouvement">${decor}${back}${equip}${front}</svg>`;
+}
+export const SPRITES = POSES;
