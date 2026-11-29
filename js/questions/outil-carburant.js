@@ -18,7 +18,7 @@ const ZONES = [[5, 'Plein complet', 'Tu pars avec tout ce qu’il faut.', 'ok'],
 
 // ---------- Guide progressif : chaque étape = un titre, un contenu, et parfois une mini-question ----------
 const T = (head, rows) => `<table class="oc-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const GUIDE = [
+const GUIDE_COMPLET = [
   { t: "Qu'est-ce qu'une calorie ?", h: `<p>La <b>kilocalorie (kcal)</b> mesure l'énergie : celle que t'apportent les aliments, et celle que ton corps dépense.</p>
       <p><b>1 kcal</b> = l'énergie qui chauffe 1 litre d'eau de 1 °C. Sur les étiquettes, tu trouves aussi des <b>kilojoules (kJ)</b> : 1 kcal = 4,18 kJ.</p>
       <p>Ton corps dépense de l'énergie pour vivre (cœur, cerveau, chaleur), pour digérer et pour bouger. Un adulte actif dépense en général <b>2 000 à 2 800 kcal par jour</b>, selon le sexe, le gabarit, l'âge et l'activité.</p>
@@ -53,12 +53,18 @@ const GUIDE = [
       <div class="oc-ex"><b>kcal = MET × poids (kg) × durée (h)</b><br>On prend <b>70 kg pour tout le monde</b> : on ne pèse personne, on comprend un ordre de grandeur.</div>
       <p>Exemple : kettlebell swing (8 MET), 40 s = 40 ÷ 3 600 h. 8 × 70 × 40 ÷ 3 600 ≈ <b>6 kcal</b>. Astuce pour 40 s : <b>kcal ≈ MET × 0,78</b>.</p>` +
       T(['Activité', 'MET', '10 min à 70 kg'], [['Assis au repos', '1', '≈ 12 kcal'], ['Marche normale', '3,5', '≈ 41 kcal'], ['Circuit training intense', '8', '≈ 93 kcal'], ['Nage crawl rapide', '10', '≈ 117 kcal']]) +
-      `<p>Dans l'onglet <b>« Calcule ta dépense »</b>, appuie sur <b>+</b> à chaque passage sur un atelier.</p>`,
+      `<p>Dans l'onglet <b>« Ma dépense »</b>, appuie sur <b>+</b> à chaque passage sur un atelier.</p>`,
     q: ['Un atelier à 4 MET pendant 40 s (kcal ≈ MET × 0,78) :', ['≈ 1 kcal', '≈ 3 kcal', '≈ 12 kcal', '≈ 30 kcal'], 1, '4 × 0,78 ≈ 3,1 kcal.'] },
   { t: 'Comparer et conclure', h: `<p>3 tours du circuit, avec l'échauffement et les récupérations : environ <b>230 kcal</b>. Le petit-déjeuner de l'exemple : environ <b>600 kcal</b>.</p>
       <p class="oc-cle">Le circuit brûle moins qu'on ne le croit. Le petit-déjeuner n'est pas une dette à « brûler » : c'est le carburant de toute la matinée. Ce qui compte, c'est sa qualité et le moment où on le prend.</p>
       <p><b>Au poste</b>, 8 h au soleil : petit-déjeuner complet, une collation le matin et l'après-midi, boire régulièrement sans attendre la soif, urines jaune pâle, et se protéger de la chaleur (boire ne suffit pas).</p>` }
 ];
+
+// Guide simplifié : 5 étapes (la saisie se fait dans « Calcule avec moi »)
+const GUIDE = [{ t: 'La calorie et les trois carburants', h: GUIDE_COMPLET[0].h + GUIDE_COMPLET[1].h, q: GUIDE_COMPLET[1].q }, GUIDE_COMPLET[2], GUIDE_COMPLET[4], GUIDE_COMPLET[6], GUIDE_COMPLET[7]];
+// Calcul guidé : une étape par famille d'aliments, puis l'eau et l'heure, puis le résultat
+const ETAPES_CALC = ['Pains et céréales', 'Viennoiseries', 'À tartiner et à sucrer', 'Produits laitiers, œufs, jambon', 'Fruits et boissons'];
+const QUESTIONS_CALC = { 'Pains et céréales': 'Du pain, des biscottes, des céréales ?', 'Viennoiseries': 'Une viennoiserie ?', 'À tartiner et à sucrer': 'Du beurre, de la confiture, du sucre ?', 'Produits laitiers, œufs, jambon': 'Du lait, un yaourt, un œuf, du jambon ?', 'Fruits et boissons': 'Un fruit, un jus, une boisson ?' };
 
 const CSS = `.oc-bloc{font-size:.8rem;color:var(--muted)}.oc-cat{margin:14px 0 6px;font-size:.8rem;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
 .oc-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
@@ -77,6 +83,7 @@ const CSS = `.oc-bloc{font-size:.8rem;color:var(--muted)}.oc-cat{margin:14px 0 6
 .oc-mq{margin-top:12px}.oc-mq button.opt-oc{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer}
 .oc-mq button.bon{border-color:var(--ok);background:var(--ok-bg)}.oc-mq button.faux{border-color:var(--ko);background:var(--ko-bg)}
 .oc-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.oc-l{margin:6px 0;padding-left:18px}.oc-l li{padding:2px 0}
 .oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .oc-at{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .oc-at .px{width:100%;padding:4px;height:auto;background:#0E1730;border-radius:8px;image-rendering:pixelated}.oc-at b{font-weight:600;line-height:1.25}.oc-at small{color:var(--muted)}
@@ -85,7 +92,7 @@ const CSS = `.oc-bloc{font-size:.8rem;color:var(--muted)}.oc-cat{margin:14px 0 6
 html[data-mouvement="reduit"] .px-b{display:none}`;
 
 export function renderOutilCarburant(main, quitter) {
-  const etat = { onglet: 'guide', etape: 0, rep: {}, q: {}, eau: false, moment: 'bon', passages: {}, duree: 40, forfaits: true };
+  const etat = { onglet: 'calc', w: 0, etape: 0, rep: {}, q: {}, eau: false, moment: 'bon', passages: {}, duree: 40, forfaits: true };
   if (!document.getElementById('oc-css')) { const s = document.createElement('style'); s.id = 'oc-css'; s.textContent = CSS; document.head.appendChild(s); }
   const tous = D.portions.flatMap(c => c.items);
   const qte = n => etat.q[n] || 0;
@@ -115,27 +122,58 @@ export function renderOutilCarburant(main, quitter) {
     return `<div class="oc-etape">Étape ${n + 1} / ${GUIDE.length}</div><div class="oc-dots" aria-hidden="true">${GUIDE.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>
       <h2>${esc(g.t)}</h2><div>${g.h}</div>${mq}
       <div class="oc-nav">${n > 0 ? '<button type="button" class="btn sec" data-a="prec">‹ Précédent</button>' : '<span></span>'}
-      ${n < GUIDE.length - 1 ? '<button type="button" class="btn gold" data-a="suiv">Suivant ›</button>' : '<button type="button" class="btn gold" data-tab="dej">Compose ton petit-déj ›</button>'}</div>`;
+      ${n < GUIDE.length - 1 ? '<button type="button" class="btn gold" data-a="suiv">Suivant ›</button>' : '<button type="button" class="btn gold" data-tab="calc">Calcule avec moi ›</button>'}</div>`;
   }
-  function vueDej() {
-    const t = totalDej(), j = jauge();
-    return `<div class="oc-tot" aria-live="polite"><div><b>${Math.round(t.kcal / 10) * 10}</b><small>kcal</small></div><div><b>${Math.round(t.g)}</b><small>g de glucides</small></div><div><b>${Math.round(t.p)}</b><small>g de protéines</small></div><div><b class="oc-${j.zone[3]}">${j.score}/5</b><small>jauge</small></div></div>
-      <p class="note">Appuie sur + pour chaque portion prise. Besoin d'aide ? Ouvre le guide, étapes 3 et 4.</p>
-      ${D.portions.map(c => `<div class="oc-cat">${esc(c.cat)}</div>${c.items.map(i => `<div class="oc-row"><div class="grow"><b>${esc(i.nom)}</b><small>${esc(i.portion)} · ${i.kcal} kcal</small></div>
-        <div class="oc-n"><button type="button" data-m="${esc(i.nom)}" aria-label="Retirer ${esc(i.nom)}">−</button><span>${qte(i.nom)}</span><button type="button" data-p="${esc(i.nom)}" aria-label="Ajouter ${esc(i.nom)}">+</button></div></div>`).join('')}`).join('')}
-      <div class="oc-q oc-j"><b>Et aussi</b>
-        <label><input type="checkbox" id="oc-eau" ${etat.eau ? 'checked' : ''}> J'ai bu un grand verre d'eau avant de partir</label>
-        <label for="oc-mom">Je l'ai pris :</label><select id="oc-mom">${MOMENTS.map(m => `<option value="${m[0]}" ${m[0] === etat.moment ? 'selected' : ''}>${esc(m[1])}</option>`).join('')}</select></div>
-      <div class="oc-j"><b>Ma jauge du réservoir</b><div class="oc-score oc-${j.zone[3]}">${j.score}/5 · ${esc(j.zone[1])}</div><p>${esc(j.zone[2])}</p>
-        <ul>${j.pts.map(p => `<li>${p[1] ? '✓' : '○'} ${esc(p[0])}</li>`).join('')}${j.malus ? '<li class="oc-ko">−1 soda, boisson énergisante ou plus de 2 produits très sucrés ou gras</li>' : ''}</ul>
-        <p class="note">La jauge ne juge pas la personne : elle dit si le réservoir est prêt pour l'effort. Les kcal sont des ordres de grandeur.</p></div>
-      <div class="oc-nav"><button type="button" class="btn sec" data-a="raz">Recommencer</button><button type="button" class="btn gold" data-tab="dep">Calcule ta dépense ›</button></div>`;
+  function lignes(items) {
+    return items.filter(i => qte(i.nom)).map(i => `<li>${esc(i.nom)} : ${qte(i.nom)} × ${i.kcal} = <b>${qte(i.nom) * i.kcal} kcal</b></li>`).join('');
+  }
+  function suggestions(j) {
+    const s = [];
+    if (!j.pts[0][1]) s.push('Ajoute un féculent : 1 tartine de pain (110 kcal) ou un bol de flocons d’avoine.');
+    if (!j.pts[1][1]) s.push('Ajoute une protéine : un yaourt (70 kcal), un verre de lait ou un œuf.');
+    if (!j.pts[2][1]) s.push('Ajoute un fruit entier : une banane ou une pomme. Le jus ne remplace pas le fruit.');
+    if (!j.pts[3][1]) s.push('Bois un grand verre d’eau avant de partir.');
+    if (!j.pts[4][1]) s.push('Prends ton petit-déjeuner 1 à 4 h avant l’effort.');
+    if (j.malus) s.push('Remplace le soda ou la boisson énergisante par de l’eau, et limite les produits très sucrés.');
+    return s;
+  }
+  function vueCalc() {
+    const n = etat.w, t = totalDej(), total = `<div class="oc-tot" aria-live="polite"><div><b>${t.kcal}</b><small>kcal jusqu'ici</small></div><div><b>${Math.round(t.g)}</b><small>g de glucides</small></div><div><b>${Math.round(t.p)}</b><small>g de protéines</small></div></div>`;
+    const nav = (prec, suiv) => `<div class="oc-nav">${prec ? '<button type="button" class="btn sec" data-a="wprec">‹ Retour</button>' : '<span></span>'}${suiv}</div>`;
+    const nb = ETAPES_CALC.length + 2;
+    const tete = n > 0 ? `<div class="oc-etape">Étape ${n} / ${nb}</div><div class="oc-dots" aria-hidden="true">${Array.from({ length: nb }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>` : '';
+    if (n === 0) return `<h2>On calcule ensemble ton petit-déjeuner</h2>
+      <div class="oc-j"><p>Je te pose des questions, famille par famille. Pour chaque aliment, tu appuies sur <b>+</b> autant de fois que tu en as pris. Je fais le calcul avec toi : <b>nombre de portions × kcal d'une portion</b>.</p>
+      <p>À la fin, tu as ton total, ta jauge sur 5 et ce que tu pourrais ajouter. Environ 3 minutes.</p><p class="note">Tu préfères ne pas parler du tien ? Prends un petit-déjeuner que tu connais bien.</p></div>
+      ${nav(false, '<button type="button" class="btn gold" data-a="wsuiv">C’est parti ›</button>')}`;
+    if (n <= ETAPES_CALC.length) {
+      const cat = D.portions.find(c => c.cat === ETAPES_CALC[n - 1]), l = lignes(cat.items);
+      return `${tete}<h2>${esc(QUESTIONS_CALC[cat.cat])}</h2>${total}
+        ${cat.items.map(i => `<div class="oc-row"><div class="grow"><b>${esc(i.nom)}</b><small>${esc(i.portion)} · ${i.kcal} kcal</small></div>
+          <div class="oc-n"><button type="button" data-m="${esc(i.nom)}" aria-label="Retirer ${esc(i.nom)}">−</button><span>${qte(i.nom)}</span><button type="button" data-p="${esc(i.nom)}" aria-label="Ajouter ${esc(i.nom)}">+</button></div></div>`).join('')}
+        <div class="oc-ex">${l ? `<b>Ton calcul</b><ul class="oc-l">${l}</ul>` : 'Rien dans cette famille ? Passe à la suite.'}</div>
+        ${nav(true, '<button type="button" class="btn gold" data-a="wsuiv">Suivant ›</button>')}`;
+    }
+    if (n === ETAPES_CALC.length + 1) return `${tete}<h2>L'eau et l'heure</h2>
+      <div class="oc-q oc-j"><label><input type="checkbox" id="oc-eau" ${etat.eau ? 'checked' : ''}> J'ai bu un grand verre d'eau avant de partir</label>
+        <p class="note">Le café ou le thé seul ne compte pas comme de l'eau.</p>
+        <label for="oc-mom">J'ai mangé :</label><select id="oc-mom">${MOMENTS.map(m => `<option value="${m[0]}" ${m[0] === etat.moment ? 'selected' : ''}>${esc(m[1])}</option>`).join('')}</select></div>
+      ${nav(true, '<button type="button" class="btn gold" data-a="wsuiv">Voir mon résultat ›</button>')}`;
+    const j = jauge(), toutes = D.portions.flatMap(c => c.items), sug = suggestions(j);
+    return `${tete}<h2>Ton résultat</h2>
+      <div class="oc-j"><b>Ton calcul complet</b><ul class="oc-l">${lignes(toutes) || '<li>Aucun aliment : réservoir vide au départ.</li>'}</ul>
+        <p>Total : <b>${t.kcal} kcal</b>, arrondi à <b>${Math.round(t.kcal / 50) * 50} kcal</b> (une portion « à l'œil » donne 20 à 30 % d'erreur). Glucides ${Math.round(t.g)} g · protéines ${Math.round(t.p)} g.</p></div>
+      <div class="oc-j"><b>Ta jauge du réservoir</b><div class="oc-score oc-${j.zone[3]}">${j.score}/5 · ${esc(j.zone[1])}</div>
+        <ul>${j.pts.map(p => `<li>${p[1] ? '✓' : '○'} ${esc(p[0])}</li>`).join('')}${j.malus ? '<li class="oc-ko">−1 soda, boisson énergisante ou plus de 2 produits très sucrés ou gras</li>' : ''}</ul></div>
+      ${sug.length ? `<div class="oc-ex"><b>Pour remonter ta jauge</b><ul class="oc-l">${sug.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '<div class="oc-ex"><b>Plein complet</b> : rien à changer.</div>'}
+      <p class="note">La jauge ne juge pas la personne : elle dit si le réservoir est prêt pour l'effort.</p>
+      <div class="oc-nav"><button type="button" class="btn sec" data-a="raz">Recommencer</button><button type="button" class="btn gold" data-tab="dep">Ma dépense ›</button></div>`;
   }
   function vueDep() {
     const d = depense(), t = totalDej(), kp = met => (met * POIDS * etat.duree / 3600).toFixed(1).replace('.', ',');
     const cpt = x => `<div class="oc-n"><button type="button" data-dm="${esc(x.nom)}" aria-label="Retirer un passage sur ${esc(x.nom)}">−</button><span>${etat.passages[x.nom] || 0}</span><button type="button" data-dp="${esc(x.nom)}" aria-label="Ajouter un passage sur ${esc(x.nom)}">+</button></div>`;
     return `<div class="oc-tot" aria-live="polite"><div><b>${Math.round(d.total)}</b><small>kcal dépensées</small></div><div><b>${Math.round(t.kcal / 10) * 10}</b><small>kcal du petit-déj</small></div></div>
-      <p class="note">kcal = MET × ${POIDS} kg × durée (h). Appuie sur + à chaque passage. Besoin d'aide ? Guide, étape 7.</p>
+      <p class="note">kcal = MET × ${POIDS} kg × durée (h). Appuie sur + à chaque passage. Besoin d'aide ? Guide, étape 4.</p>
       <div class="oc-q oc-j"><label for="oc-du">Durée d'un passage :</label><select id="oc-du">${[30, 40, 45, 60].map(s => `<option value="${s}" ${s === etat.duree ? 'selected' : ''}>${s} s</option>`).join('')}</select>
         <label><input type="checkbox" id="oc-fo" ${etat.forfaits ? 'checked' : ''}> Ajouter l'échauffement, les changements, les récupérations et le retour au calme (≈ 140 kcal)</label></div>
       <div class="oc-cat">Les 8 ateliers du circuit</div>
@@ -144,12 +182,12 @@ export function renderOutilCarburant(main, quitter) {
       ${D.ateliers.filter(x => x.remplacant).map(x => `<div class="oc-row"><div class="grow"><b>${esc(x.nom)}</b><small>${esc(x.zone)} · MET ${x.met} · ≈ ${kp(x.met)} kcal par passage</small></div>${cpt(x)}</div>`).join('')}
       <div class="oc-j"><b>Ce qu'on en retient</b><p>Le circuit brûle moins qu'on ne le croit. Le petit-déjeuner n'est pas une dette à « brûler » : c'est le carburant de toute la matinée. Ce qui compte, c'est sa qualité et le moment où on le prend.</p></div>`;
   }
-  const ONG = [['guide', 'Guide'], ['dej', 'Mon petit-déj'], ['dep', 'Ma dépense']];
+  const ONG = [['calc', 'Calcule avec moi'], ['guide', 'Guide'], ['dep', 'Ma dépense']];
   function rendu() {
     main.innerHTML = `<div class="scr"><div class="act-top"><button type="button" class="round" data-a="quitter" aria-label="Quitter l'outil">‹</button><span class="act-titre">Compose ton petit-déj · Calcule ta dépense</span></div>
       <span class="oc-bloc">BC6 · 6.3 Hygiène de vie et préparation physique · Module M13 « Le carburant du surveillant »</span>
       <div class="pills" role="tablist">${ONG.map(([k, l]) => `<button type="button" role="tab" class="pill ${etat.onglet === k ? 'on' : ''}" aria-selected="${etat.onglet === k}" data-tab="${k}">${l}</button>`).join('')}</div>
-      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'dej' ? vueDej() : vueDep()}</div>`;
+      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'calc' ? vueCalc() : vueDep()}</div>`;
   }
   function clic(e) {
     const b = e.target.closest('button'); if (!b) return;
@@ -157,13 +195,15 @@ export function renderOutilCarburant(main, quitter) {
     if (d.a === 'quitter') return quitter();
     if (d.tab) { etat.onglet = d.tab; haut = true; }
     else if (d.a === 'suiv') { etat.etape = Math.min(GUIDE.length - 1, etat.etape + 1); haut = true; }
+    else if (d.a === 'wsuiv') { etat.w = Math.min(ETAPES_CALC.length + 2, etat.w + 1); haut = true; }
+    else if (d.a === 'wprec') { etat.w = Math.max(0, etat.w - 1); haut = true; }
     else if (d.a === 'prec') { etat.etape = Math.max(0, etat.etape - 1); haut = true; }
     else if (d.r !== undefined) etat.rep[etat.etape] = +d.r;
     else if (d.p) etat.q[d.p] = qte(d.p) + 1;
     else if (d.m) etat.q[d.m] = Math.max(0, qte(d.m) - 1);
     else if (d.dp) etat.passages[d.dp] = (etat.passages[d.dp] || 0) + 1;
     else if (d.dm) etat.passages[d.dm] = Math.max(0, (etat.passages[d.dm] || 0) - 1);
-    else if (d.a === 'raz') { etat.q = {}; etat.eau = false; etat.moment = 'bon'; }
+    else if (d.a === 'raz') { etat.q = {}; etat.eau = false; etat.moment = 'bon'; etat.w = 0; haut = true; }
     else return;
     const y = window.scrollY; rendu(); window.scrollTo(0, haut ? 0 : y);
   }

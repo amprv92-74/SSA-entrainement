@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "themes": [
     {
       "id": "surveillance",
@@ -207,5 +207,144 @@
     "responsable": "Sport Solutions Compétences",
     "contact": "",
     "conservation": "jusqu'à la fin de ta formation, plus 1 an"
+  },
+  "parcours": {
+    "75": {
+      "lieu": "Villejuif",
+      "niveau": {
+        "bloc": "BC6",
+        "libelle": "Législation, hygiène et prévention",
+        "faits": 10,
+        "total": 21
+      },
+      "seances": [
+        {
+          "date": "2026-11-10",
+          "bloc": "BC2",
+          "titre": "Les métiers de la natation et ton parcours",
+          "etat": "fait"
+        },
+        {
+          "date": "2026-11-16",
+          "bloc": "BC2",
+          "titre": "Emploi, convention collective et fiche de paie",
+          "etat": "fait"
+        },
+        {
+          "date": "2026-11-17",
+          "bloc": "BC6",
+          "titre": "La surcompensation",
+          "etat": "fait",
+          "lecons": [
+            "bc6-surcompensation"
+          ]
+        },
+        {
+          "date": "2026-11-18",
+          "bloc": "BC6",
+          "titre": "Le circuit training",
+          "etat": "fait",
+          "lecons": [
+            "bc6-circuit-training"
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "bloc": "BC6",
+          "titre": "Le carburant du surveillant : alimentation et dépense",
+          "etat": "prochaine",
+          "lecons": [
+            "outil-carburant",
+            "bc6-carburant"
+          ]
+        }
+      ]
+    },
+    "93": {
+      "lieu": "Sevran",
+      "niveau": {
+        "bloc": "BC6",
+        "libelle": "Législation, hygiène et prévention",
+        "faits": 4,
+        "total": 12
+      },
+      "seances": [
+        {
+          "date": "2026-11-12",
+          "bloc": "BC6",
+          "titre": "Les cinq capacités physiques et l'étirement",
+          "etat": "fait"
+        },
+        {
+          "date": "2026-11-19",
+          "bloc": "BC6",
+          "titre": "Les filières énergétiques et le stretching",
+          "etat": "fait",
+          "lecons": [
+            "bc6-filieres-stretching"
+          ]
+        },
+        {
+          "date": "2026-11-26",
+          "bloc": "BC6",
+          "titre": "Les filières (suite) et la surcompensation",
+          "etat": "fait",
+          "lecons": [
+            "bc6-filieres-suite",
+            "bc6-revision"
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "bloc": "BC6",
+          "titre": "Ta semaine d'entraînement et le circuit training",
+          "etat": "prochaine",
+          "lecons": [
+            "bc6-circuit-training"
+          ]
+        }
+      ]
+    },
+    "94": {
+      "lieu": "Créteil",
+      "niveau": {
+        "bloc": "BC6",
+        "libelle": "Législation, hygiène et prévention",
+        "faits": 7,
+        "total": 15
+      },
+      "seances": [
+        {
+          "date": "2026-11-09",
+          "bloc": "BC2",
+          "titre": "Ton projet professionnel",
+          "etat": "fait"
+        },
+        {
+          "date": "2026-11-23",
+          "bloc": "BC6",
+          "titre": "La surcompensation",
+          "etat": "fait",
+          "lecons": [
+            "bc6-surcompensation"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "bloc": "BC6",
+          "titre": "Surcompensation (reprise) et circuit training",
+          "etat": "prochaine",
+          "lecons": [
+            "bc6-circuit-training"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "bloc": "BC4",
+          "titre": "Ouverture : éducateur aquatique et sport-santé",
+          "etat": "a-venir"
+        }
+      ]
+    }
   }
 }

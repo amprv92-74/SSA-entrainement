@@ -30,6 +30,7 @@ async function router() {
   if (session && session.timer) clearInterval(session.timer);
   session = null;
   const r = (location.hash || '#accueil').slice(1);
+  if (r.startsWith('groupe-') && M.parcours && M.parcours[r.slice(7)]) { nav('accueil'); app.classList.remove('en-activite'); await ecranGroupe(r.slice(7)); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const f = ECRANS[r] || ecranAccueil; nav(ECRANS[r] ? r : 'accueil');
   app.classList.remove('en-activite');
   await f(); main.scrollTop = 0; window.scrollTo(0, 0);
@@ -41,9 +42,11 @@ async function ecranAccueil() {
   const couleurs = { navy: 'c-navy', gold: 'c-gold', coral: 'c-coral', water: 'c-water' };
   const prog = t => { if (!t.lecons) return null; const v = t.lecons.map(l => store.meilleur(l)).filter(x => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
   const der = store.get().essais[0];
+  const moi = (suivi.identite() || {}).groupe;
   main.innerHTML = `<div class="scr">
     <div class="topbar"><span class="eyebrow">SSA · Entraînement</span></div>
     <h1 class="big">Prêt pour<br>le poste ?</h1>
+    ${M.parcours ? `<div class="grp-zone"><span class="eyebrow">Mon groupe</span><div class="grp-btns">${Object.entries(M.parcours).map(([g, p]) => `<a class="grp ${moi === g ? 'moi' : ''}" href="#groupe-${g}"><b>${g}</b><small>${esc(p.lieu)}</small>${moi === g ? '<i>moi</i>' : ''}</a>`).join('')}</div></div>` : ''}
     <div class="grid4">${M.themes.map(t => { const p = prog(t); return `
       <button type="button" class="card ${couleurs[t.couleur]}" data-theme="${t.id}">
         <span class="ic">${voxelSVG(t.icone)}</span><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small>
@@ -56,6 +59,28 @@ async function ecranAccueil() {
     if (t.mode === 'examen') lancerExamen(); else { themeCourant = t.id; aller('modules'); }
   }));
   const rep = main.querySelector('.reprendre'); if (rep) rep.addEventListener('click', () => lancerLecon(rep.dataset.lecon));
+}
+
+// ---------- Déroulé d'un groupe : où on en est et la prochaine leçon (un seul groupe affiché) ----------
+async function ecranGroupe(g) {
+  const p = M.parcours[g], niv = p.niveau, pct = Math.round(100 * niv.faits / niv.total);
+  const date = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+  const lec = id => { const l = M.lecons[id]; if (!l) return ''; const best = store.meilleur(id);
+    return `<button type="button" class="seance-l" data-${l.format === 'outil' ? 'o' : 'l'}="${id}">${l.format === 'outil' ? '<span class="b3d">OUTIL</span> ' : ''}${esc(l.titre)}${best !== null ? ` · ${best} %` : ''} ›</button>`; };
+  const ETAT = { fait: ['✓', 'Fait'], prochaine: ['▶', 'Prochaine séance'], 'a-venir': ['○', 'À venir'] };
+  const proch = p.seances.find(s => s.etat === 'prochaine');
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><a class="round" href="#accueil" aria-label="Retour à l'accueil">‹</a><span class="eyebrow">Groupe ${g} · ${esc(p.lieu)}</span><span></span></div>
+    <div class="grp-niv"><span class="eyebrow">Où on en est</span><h2>${esc(niv.bloc)} · ${esc(niv.libelle)}</h2>
+      <div class="bar"><i style="width:${pct}%"></i></div><p class="small">${niv.faits} séances faites sur ${niv.total} prévues dans ce bloc</p></div>
+    ${proch ? `<div class="grp-proch"><span class="eyebrow">Prochaine séance · ${date(proch.date)}</span><h2>${esc(proch.titre)}</h2>
+      ${(proch.lecons || []).length ? `<p>Prépare-la dans l'application :</p>${proch.lecons.map(lec).join('')}` : ''}</div>` : ''}
+    <span class="eyebrow">Le déroulé</span>
+    <ol class="deroule">${p.seances.map(s => `<li class="${s.etat}"><span class="pt">${ETAT[s.etat][0]}</span><div><small>${date(s.date)} · ${esc(s.bloc)} · ${ETAT[s.etat][1]}</small><b>${esc(s.titre)}</b>
+      ${s.etat !== 'prochaine' ? (s.lecons || []).map(lec).join('') : ''}</div></li>`).join('')}</ol>
+  </div>`;
+  main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => lancerLecon(b.dataset.l)));
+  main.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => lancerOutil(b.dataset.o, 'groupe-' + g)));
 }
 
 // ---------- Modules (leçons d'un thème) ----------
@@ -84,12 +109,12 @@ async function ecranModules() {
 }
 
 // ---------- Sessions ----------
-function lancerOutil(id) {
+function lancerOutil(id, retour = 'modules') {
   // Outil interactif hors questionnaire : pas de score, on note seulement l'ouverture pour le suivi
   if (nettoyer) { nettoyer(); nettoyer = null; }
   nav(''); app.classList.add('en-activite');
   suivi.noter('outil', { outil: M.lecons[id].outil, titre: M.lecons[id].titre });
-  nettoyer = renderOutilCarburant(main, () => aller('modules'));
+  nettoyer = renderOutilCarburant(main, () => aller(retour));
   main.scrollTop = 0; window.scrollTo(0, 0);
 }
 async function lancerLecon(id) {

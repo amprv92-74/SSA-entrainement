@@ -242,3 +242,18 @@ html[data-mouvement="reduit"] *{animation:none!important;transition:none!importa
 .maj{position:fixed;z-index:60;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-width:480px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2);border:1px solid var(--gold);border-radius:16px;padding:10px 12px;font-weight:700}
 .maj .btn{min-height:40px;padding:8px 14px}
+
+/* Accueil : un bouton par groupe ; écran du déroulé */
+.grp-zone{display:flex;flex-direction:column;gap:8px}.grp-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grp{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none}
+.grp b{font-size:1.6rem;line-height:1}.grp small{color:var(--muted)}.grp.moi{border-color:var(--gold);background:var(--surface-2)}
+.grp i{position:absolute;top:6px;right:8px;font-style:normal;font-size:.7rem;color:var(--gold)}
+.grp-niv,.grp-proch{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.grp-proch{border-color:var(--gold)}
+.grp-niv h2,.grp-proch h2{margin:4px 0 10px;font-size:1.15rem}
+.seance-l{display:block;width:100%;text-align:left;margin:6px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer}
+.deroule{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.deroule li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.deroule li>div{flex:1;min-width:0}.deroule small{display:block;color:var(--muted)}.deroule b{display:block}
+.deroule .pt{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--surface-2)}
+.deroule .fait .pt{background:var(--ok-bg);color:var(--ok)}.deroule .prochaine{border-color:var(--gold)}.deroule .prochaine .pt{background:var(--gold);color:var(--gold-ink)}
+.deroule .a-venir{opacity:.75}
