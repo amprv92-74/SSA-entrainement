@@ -293,6 +293,17 @@ async function ecranReglages() {
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); router(); } });
   if (suivi.identite()) { suivi.noter('ouverture', {}); lancer(); } else ecranBienvenue(lancer);
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      // Nouvelle version installée : on propose de recharger (pas pendant une activité en cours)
+      const deja = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!deja || document.querySelector('.maj')) return;
+        const b = document.createElement('div'); b.className = 'maj'; b.setAttribute('role', 'status');
+        b.innerHTML = '<span>Nouvelle version disponible</span><button type="button" class="btn gold">Mettre à jour</button>';
+        b.querySelector('button').addEventListener('click', () => location.reload());
+        document.body.appendChild(b);
+      });
+      setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
+    }).catch(() => {});
   }
 })();
