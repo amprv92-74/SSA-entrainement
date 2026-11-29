@@ -5,6 +5,8 @@
  * Copier l'URL /exec obtenue et la transmettre : elle va dans data/modules.json (suivi.endpoint).
  * Une feuille par groupe : « Groupe 75 », « Groupe 93 », « Groupe 94 », plus « Stagiaires ».
  */
+const SHEET_ID = '14b3ec4ecqtTCoHMfzCtLVmUVm81Y3PsRgEHaF-M4WAQ';
+function classeur_() { return SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SHEET_ID); }
 const ENTETES = ['Reçu le', 'Date (appareil)', 'Type', 'Prénom', 'Nom', 'Mail', 'Leçon', 'Titre', 'Mode', 'Durée (min)',
   'Score', 'Sur', '%', 'Notions (statut)', 'Réponses (détail)', 'Version', 'Appareil'];
 
@@ -12,7 +14,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const evts = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = classeur_();
     (Array.isArray(evts) ? evts : [evts]).forEach(ev => {
       const s = ev.stagiaire || {};
       const sh = feuille_(ss, 'Groupe ' + (s.groupe || 'inconnu'), ENTETES);
