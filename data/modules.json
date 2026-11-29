@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.5.0",
   "themes": [
     {
       "id": "surveillance",
@@ -29,6 +29,8 @@
         "bc6-filieres-stretching",
         "bc6-circuit-training",
         "bc6-revision",
+        "bc6-carburant",
+        "outil-carburant",
         "bc6-prochaine"
       ]
     },
@@ -106,8 +108,7 @@
       "titre": "Surcompensation",
       "fichier": "bc6-surcompensation",
       "difficulte": 2,
-      "nb": 20,
-      "recent": true
+      "nb": 20
     },
     "bc6-filieres-suite": {
       "titre": "Filières énergétiques · suite",
@@ -137,6 +138,21 @@
     "bc6-prochaine": {
       "titre": "Prochaine notion",
       "verrou": true
+    },
+    "bc6-carburant": {
+      "titre": "Le carburant du surveillant",
+      "fichier": "bc6-carburant",
+      "desc": "Calories, jauge du petit-déj, dépense, journée au soleil",
+      "difficulte": 2,
+      "nb": 20,
+      "recent": true
+    },
+    "outil-carburant": {
+      "titre": "Compose ton petit-déj · calcule ta dépense",
+      "format": "outil",
+      "outil": "carburant",
+      "desc": "Outil interactif",
+      "difficulte": 1
     }
   },
   "examen": {

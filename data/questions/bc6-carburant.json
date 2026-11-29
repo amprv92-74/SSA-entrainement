@@ -1,0 +1,463 @@
+[
+ {
+  "id": "M13-001",
+  "lecon": "bc6-carburant",
+  "notion": "Calories et carburants",
+  "remediation": "Reprends la page 5 de ton livret (repères et mots) : redis à voix haute l'énergie apportée par 1 g de glucides, de lipides et de protéines, et le rôle de chacun à l'effort.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Un gramme de lipides (graisses) apporte environ :",
+  "choix": [
+   "4 kcal",
+   "7 kcal",
+   "9 kcal",
+   "12 kcal"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Les lipides apportent 9 kcal par gramme, plus du double des glucides et des protéines (4 kcal par gramme).",
+  "definitions": [
+   [
+    "kcal",
+    "kilocalorie : unité d'énergie des aliments et de l'effort."
+   ],
+   [
+    "Lipides",
+    "graisses : carburant des efforts longs et modérés."
+   ]
+  ]
+ },
+ {
+  "id": "M13-002",
+  "lecon": "bc6-carburant",
+  "notion": "Calories et carburants",
+  "remediation": "Reprends la page 5 de ton livret (repères et mots) : redis à voix haute l'énergie apportée par 1 g de glucides, de lipides et de protéines, et le rôle de chacun à l'effort.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pendant 40 secondes d'effort très intense, le muscle brûle presque uniquement :",
+  "choix": [
+   "Des lipides",
+   "Des protéines",
+   "Des glucides (glucose et glycogène)",
+   "De l'eau"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "En filière anaérobie lactique, le muscle utilise presque exclusivement le glucose et le glycogène. D'où l'importance des glucides le matin d'un circuit.",
+  "definitions": [
+   [
+    "Glycogène",
+    "réserve de glucides stockée dans les muscles et le foie."
+   ],
+   [
+    "Filière anaérobie lactique",
+    "production d'énergie sans oxygène pour un effort intense de 30 s à 2 min."
+   ]
+  ]
+ },
+ {
+  "id": "M13-003",
+  "lecon": "bc6-carburant",
+  "notion": "Calories et carburants",
+  "remediation": "Reprends la page 5 de ton livret (repères et mots) : redis à voix haute l'énergie apportée par 1 g de glucides, de lipides et de protéines, et le rôle de chacun à l'effort.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le rôle principal des protéines est de :",
+  "choix": [
+   "Servir de carburant principal à l'effort",
+   "Construire et réparer le muscle",
+   "Hydrater le corps",
+   "Remplacer les glucides"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les protéines servent surtout à construire et réparer. Elles sont peu utilisées comme carburant.",
+  "definitions": [
+   [
+    "Protéines",
+    "matériaux de construction et de réparation des muscles."
+   ]
+  ]
+ },
+ {
+  "id": "M13-004",
+  "lecon": "bc6-carburant",
+  "notion": "Calories et carburants",
+  "remediation": "Reprends la page 5 de ton livret (repères et mots) : redis à voix haute l'énergie apportée par 1 g de glucides, de lipides et de protéines, et le rôle de chacun à l'effort.",
+  "format": "qcm",
+  "etiquette": "Vrai ou faux",
+  "enonce": "L'eau apporte des calories.",
+  "choix": [
+   "Vrai",
+   "Faux"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Faux : l'eau n'apporte aucune calorie. Elle est pourtant indispensable : elle transporte les carburants et refroidit le corps.",
+  "definitions": []
+ },
+ {
+  "id": "M13-005",
+  "lecon": "bc6-carburant",
+  "notion": "Calculer et évaluer mon petit-déjeuner",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "format": "qcm",
+  "etiquette": "Calcul",
+  "enonce": "Un café avec 1 sucre (20 kcal), un croissant (230 kcal) et un verre de jus d'orange (90 kcal). Total ?",
+  "choix": [
+   "Environ 240 kcal",
+   "Environ 340 kcal",
+   "Environ 440 kcal",
+   "Environ 540 kcal"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "20 + 230 + 90 = 340 kcal. Valeurs du tableau des portions types, livret page 2.",
+  "definitions": []
+ },
+ {
+  "id": "M13-006",
+  "lecon": "bc6-carburant",
+  "notion": "Calculer et évaluer mon petit-déjeuner",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "format": "qcm",
+  "etiquette": "Calcul",
+  "enonce": "Une étiquette indique 400 kcal pour 100 g. Je mange une portion de 50 g. Combien de kcal ?",
+  "choix": [
+   "40 kcal",
+   "200 kcal",
+   "400 kcal",
+   "450 kcal"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "400 × 50 ÷ 100 = 200 kcal. Les étiquettes donnent les valeurs pour 100 g : on ramène à sa portion.",
+  "definitions": []
+ },
+ {
+  "id": "M13-007",
+  "lecon": "bc6-carburant",
+  "notion": "Calculer et évaluer mon petit-déjeuner",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Café sucré, 2 tartines beurre-confiture, un jus d'orange : environ 600 kcal. Qu'est-ce qui manque le plus ?",
+  "choix": [
+   "Des glucides",
+   "Une protéine (lait, yaourt, œuf…)",
+   "Des calories",
+   "Du sucre"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Ce petit-déjeuner apporte assez de glucides et d'énergie, mais seulement 8 g de protéines, pas de fruit entier et pas d'eau.",
+  "definitions": []
+ },
+ {
+  "id": "M13-008",
+  "lecon": "bc6-carburant",
+  "notion": "Calculer et évaluer mon petit-déjeuner",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Céréales chocolatées, bol de lait, canette de soda, 2 h avant le circuit. Quelle est la jauge du réservoir ?",
+  "choix": [
+   "0/5",
+   "2/5",
+   "4/5",
+   "5/5"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Féculent (céréales) +1, protéine (lait) +1, bon moment +1, pas de fruit entier, pas d'eau, et malus soda −1 : 2/5, zone « réserve ». Pour remonter : de l'eau à la place du soda et une pomme.",
+  "definitions": [
+   [
+    "Jauge du réservoir",
+    "auto-évaluation du petit-déjeuner sur 5 : féculent, protéine, fruit entier, eau, bon moment, avec un malus pour les produits très sucrés."
+   ]
+  ]
+ },
+ {
+  "id": "M13-009",
+  "lecon": "bc6-carburant",
+  "notion": "L'effort et sa dépense",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le MET, c'est :",
+  "choix": [
+   "Combien de fois une activité dépense plus d'énergie que le repos assis",
+   "Le nombre de minutes d'effort",
+   "La fréquence cardiaque maximale",
+   "Un complément alimentaire"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Repos assis = 1 MET. Un circuit intense vaut environ 8 MET : on dépense 8 fois plus qu'au repos.",
+  "definitions": [
+   [
+    "MET",
+    "équivalent métabolique : rapport entre la dépense d'une activité et celle du repos assis."
+   ]
+  ]
+ },
+ {
+  "id": "M13-010",
+  "lecon": "bc6-carburant",
+  "notion": "L'effort et sa dépense",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "format": "qcm",
+  "etiquette": "Calcul",
+  "enonce": "Un atelier à 8 MET pendant 40 s, base 70 kg (kcal ≈ MET × 0,78). Combien de kcal ?",
+  "choix": [
+   "Environ 2 kcal",
+   "Environ 6 kcal",
+   "Environ 16 kcal",
+   "Environ 60 kcal"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "8 × 0,78 ≈ 6 kcal. C'est le kettlebell swing, l'atelier le plus coûteux du circuit. Livret, page 3.",
+  "definitions": [
+   [
+    "MET",
+    "équivalent métabolique : rapport entre la dépense d'une activité et celle du repos assis."
+   ]
+  ]
+ },
+ {
+  "id": "M13-011",
+  "lecon": "bc6-carburant",
+  "notion": "L'effort et sa dépense",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "La séance pratique a représenté environ 230 kcal, le petit-déjeuner type environ 600 kcal. Quelle conclusion est juste ?",
+  "choix": [
+   "J'ai brûlé mon petit-déjeuner, je peux moins manger à midi",
+   "Le petit-déjeuner couvre la séance : ce qui compte surtout, c'est sa composition et son moment",
+   "Le circuit ne sert à rien",
+   "Il faudrait ne manger que 230 kcal le matin"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le petit-déjeuner n'est pas une dette à « brûler » : c'est le carburant de toute la matinée. Le circuit brûle moins qu'on ne croit, mais sans glucides l'énergie manque vite.",
+  "definitions": []
+ },
+ {
+  "id": "M13-012",
+  "lecon": "bc6-carburant",
+  "notion": "L'effort et sa dépense",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Un circuit à 40 s d'effort intense et 20 s pour changer d'atelier fait surtout travailler la filière :",
+  "choix": [
+   "Aérobie",
+   "Anaérobie alactique",
+   "Anaérobie lactique",
+   "Aucune"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Des efforts intenses de 30 s à 2 min, avec une récupération incomplète, sollicitent surtout la filière anaérobie lactique.",
+  "definitions": [
+   [
+    "Aérobie",
+    "production d'énergie avec l'oxygène, pour les efforts longs."
+   ],
+   [
+    "Anaérobie alactique",
+    "énergie immédiate du muscle, pour moins de 10 s."
+   ]
+  ]
+ },
+ {
+  "id": "M13-013",
+  "lecon": "bc6-carburant",
+  "notion": "Analyser et choisir le moment",
+  "remediation": "Repasse ton propre petit-déjeuner à la jauge du réservoir (livret page 1).",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Un stagiaire arrive à jeun pour un circuit intense. Quel est le principal risque ?",
+  "choix": [
+   "Une hypoglycémie : fatigue rapide, malaise",
+   "Une prise de poids",
+   "Une crampe d'estomac certaine",
+   "Aucun risque"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Après la nuit, les réserves de glucides du foie sont basses. À jeun, on fatigue plus vite et le risque de malaise augmente.",
+  "definitions": [
+   [
+    "Hypoglycémie",
+    "manque de sucre dans le sang : sueurs, tremblements, faiblesse, malaise."
+   ]
+  ]
+ },
+ {
+  "id": "M13-014",
+  "lecon": "bc6-carburant",
+  "notion": "Analyser et choisir le moment",
+  "remediation": "Repasse ton propre petit-déjeuner à la jauge du réservoir (livret page 1).",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Avant un effort, le dernier vrai repas se prend plutôt :",
+  "choix": [
+   "10 minutes avant",
+   "Environ 3 heures avant (1 à 4 h)",
+   "La veille au soir seulement",
+   "Pendant l'effort"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Environ 3 h avant laisse le temps de digérer tout en ayant le réservoir rempli (repère ACSM 2016).",
+  "definitions": [
+   [
+    "ACSM",
+    "American College of Sports Medicine, société savante américaine de médecine du sport."
+   ]
+  ]
+ },
+ {
+  "id": "M13-015",
+  "lecon": "bc6-carburant",
+  "notion": "Analyser et choisir le moment",
+  "remediation": "Repasse ton propre petit-déjeuner à la jauge du réservoir (livret page 1).",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Sur l'échelle de Borg (effort ressenti de 0 à 10), quelle zone vise-t-on pendant le circuit ?",
+  "choix": [
+   "2 à 3",
+   "5",
+   "7 à 8",
+   "10"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "7 à 8 : dur, mais je garde ma technique. À 9, je ralentis ou je passe en variante facile.",
+  "definitions": [
+   [
+    "Échelle de Borg",
+    "effort ressenti noté de 0 (repos) à 10 (maximal)."
+   ]
+  ]
+ },
+ {
+  "id": "M13-016",
+  "lecon": "bc6-carburant",
+  "notion": "Analyser et choisir le moment",
+  "remediation": "Repasse ton propre petit-déjeuner à la jauge du réservoir (livret page 1).",
+  "format": "qcm",
+  "etiquette": "Vrai ou faux",
+  "enonce": "Plus je mange de protéines, plus je prends du muscle.",
+  "choix": [
+   "Vrai",
+   "Faux"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Faux : au-delà de 1,2 à 2 g par kg et par jour, les protéines n'apportent rien de plus. C'est l'entraînement qui construit le muscle.",
+  "definitions": []
+ },
+ {
+  "id": "M13-017",
+  "lecon": "bc6-carburant",
+  "notion": "La journée de surveillance",
+  "remediation": "Complète à nouveau le tableau « Ma journée de surveillance » (livret, page 4). Pour chaque moment de la journée, écris ce que tu manges, ce que tu bois et pourquoi.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Je surveille 8 h au soleil. Comment je bois ?",
+  "choix": [
+   "Seulement quand j'ai soif",
+   "Régulièrement, par petites gorgées, sans attendre la soif",
+   "3 litres d'un coup le matin",
+   "Uniquement à la pause de midi"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "À la chaleur, la soif arrive en retard. On boit régulièrement, par petites gorgées. Boire d'un coup n'aide pas et trop d'eau peut être dangereux.",
+  "definitions": []
+ },
+ {
+  "id": "M13-018",
+  "lecon": "bc6-carburant",
+  "notion": "La journée de surveillance",
+  "remediation": "Complète à nouveau le tableau « Ma journée de surveillance » (livret, page 4). Pour chaque moment de la journée, écris ce que tu manges, ce que tu bois et pourquoi.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "En fin de matinée, mes urines sont foncées. Que faire ?",
+  "choix": [
+   "Rien, tout va bien",
+   "Boire davantage, régulièrement",
+   "Manger plus salé",
+   "Prendre une boisson énergisante"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Des urines foncées signalent un manque d'eau. Jaune pâle = bon signe.",
+  "definitions": []
+ },
+ {
+  "id": "M13-019",
+  "lecon": "bc6-carburant",
+  "notion": "La journée de surveillance",
+  "remediation": "Complète à nouveau le tableau « Ma journée de surveillance » (livret, page 4). Pour chaque moment de la journée, écris ce que tu manges, ce que tu bois et pourquoi.",
+  "format": "qcm",
+  "etiquette": "Vrai ou faux",
+  "enonce": "Si je bois assez, je ne risque pas le coup de chaleur.",
+  "choix": [
+   "Vrai",
+   "Faux"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Faux : le coup de chaleur peut arriver même en ayant bu. Il faut aussi se protéger : chapeau, lunettes, crème, ombre, rotation des postes.",
+  "definitions": [
+   [
+    "Coup de chaleur",
+    "hausse dangereuse de la température du corps à la chaleur."
+   ]
+  ]
+ },
+ {
+  "id": "M13-020",
+  "lecon": "bc6-carburant",
+  "notion": "La journée de surveillance",
+  "remediation": "Complète à nouveau le tableau « Ma journée de surveillance » (livret, page 4). Pour chaque moment de la journée, écris ce que tu manges, ce que tu bois et pourquoi.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "À midi, un collègue te propose une boisson énergisante pour tenir l'après-midi au poste. Tu réponds :",
+  "choix": [
+   "Bonne idée, ça hydrate",
+   "Non : caféine et sucre, ça n'hydrate pas. Je prends de l'eau et une collation",
+   "Oui, et j'en prends deux",
+   "Oui, avec un café en plus"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Une boisson énergisante n'est pas une boisson d'hydratation. Pour tenir : eau, collation (fruit, laitage, pain) et déjeuner léger mais complet.",
+  "definitions": []
+ }
+]

@@ -4,6 +4,7 @@ import { store } from './core/store.js';
 import { tirageLecon, tirageExamen, bilan, statut, STATUTS, melange, estJuste } from './pedagogy/engine.js';
 import { renderTexte, esc, defsHTML } from './questions/qcm.js';
 import { renderReperage } from './questions/reperage3d.js';
+import { renderOutilCarburant } from './questions/outil-carburant.js';
 import { voxelSVG, ICO } from './ui/icons.js';
 import { suivi, suivreTemps } from './core/suivi.js';
 
@@ -70,6 +71,7 @@ async function ecranModules() {
     <div class="lecons">${t.lecons.map(id => {
       const l = M.lecons[id];
       if (l.verrou) return `<div class="lesson locked"><div><h3>${esc(l.titre)}</h3><p>Se débloque après la séance</p></div><span aria-label="verrouillé">🔒</span></div>`;
+      if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
       const best = store.meilleur(id), n = nbQ(id);
       const info = `${l.format === '3d' ? 'Scène 3D' : n + ' questions'}${l.desc && l.format !== '3d' ? ' · ' + esc(l.desc) : ''}`;
       if (l.recent) return `<button type="button" class="lesson recent" data-l="${id}"><div><span class="tag">RÉCENT</span><h3>${esc(l.titre)}</h3><p>${info} · ${diff(l.difficulte)}</p>${best !== null ? `<p>Meilleur score : ${best} %</p>` : ''}</div><span class="go">›</span><span class="blob"></span></button>`;
@@ -78,9 +80,18 @@ async function ecranModules() {
     }).join('')}</div></div>`;
   main.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { themeCourant = b.dataset.t; ecranModules(); }));
   main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => lancerLecon(b.dataset.l)));
+  main.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => lancerOutil(b.dataset.o)));
 }
 
 // ---------- Sessions ----------
+function lancerOutil(id) {
+  // Outil interactif hors questionnaire : pas de score, on note seulement l'ouverture pour le suivi
+  if (nettoyer) { nettoyer(); nettoyer = null; }
+  nav(''); app.classList.add('en-activite');
+  suivi.noter('outil', { outil: M.lecons[id].outil, titre: M.lecons[id].titre });
+  nettoyer = renderOutilCarburant(main, () => aller('modules'));
+  main.scrollTop = 0; window.scrollTo(0, 0);
+}
 async function lancerLecon(id) {
   const l = M.lecons[id]; const questions = await tirageLecon(id);
   demarrer({ type: 'lecon', lecon: id, titre: l.titre, questions });

@@ -1,12 +1,12 @@
 // Service worker : met l'application en cache pour l'usage hors ligne.
 // À chaque ajout de questions, augmenter VERSION pour que les téléphones récupèrent la mise à jour.
-const VERSION = 'ssa-0.4.1';
+const VERSION = 'ssa-0.5.0';
 const FICHIERS = ['./', 'index.html', 'css/app.css', 'vendor/three.min.js', 'manifest.webmanifest', 'icon.svg',
-  'js/main.js', 'js/core/store.js', 'js/core/data.js', 'js/core/suivi.js', 'js/pedagogy/engine.js', 'js/questions/qcm.js', 'js/questions/reperage3d.js',
+  'js/main.js', 'js/core/store.js', 'js/core/data.js', 'js/core/suivi.js', 'js/pedagogy/engine.js', 'js/questions/qcm.js', 'js/questions/reperage3d.js', 'js/questions/outil-carburant.js',
   'js/3d/engine.js', 'js/3d/scenes/bassin.js', 'js/ui/icons.js', 'data/modules.json',
   'data/questions/examen.json', 'data/questions/bassin-danger.json', 'data/questions/bc6-surcompensation.json',
   'data/questions/bc6-filieres-suite.json', 'data/questions/bc6-filieres-stretching.json', 'data/questions/bc6-circuit-training.json',
-  'data/questions/bc6-revision.json'];
+  'data/questions/bc6-revision.json', 'data/questions/bc6-carburant.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 // Réseau d'abord pour les données (questions à jour), cache sinon ; cache d'abord pour le reste
