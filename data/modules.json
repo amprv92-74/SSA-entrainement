@@ -1,0 +1,195 @@
+{
+  "version": "0.4.0",
+  "themes": [
+    {
+      "id": "surveillance",
+      "titre": "Surveillance",
+      "sous": "Mises en situation",
+      "couleur": "navy",
+      "icone": "bouee",
+      "lecons": [
+        "bassin-danger",
+        "examen-partie-1",
+        "examen-partie-2",
+        "examen-partie-3",
+        "examen-partie-4",
+        "examen-partie-5"
+      ]
+    },
+    {
+      "id": "prepa",
+      "titre": "Prépa physique",
+      "sous": "Filières, VMA, muscu",
+      "couleur": "gold",
+      "icone": "haltere",
+      "bloc": "BC6",
+      "lecons": [
+        "bc6-surcompensation",
+        "bc6-filieres-suite",
+        "bc6-filieres-stretching",
+        "bc6-circuit-training",
+        "bc6-revision",
+        "bc6-prochaine"
+      ]
+    },
+    {
+      "id": "secourisme",
+      "titre": "Secourisme",
+      "sous": "Conduite à tenir",
+      "couleur": "coral",
+      "icone": "trousse",
+      "lecons": [
+        "examen-partie-6"
+      ]
+    },
+    {
+      "id": "examen",
+      "titre": "Examen blanc",
+      "sous": "40 questions · 40 min",
+      "couleur": "water",
+      "icone": "chrono",
+      "mode": "examen"
+    }
+  ],
+  "lecons": {
+    "bassin-danger": {
+      "titre": "Repère le danger",
+      "fichier": "bassin-danger",
+      "desc": "Scène 3D du bassin",
+      "difficulte": 1,
+      "format": "3d",
+      "nb": 1
+    },
+    "examen-partie-1": {
+      "titre": "Connaissance du milieu",
+      "fichier": "examen",
+      "partie": 1,
+      "difficulte": 2,
+      "nb": 15
+    },
+    "examen-partie-2": {
+      "titre": "Diplômes, compétences et obligations",
+      "fichier": "examen",
+      "partie": 2,
+      "difficulte": 2,
+      "nb": 15
+    },
+    "examen-partie-3": {
+      "titre": "Organisation administrative",
+      "fichier": "examen",
+      "partie": 3,
+      "difficulte": 2,
+      "nb": 15
+    },
+    "examen-partie-4": {
+      "titre": "Organisation de la sécurité",
+      "fichier": "examen",
+      "partie": 4,
+      "difficulte": 2,
+      "nb": 15
+    },
+    "examen-partie-5": {
+      "titre": "Surveillance des activités spécifiques",
+      "fichier": "examen",
+      "partie": 5,
+      "difficulte": 2,
+      "nb": 15
+    },
+    "examen-partie-6": {
+      "titre": "Conduite à tenir en cas d'accident",
+      "fichier": "examen",
+      "partie": 6,
+      "difficulte": 2,
+      "nb": 15
+    },
+    "bc6-surcompensation": {
+      "titre": "Surcompensation",
+      "fichier": "bc6-surcompensation",
+      "difficulte": 2,
+      "nb": 20,
+      "recent": true
+    },
+    "bc6-filieres-suite": {
+      "titre": "Filières énergétiques · suite",
+      "fichier": "bc6-filieres-suite",
+      "difficulte": 2,
+      "nb": 14
+    },
+    "bc6-filieres-stretching": {
+      "titre": "Filières énergétiques et stretching",
+      "fichier": "bc6-filieres-stretching",
+      "difficulte": 1,
+      "nb": 20
+    },
+    "bc6-circuit-training": {
+      "titre": "Circuit training",
+      "fichier": "bc6-circuit-training",
+      "difficulte": 2,
+      "nb": 20
+    },
+    "bc6-revision": {
+      "titre": "Révision BC6",
+      "fichier": "bc6-revision",
+      "desc": "Filières, VO2max, surcompensation, musculation",
+      "difficulte": 3,
+      "nb": 20
+    },
+    "bc6-prochaine": {
+      "titre": "Prochaine notion",
+      "verrou": true
+    }
+  },
+  "examen": {
+    "fichier": "examen",
+    "nb": 40,
+    "duree": 2400,
+    "parties": {
+      "1": [
+        5,
+        8
+      ],
+      "2": [
+        5,
+        8
+      ],
+      "3": [
+        6,
+        8
+      ],
+      "4": [
+        6,
+        8
+      ],
+      "5": [
+        6,
+        8
+      ],
+      "6": [
+        5,
+        8
+      ]
+    },
+    "seuil": 70,
+    "seuil_libelle": "Seuil d'entraînement repris de l'ancien simulateur, pas le barème officiel"
+  },
+  "suivi": {
+    "endpoint": "https://script.google.com/macros/s/AKfycbzUEqiAIhjiL5UqfLN-L7S49wuQwiApUFLFxpGDkudEosoVdtEifK8jh-FfIiosxY9Lig/exec",
+    "groupes": [
+      [
+        "75",
+        "Groupe 75"
+      ],
+      [
+        "93",
+        "Groupe 93"
+      ],
+      [
+        "94",
+        "Groupe 94"
+      ]
+    ],
+    "responsable": "Sport Solutions Compétences",
+    "contact": "",
+    "conservation": "jusqu'à la fin de ta formation, plus 1 an"
+  }
+}

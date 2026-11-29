@@ -1,0 +1,25 @@
+[
+ {
+  "id": "S-BASSIN-001", "lecon": "bassin-danger", "format": "reperage_3d", "scene": "bassin",
+  "notion": "Surveillance du bassin", "etiquette": "Mise en situation",
+  "enonce": "Repère les 3 situations à risque",
+  "consigne": "Touche un élément du bassin pour l'examiner. Tu peux tourner la scène avec ⟳.",
+  "cibles": {
+   "difficulte": { "risque": true, "label": "Le nageur en grand bain, bras levés", "notion": "Repérer un nageur en difficulté",
+     "pourquoi": "Bras qui frappent l'eau, tête qui remonte à peine, il n'avance plus : ce sont des signes d'un nageur en difficulté.",
+     "indice": "Observe le grand bain : quelqu'un n'avance plus." },
+   "enfant": { "risque": true, "label": "L'enfant qui court sur la plage", "notion": "Comportements à risque sur la plage",
+     "pourquoi": "Sur un carrelage mouillé, courir expose à la glissade et à la chute dans l'eau.",
+     "indice": "Regarde qui se déplace vite autour du bassin." },
+   "sac": { "risque": true, "label": "Le sac devant l'armoire de secours", "notion": "Accès au matériel de secours",
+     "pourquoi": "Il bloque l'accès au matériel de secours, au moment où chaque seconde compte.",
+     "indice": "Regarde ce qui se trouve devant le matériel de secours." },
+   "surveillant": { "risque": false, "label": "Le surveillant sur son poste", "pourquoi": "Il est en position haute, face au bassin." },
+   "bouee": { "risque": false, "label": "La bouée sur son support", "pourquoi": "Elle est accrochée à sa place, visible et accessible." },
+   "nageur": { "risque": false, "label": "Le nageur qui fait ses longueurs", "pourquoi": "Il nage allongé et avance régulièrement." },
+   "banc": { "risque": false, "label": "La personne assise sur le banc", "pourquoi": "Elle est assise en retrait, loin du bord." }
+  },
+  "definitions": [["Plage du bassin", "zone de circulation à pied autour du bassin."], ["Grand bain", "partie du bassin où l'on n'a pas pied."]],
+  "explication": "Surveiller, c'est balayer toute la zone : l'eau, la plage et le matériel. Un risque peut venir d'un nageur, d'un comportement ou d'un objet mal placé."
+ }
+]

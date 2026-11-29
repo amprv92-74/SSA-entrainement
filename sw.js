@@ -1,0 +1,21 @@
+// Service worker : met l'application en cache pour l'usage hors ligne.
+// À chaque ajout de questions, augmenter VERSION pour que les téléphones récupèrent la mise à jour.
+const VERSION = 'ssa-0.4.0';
+const FICHIERS = ['./', 'index.html', 'css/app.css', 'vendor/three.min.js', 'manifest.webmanifest', 'icon.svg',
+  'js/main.js', 'js/core/store.js', 'js/core/data.js', 'js/core/suivi.js', 'js/pedagogy/engine.js', 'js/questions/qcm.js', 'js/questions/reperage3d.js',
+  'js/3d/engine.js', 'js/3d/scenes/bassin.js', 'js/ui/icons.js', 'data/modules.json',
+  'data/questions/examen.json', 'data/questions/bassin-danger.json', 'data/questions/bc6-surcompensation.json',
+  'data/questions/bc6-filieres-suite.json', 'data/questions/bc6-filieres-stretching.json', 'data/questions/bc6-circuit-training.json',
+  'data/questions/bc6-revision.json'];
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+// Réseau d'abord pour les données (questions à jour), cache sinon ; cache d'abord pour le reste
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET') return;
+  if (u.pathname.includes('/data/')) {
+    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(VERSION).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+  } else {
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => { if (u.origin === location.origin) { const c = res.clone(); caches.open(VERSION).then(x => x.put(e.request, c)); } return res; })));
+  }
+});

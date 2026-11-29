@@ -1,0 +1,338 @@
+[
+ {
+  "id": "M4F-001",
+  "lecon": "bc6-filieres-suite",
+  "notion": "L'ATP et les quatre caractéristiques",
+  "remediation": "Relis les diapos 3 et 4 du diaporama filières. Sans le support, dis à voix haute : ce qu'est l'ATP, ce que veulent dire puissance, capacité, inertie et récupération, avec un exemple du métier pour chacune.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien de temps le muscle peut-il fonctionner avec l'ATP qu'il a déjà en réserve ?",
+  "choix": [
+   "Environ 2 à 3 secondes",
+   "Environ 1 minute",
+   "Environ 10 minutes",
+   "Plusieurs heures"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "La réserve d'ATP est minuscule : c'est pour ça que les filières doivent la refabriquer en permanence.",
+  "definitions": [
+   [
+    "ATP",
+    "adénosine triphosphate : la « monnaie d'énergie » du muscle."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-002",
+  "lecon": "bc6-filieres-suite",
+  "notion": "L'ATP et les quatre caractéristiques",
+  "remediation": "Relis les diapos 3 et 4 du diaporama filières. Sans le support, dis à voix haute : ce qu'est l'ATP, ce que veulent dire puissance, capacité, inertie et récupération, avec un exemple du métier pour chacune.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "L'« inertie » d'une filière, c'est :",
+  "choix": [
+   "La quantité totale d'énergie qu'elle peut fournir",
+   "La quantité d'énergie fournie par seconde",
+   "Le temps qu'elle met à se mettre en route",
+   "Le temps qu'elle met à se recharger"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Inertie = délai de mise en route. La quantité totale, c'est la capacité ; l'énergie par seconde, la puissance ; le temps de recharge, la récupération.",
+  "definitions": []
+ },
+ {
+  "id": "M4F-003",
+  "lecon": "bc6-filieres-suite",
+  "notion": "L'ATP et les quatre caractéristiques",
+  "remediation": "Relis les diapos 3 et 4 du diaporama filières. Sans le support, dis à voix haute : ce qu'est l'ATP, ce que veulent dire puissance, capacité, inertie et récupération, avec un exemple du métier pour chacune.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quelle filière a la plus grande puissance (le plus d'énergie par seconde) ?",
+  "choix": [
+   "L'aérobie",
+   "L'anaérobie lactique",
+   "Les trois sont égales",
+   "L'anaérobie alactique"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "L'alactique est la plus puissante mais la plus courte. L'aérobie est la moins puissante, mais celle qui dure le plus.",
+  "definitions": [
+   [
+    "Anaérobie alactique",
+    "filière sans oxygène et sans lactate, qui utilise la phosphocréatine."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-004",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Les deux filières anaérobies, le lactate et l'acidose",
+  "remediation": "Relis les diapos 5 à 7. Puis explique à un camarade, en une minute : la différence entre alactique et lactique (durée, carburant), et pourquoi le lactate n'est pas un déchet.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel est le carburant de la filière anaérobie alactique ?",
+  "choix": [
+   "Le glycogène",
+   "La phosphocréatine (PCr)",
+   "Les graisses",
+   "Le lactate"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Phosphocréatine + ADP → créatine + ATP. Une seule réaction : c'est pour ça qu'elle est immédiate.",
+  "definitions": [
+   [
+    "Phosphocréatine (PCr)",
+    "petite réserve d'énergie du muscle, immédiate mais vide en moins de 10 s."
+   ],
+   [
+    "ADP",
+    "adénosine diphosphate : l'ATP « vide », à recharger."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-005",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Les deux filières anaérobies, le lactate et l'acidose",
+  "remediation": "Relis les diapos 5 à 7. Puis explique à un camarade, en une minute : la différence entre alactique et lactique (durée, carburant), et pourquoi le lactate n'est pas un déchet.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Après un sprint de 8 s à fond, combien de temps faut-il pour recharger presque toute la phosphocréatine ?",
+  "choix": [
+   "3 à 5 minutes",
+   "10 secondes",
+   "24 heures",
+   "Une semaine"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "La moitié revient en 30 s environ, presque tout en 3 à 5 min. C'est pour ça qu'on récupère longtemps entre deux sprints courts.",
+  "definitions": []
+ },
+ {
+  "id": "M4F-006",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Les deux filières anaérobies, le lactate et l'acidose",
+  "remediation": "Relis les diapos 5 à 7. Puis explique à un camarade, en une minute : la différence entre alactique et lactique (durée, carburant), et pourquoi le lactate n'est pas un déchet.",
+  "format": "qcm",
+  "etiquette": "Vrai / faux justifié",
+  "enonce": "« Le lactate est un déchet qui provoque les courbatures. »",
+  "choix": [
+   "Vrai : il reste dans le muscle plusieurs jours",
+   "Vrai, sauf si on s'étire",
+   "Faux : il n'existe que chez les sportifs",
+   "Faux : c'est un carburant, éliminé en une heure environ ; les courbatures viennent d'autre chose"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Le cœur, les fibres lentes et le foie réutilisent le lactate. Il a disparu bien avant l'apparition des courbatures (24 à 72 h).",
+  "definitions": [
+   [
+    "Lactate",
+    "produit de la filière lactique, réutilisé comme carburant."
+   ],
+   [
+    "Courbatures",
+    "douleurs musculaires qui apparaissent 24 à 72 h après un effort inhabituel."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-007",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Les deux filières anaérobies, le lactate et l'acidose",
+  "remediation": "Relis les diapos 5 à 7. Puis explique à un camarade, en une minute : la différence entre alactique et lactique (durée, carburant), et pourquoi le lactate n'est pas un déchet.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La sensation de brûlure et la perte de force après 1 minute de nage à fond viennent surtout :",
+  "choix": [
+   "Du manque d'eau",
+   "De l'acidose : les ions hydrogène s'accumulent dans le muscle",
+   "Du froid de l'eau",
+   "D'un manque de phosphocréatine seulement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'acidité du muscle monte (le pH baisse). Les gestes deviennent moins précis : à prendre en compte pour la prise et le remorquage.",
+  "definitions": [
+   [
+    "Acidose",
+    "hausse de l'acidité du muscle, par accumulation d'ions hydrogène."
+   ],
+   [
+    "pH",
+    "mesure de l'acidité, de 0 (très acide) à 14."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-008",
+  "lecon": "bc6-filieres-suite",
+  "notion": "La filière aérobie, VO2max et VMA",
+  "remediation": "Relis les diapos 8 et 9. Écris (ou dis) une phrase pour VO2max, une pour VMA, une pour le seuil, avec tes mots, puis compare avec le tableau des mots de la séance.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien de temps la filière aérobie met-elle pour être pleinement en route ?",
+  "choix": [
+   "Immédiatement",
+   "Environ 10 secondes",
+   "1 à 3 minutes",
+   "Une heure"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Elle a besoin que le cœur et la respiration accélèrent pour amener l'oxygène : c'est la plus lente à démarrer.",
+  "definitions": [
+   [
+    "Filière aérobie",
+    "filière qui utilise l'oxygène ; carburants : sucres et graisses."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-009",
+  "lecon": "bc6-filieres-suite",
+  "notion": "La filière aérobie, VO2max et VMA",
+  "remediation": "Relis les diapos 8 et 9. Écris (ou dis) une phrase pour VO2max, une pour VMA, une pour le seuil, avec tes mots, puis compare avec le tableau des mots de la séance.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "VO2max veut dire :",
+  "choix": [
+   "La vitesse maximale en nage libre",
+   "Le volume d'oxygène maximal consommé par minute",
+   "La fréquence cardiaque maximale",
+   "Le volume des poumons"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est la « cylindrée » du moteur aérobie, en millilitres par minute et par kilo.",
+  "definitions": []
+ },
+ {
+  "id": "M4F-010",
+  "lecon": "bc6-filieres-suite",
+  "notion": "La filière aérobie, VO2max et VMA",
+  "remediation": "Relis les diapos 8 et 9. Écris (ou dis) une phrase pour VO2max, une pour VMA, une pour le seuil, avec tes mots, puis compare avec le tableau des mots de la séance.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La VMA, c'est :",
+  "choix": [
+   "La vitesse maximale sur 25 m",
+   "La vitesse de marche active",
+   "La vitesse à laquelle on atteint sa VO2max, tenue 4 à 6 minutes",
+   "La vitesse de récupération"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "On règle souvent l'intensité en pourcentage de la VMA : 60 à 75 % pour l'endurance fondamentale, 90 à 105 % pour le fractionné court.",
+  "definitions": [
+   [
+    "VMA",
+    "vitesse maximale aérobie."
+   ],
+   [
+    "Endurance fondamentale",
+    "effort long et facile, où l'on peut parler."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-011",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Le chevauchement et les filières dans un sauvetage",
+  "remediation": "Reprends le tableau « Un sauvetage, filière par filière » (diapo 12). Pour chaque phase, cache la colonne « filière » et retrouve-la en t'appuyant sur la durée et l'intensité.",
+  "format": "qcm",
+  "etiquette": "Vrai / faux justifié",
+  "enonce": "« Pendant un remorquage de 2 minutes, une seule filière travaille. »",
+  "choix": [
+   "Faux : les trois travaillent ensemble, c'est leur part qui change",
+   "Vrai : seule l'aérobie",
+   "Vrai : seule la lactique",
+   "Vrai : elles se relaient l'une après l'autre"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Le schéma de Howald le montre : les filières se chevauchent. À 2 min, l'aérobie domine déjà, la lactique est encore très présente.",
+  "definitions": []
+ },
+ {
+  "id": "M4F-012",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Le chevauchement et les filières dans un sauvetage",
+  "remediation": "Reprends le tableau « Un sauvetage, filière par filière » (diapo 12). Pour chaque phase, cache la colonne « filière » et retrouve-la en t'appuyant sur la durée et l'intensité.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Plongeon, puis 40 m de nage à fond vers la victime (environ 30 s) : quelle filière domine sur l'ensemble ?",
+  "choix": [
+   "Aérobie",
+   "Aucune",
+   "Anaérobie alactique",
+   "Anaérobie lactique (l'alactique au départ)"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Effort intense de 15 s à 1 min 30 : la lactique domine. L'alactique assure le départ.",
+  "definitions": [
+   [
+    "Anaérobie lactique",
+    "filière sans oxygène, qui utilise les sucres et produit du lactate."
+   ]
+  ]
+ },
+ {
+  "id": "M4F-013",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Le chevauchement et les filières dans un sauvetage",
+  "remediation": "Reprends le tableau « Un sauvetage, filière par filière » (diapo 12). Pour chaque phase, cache la colonne « filière » et retrouve-la en t'appuyant sur la durée et l'intensité.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Une matinée de surveillance, en marchant le long du bassin : quelle filière domine ?",
+  "choix": [
+   "Anaérobie alactique",
+   "Aérobie",
+   "Anaérobie lactique",
+   "Aucune, on ne fait pas d'effort"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Effort long et modéré. Ce qui baisse sur un poste, ce n'est pas l'énergie : c'est l'attention.",
+  "definitions": []
+ },
+ {
+  "id": "M4F-014",
+  "lecon": "bc6-filieres-suite",
+  "notion": "Le chevauchement et les filières dans un sauvetage",
+  "remediation": "Reprends le tableau « Un sauvetage, filière par filière » (diapo 12). Pour chaque phase, cache la colonne « filière » et retrouve-la en t'appuyant sur la durée et l'intensité.",
+  "format": "qcm",
+  "etiquette": "Sécurité",
+  "enonce": "Pendant une série de 4 × 50 m à fond en bassin, un stagiaire s'arrête, essoufflé et pâle, accroché à la ligne d'eau. Que fais-tu en premier ?",
+  "choix": [
+   "Tu le laisses récupérer seul et tu continues ta série",
+   "Tu l'encourages à finir la série",
+   "Tu interromps ta nage, tu restes à côté de lui et tu alertes le formateur",
+   "Tu lui dis de sortir seul de l'eau"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Après un effort lactique intense, un malaise est possible. On ne laisse jamais un nageur en difficulté seul dans l'eau : on reste avec lui et on alerte.",
+  "definitions": []
+ }
+]

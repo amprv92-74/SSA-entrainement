@@ -1,0 +1,1146 @@
+[
+ {
+  "id": "REP-001",
+  "lecon": "bc6-revision",
+  "notion": "L'ATP et les trois filières",
+  "remediation": "Redessine les trois réservoirs de mémoire et écris en face de chacun : sa durée, sa puissance, et une situation de surveillance où il domine. Puis dis à voix haute la phrase « Quand je fais…, je suis en filière…, donc je récupère… » pour trois efforts différents.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "L'ATP, c'est :",
+  "choix": [
+   "Un muscle du haut du corps",
+   "La seule monnaie d'énergie que le muscle sait dépenser",
+   "Un déchet de l'effort",
+   "Une hormone de la récupération"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les trois filières énergétiques ne servent qu'à une chose : refabriquer de l'ATP au fur et à mesure qu'il est dépensé.",
+  "definitions": [
+   [
+    "ATP",
+    "adénosine triphosphate : la seule monnaie d'énergie que le muscle sait dépenser. Les filières servent à la refabriquer."
+   ]
+  ]
+ },
+ {
+  "id": "REP-002",
+  "lecon": "bc6-revision",
+  "notion": "L'ATP et les trois filières",
+  "remediation": "Redessine les trois réservoirs de mémoire et écris en face de chacun : sa durée, sa puissance, et une situation de surveillance où il domine. Puis dis à voix haute la phrase « Quand je fais…, je suis en filière…, donc je récupère… » pour trois efforts différents.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le premier réservoir, celui qui démarre tout de suite et qui est le plus puissant, tient environ :",
+  "choix": [
+   "8 secondes",
+   "1 minute",
+   "5 minutes",
+   "Plusieurs heures"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "C'est la filière du plongeon et des premiers mètres de sprint.",
+  "definitions": [
+   [
+    "Anaérobie alactique",
+    "la filière des efforts très courts et maximaux, jusqu'à une dizaine de secondes. Très puissante, très vite épuisée. « Anaérobie » : sans oxygène. « Alactique » : sans production de lactate."
+   ]
+  ]
+ },
+ {
+  "id": "REP-003",
+  "lecon": "bc6-revision",
+  "notion": "L'ATP et les trois filières",
+  "remediation": "Redessine les trois réservoirs de mémoire et écris en face de chacun : sa durée, sa puissance, et une situation de surveillance où il domine. Puis dis à voix haute la phrase « Quand je fais…, je suis en filière…, donc je récupère… » pour trois efforts différents.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le deuxième réservoir, le lactique, tient environ :",
+  "choix": [
+   "8 secondes",
+   "1 minute",
+   "20 minutes",
+   "Des heures"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est la filière du sprint jusqu'au baigneur, puis du remorquage.",
+  "definitions": [
+   [
+    "Anaérobie lactique",
+    "la filière des efforts intenses d'environ 30 s à 1 min 30. Puissante mais courte. Elle produit du lactate et des ions acides."
+   ]
+  ]
+ },
+ {
+  "id": "REP-004",
+  "lecon": "bc6-revision",
+  "notion": "L'ATP et les trois filières",
+  "remediation": "Redessine les trois réservoirs de mémoire et écris en face de chacun : sa durée, sa puissance, et une situation de surveillance où il domine. Puis dis à voix haute la phrase « Quand je fais…, je suis en filière…, donc je récupère… » pour trois efforts différents.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu tiens ton poste de surveillance trois heures d'affilée. Quelle filière domine ?",
+  "choix": [
+   "L'alactique",
+   "Le lactique",
+   "L'aérobie",
+   "Aucune"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "L'aérobie est moins puissante mais elle ne s'arrête pas. Et sur ce poste, ce n'est pas l'énergie qui limite : c'est l'attention, l'hydratation et la posture.",
+  "definitions": [
+   [
+    "Aérobie",
+    "la filière des efforts longs, qui utilise l'oxygène. Peu de puissance, mais très longtemps."
+   ]
+  ]
+ },
+ {
+  "id": "REP-005",
+  "lecon": "bc6-revision",
+  "notion": "L'ATP et les trois filières",
+  "remediation": "Redessine les trois réservoirs de mémoire et écris en face de chacun : sa durée, sa puissance, et une situation de surveillance où il domine. Puis dis à voix haute la phrase « Quand je fais…, je suis en filière…, donc je récupère… » pour trois efforts différents.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu plonges et tu sprintes vingt mètres vers un baigneur en difficulté. Qu'est-ce que tu dois en déduire pour la suite ?",
+  "choix": [
+   "Le remorquage sera plus facile, tu es lancé",
+   "Tu arrives essoufflé : le remorquage sera plus dur que le sprint lui-même",
+   "La filière aérobie te portera",
+   "Rien, les deux efforts sont indépendants"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le sprint consomme le premier réservoir puis entame le deuxième. Le remorquage démarre donc déjà entamé.",
+  "definitions": []
+ },
+ {
+  "id": "REP-006",
+  "lecon": "bc6-revision",
+  "notion": "Le lactique, l'acidose et la récupération",
+  "remediation": "Réponds sans support à trois questions : qu'est-ce qui me fait ralentir, que devient le lactate, d'où vient la brûlure. Puis explique la différence entre une récupération active et une récupération assise. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le lactate, c'est :",
+  "choix": [
+   "Un déchet qui empoisonne le muscle",
+   "Un produit de l'effort que le corps recycle et réutilise comme carburant",
+   "De l'acide pur",
+   "Une réserve de sucre"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est le point le plus souvent faux. Le lactate est recyclé et sert de carburant.",
+  "definitions": [
+   [
+    "Lactate",
+    "un produit de l'effort intense que le corps recycle et réutilise comme carburant. Ce n'est pas un déchet."
+   ]
+  ]
+ },
+ {
+  "id": "REP-007",
+  "lecon": "bc6-revision",
+  "notion": "Le lactique, l'acidose et la récupération",
+  "remediation": "Réponds sans support à trois questions : qu'est-ce qui me fait ralentir, que devient le lactate, d'où vient la brûlure. Puis explique la différence entre une récupération active et une récupération assise. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La brûlure dans les cuisses ou les épaules pendant un effort intense vient de :",
+  "choix": [
+   "Du lactate lui-même",
+   "De l'acidité qui s'accumule",
+   "Des courbatures",
+   "Du manque de souplesse"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est l'acidose, pas le lactate. L'acidité gêne le fonctionnement du muscle.",
+  "definitions": [
+   [
+    "Acidose",
+    "l'acidité qui s'accumule pendant un effort intense. C'est elle qui brûle, pas le lactate."
+   ]
+  ]
+ },
+ {
+  "id": "REP-008",
+  "lecon": "bc6-revision",
+  "notion": "Le lactique, l'acidose et la récupération",
+  "remediation": "Réponds sans support à trois questions : qu'est-ce qui me fait ralentir, que devient le lactate, d'où vient la brûlure. Puis explique la différence entre une récupération active et une récupération assise. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Après un effort lactique, qu'est-ce qui vide le réservoir le plus vite ?",
+  "choix": [
+   "S'asseoir et ne plus bouger",
+   "Continuer à bouger doucement",
+   "Boire froid",
+   "S'étirer longuement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est la récupération active. Le mouvement doux accélère le retour à la normale.",
+  "definitions": [
+   [
+    "Récupération active",
+    "continuer à bouger doucement après l'effort au lieu de s'arrêter net. Cela accélère le retour à la normale."
+   ]
+  ]
+ },
+ {
+  "id": "REP-009",
+  "lecon": "bc6-revision",
+  "notion": "Le lactique, l'acidose et la récupération",
+  "remediation": "Réponds sans support à trois questions : qu'est-ce qui me fait ralentir, que devient le lactate, d'où vient la brûlure. Puis explique la différence entre une récupération active et une récupération assise. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu te sens prêt à repartir trente secondes après un effort lactique. Que fais-tu ?",
+  "choix": [
+   "Tu repars, la sensation est un bon indicateur",
+   "Tu attends : la sensation revient avant la capacité, et le deuxième effort sera moins bon",
+   "Tu t'arrêtes pour la journée",
+   "Tu doubles l'intensité"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Compte en minutes, pas en secondes, et pas à la sensation.",
+  "definitions": []
+ },
+ {
+  "id": "REP-010",
+  "lecon": "bc6-revision",
+  "notion": "Les étirements et le stretching",
+  "remediation": "Écris la différence entre souplesse, amplitude et étirement, puis dis à quel moment placer un étirement long et à quel moment ne pas en placer. Reprends la séquence en cinq exercices construite en séance.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "« Je m'étire bien avant, comme ça je ne me blesse pas. » Cette phrase est :",
+  "choix": [
+   "Vraie, et démontrée",
+   "Fausse : l'étirement long avant l'effort ne prévient pas la blessure",
+   "Vraie seulement en natation",
+   "Impossible à trancher"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est un résultat de méta-analyse, pas une opinion. On s'étire pour d'autres raisons que la prévention de la blessure.",
+  "definitions": [
+   [
+    "Méta-analyse",
+    "une étude qui rassemble et compare les résultats de nombreuses études déjà publiées, pour en tirer une conclusion plus solide qu'une étude seule."
+   ]
+  ]
+ },
+ {
+  "id": "REP-011",
+  "lecon": "bc6-revision",
+  "notion": "Les étirements et le stretching",
+  "remediation": "Écris la différence entre souplesse, amplitude et étirement, puis dis à quel moment placer un étirement long et à quel moment ne pas en placer. Reprends la séquence en cinq exercices construite en séance.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Avant un effort intense, qu'est-ce qui est le plus utile ?",
+  "choix": [
+   "Des étirements longs et passifs",
+   "Un échauffement progressif avec mobilisation articulaire",
+   "Rien du tout",
+   "Un bain froid"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'étirement long et passif relâche le muscle avant l'effort. L'échauffement progressif prépare le muscle et l'articulation à travailler.",
+  "definitions": [
+   [
+    "Mobilisation articulaire",
+    "faire parcourir à l'articulation toute son amplitude, activement et progressivement, pour préparer le mouvement."
+   ],
+   [
+    "Étirement passif",
+    "maintenir une position d'allongement du muscle sans le contracter."
+   ]
+  ]
+ },
+ {
+  "id": "REP-012",
+  "lecon": "bc6-revision",
+  "notion": "Les étirements et le stretching",
+  "remediation": "Écris la différence entre souplesse, amplitude et étirement, puis dis à quel moment placer un étirement long et à quel moment ne pas en placer. Reprends la séquence en cinq exercices construite en séance.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Souplesse et amplitude articulaire :",
+  "choix": [
+   "Sont deux mots pour la même chose",
+   "La souplesse est la capacité du muscle à s'allonger, l'amplitude est le secteur de mouvement de l'articulation",
+   "L'amplitude ne se travaille pas",
+   "La souplesse ne concerne que les jambes"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les cinq mots à ne pas confondre : souplesse, amplitude, étirement, échauffement, mobilité. Les distinguer est le premier travail.",
+  "definitions": [
+   [
+    "Souplesse",
+    "la capacité du muscle et des tissus à s'allonger."
+   ],
+   [
+    "Amplitude articulaire",
+    "le secteur de mouvement dont dispose une articulation."
+   ]
+  ]
+ },
+ {
+  "id": "REP-013",
+  "lecon": "bc6-revision",
+  "notion": "Les étirements et le stretching",
+  "remediation": "Écris la différence entre souplesse, amplitude et étirement, puis dis à quel moment placer un étirement long et à quel moment ne pas en placer. Reprends la séquence en cinq exercices construite en séance.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu conduis une séquence de stretching de récupération. Tu la places :",
+  "choix": [
+   "Juste avant un parcours chronométré",
+   "Après l'effort, ou sur une séance à part, à faible intensité",
+   "À la place de l'échauffement",
+   "Uniquement le jour du repos complet"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le stretching de récupération se place après l'effort ou sur une séance légère. Il aide le retour à la normale, il ne prépare pas la performance.",
+  "definitions": [
+   [
+    "Stretching",
+    "méthode d'étirement conduite avec des positions tenues, un rythme respiratoire et une progression d'amplitude définis."
+   ]
+  ]
+ },
+ {
+  "id": "REP-014",
+  "lecon": "bc6-revision",
+  "notion": "Le corps dans l'eau, le sauna et le hammam",
+  "remediation": "Liste ce que l'eau change pour le corps (pression, thermorégulation, flottaison, respiration), puis les trois points de vigilance à l'accueil d'un usager en espace bien-être.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Dans l'eau, le corps perd sa chaleur :",
+  "choix": [
+   "Moins vite que dans l'air",
+   "Beaucoup plus vite que dans l'air",
+   "À la même vitesse",
+   "Seulement en eau froide"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'eau conduit la chaleur bien mieux que l'air : c'est ce qui explique le refroidissement, même à température de bassin.",
+  "definitions": [
+   [
+    "Thermorégulation",
+    "l'ensemble des mécanismes par lesquels le corps maintient sa température interne."
+   ]
+  ]
+ },
+ {
+  "id": "REP-015",
+  "lecon": "bc6-revision",
+  "notion": "Le corps dans l'eau, le sauna et le hammam",
+  "remediation": "Liste ce que l'eau change pour le corps (pression, thermorégulation, flottaison, respiration), puis les trois points de vigilance à l'accueil d'un usager en espace bien-être.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La pression de l'eau sur le thorax, en immersion :",
+  "choix": [
+   "N'a aucun effet",
+   "Gêne l'inspiration et demande un effort respiratoire supplémentaire",
+   "Facilite l'inspiration",
+   "Ne concerne que la plongée profonde"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est l'une des contraintes du milieu : le corps dans l'eau ne respire pas comme à l'air libre.",
+  "definitions": []
+ },
+ {
+  "id": "REP-016",
+  "lecon": "bc6-revision",
+  "notion": "Le corps dans l'eau, le sauna et le hammam",
+  "remediation": "Liste ce que l'eau change pour le corps (pression, thermorégulation, flottaison, respiration), puis les trois points de vigilance à l'accueil d'un usager en espace bien-être.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Un usager sort du sauna et veut enchaîner tout de suite un bain très froid, puis repartir nager. À l'accueil, qu'est-ce que tu vérifies d'abord ?",
+  "choix": [
+   "Rien, c'est son choix",
+   "S'il s'est hydraté, depuis combien de temps il est dedans, et s'il a un antécédent qui contre-indique le chaud",
+   "Son abonnement",
+   "Sa technique de nage"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'accueil en espace bien-être porte sur la durée d'exposition, l'hydratation et les contre-indications. Le passage chaud-froid brutal n'est pas anodin.",
+  "definitions": [
+   [
+    "Contre-indication",
+    "une situation ou un état de santé pour lequel une pratique est déconseillée ou interdite."
+   ],
+   [
+    "Sauna",
+    "chaleur sèche, température élevée, humidité faible."
+   ],
+   [
+    "Hammam",
+    "chaleur humide, température plus basse, humidité proche de la saturation."
+   ]
+  ]
+ },
+ {
+  "id": "REP-017",
+  "lecon": "bc6-revision",
+  "notion": "Le corps dans l'eau, le sauna et le hammam",
+  "remediation": "Liste ce que l'eau change pour le corps (pression, thermorégulation, flottaison, respiration), puis les trois points de vigilance à l'accueil d'un usager en espace bien-être.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La flottaison et l'allègement du corps dans l'eau font que :",
+  "choix": [
+   "L'effort est toujours plus facile qu'à sec",
+   "Les appuis changent : le gainage et l'équilibre deviennent déterminants",
+   "La force n'intervient plus",
+   "La fatigue n'existe plus"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le corps perd ses appuis au sol : la tenue du tronc prend le relais.",
+  "definitions": [
+   [
+    "Gainage",
+    "le travail de maintien du tronc qui permet de transmettre la force entre le haut et le bas du corps sans se déformer."
+   ]
+  ]
+ },
+ {
+  "id": "REP-018",
+  "lecon": "bc6-revision",
+  "notion": "Les prérogatives et le parcours",
+  "remediation": "Écris en une phrase ce que le diplôme autorise, et en une phrase ce qu'il n'autorise pas. Puis cite deux voies d'évolution et ce qu'elles demandent.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pour surveiller une baignade d'accès payant, le socle indique qu'il faut :",
+  "choix": [
+   "Rien de plus que le diplôme",
+   "Une déclaration d'activité auprès du préfet",
+   "Le BPJEPS",
+   "Une autorisation de l'employeur seule"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La voie est confirmée par une réponse ministérielle d'octobre 2026 ; les modalités de la déclaration restent à préciser. N'engage pas une démarche sur une information marquée à vérifier.",
+  "definitions": [
+   [
+    "Déclaration d'activité",
+    "la démarche auprès du préfet qui permet de surveiller une baignade d'accès payant."
+   ]
+  ]
+ },
+ {
+  "id": "REP-019",
+  "lecon": "bc6-revision",
+  "notion": "Les prérogatives et le parcours",
+  "remediation": "Écris en une phrase ce que le diplôme autorise, et en une phrase ce qu'il n'autorise pas. Puis cite deux voies d'évolution et ce qu'elles demandent.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pour animer une activité aquatique avec un public, et pas seulement le surveiller :",
+  "choix": [
+   "Le diplôme suffit",
+   "Il faut une formation complémentaire",
+   "C'est interdit dans tous les cas",
+   "Il suffit de l'accord du chef de bassin"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est le seul point de la liste des évolutions qui soit donné comme certain : le diplôme seul ne suffit pas.",
+  "definitions": []
+ },
+ {
+  "id": "REP-020",
+  "lecon": "bc6-revision",
+  "notion": "Les prérogatives et le parcours",
+  "remediation": "Écris en une phrase ce que le diplôme autorise, et en une phrase ce qu'il n'autorise pas. Puis cite deux voies d'évolution et ce qu'elles demandent.",
+  "format": "qcm",
+  "etiquette": "Organisation",
+  "enonce": "Avant de faire travailler le groupe dans la salle, qu'est-ce que tu vérifies ?",
+  "choix": [
+   "Rien, la salle est réservée donc elle est conforme",
+   "L'espace par stagiaire, l'état du sol, le matériel et le sens de circulation",
+   "Seulement le nombre de tapis",
+   "Seulement l'heure de fin"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La sécurisation de l'espace de pratique fait partie du métier : espace, sol, matériel, circulation, et un point d'eau accessible.",
+  "definitions": []
+ },
+ {
+  "id": "REV-001",
+  "lecon": "bc6-revision",
+  "notion": "Les filières énergétiques",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "L'ATP",
+  "enonce": "L'ATP",
+  "choix": [
+   "est la seule forme d'énergie que le muscle sait utiliser directement.",
+   "est stockée en grande quantité : plusieurs minutes d'effort.",
+   "est refabriquée en permanence par trois filières.",
+   "une fois utilisée, devient de l'ADP (adénosine diphosphate)."
+  ],
+  "reponse": [
+   0,
+   2,
+   3
+  ],
+  "explication": "ATP = adénosine triphosphate, la « monnaie d'énergie » du muscle. La réserve ne dure que 2 à 3 secondes.",
+  "definitions": []
+ },
+ {
+  "id": "REV-002",
+  "lecon": "bc6-revision",
+  "notion": "Les filières énergétiques",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "La filière anaérobie alactique",
+  "enonce": "La filière anaérobie alactique",
+  "choix": [
+   "utilise la phosphocréatine (PCr).",
+   "produit du lactate.",
+   "domine les efforts maximaux de moins de 8 à 10 s.",
+   "met 1 à 3 minutes à démarrer."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "Anaérobie = sans oxygène ; alactique = sans lactate. Immédiate, la plus puissante, vide en moins de 10 s. La PCr se recharge à moitié en 30 s environ, presque entièrement en 3 à 5 min.",
+  "definitions": []
+ },
+ {
+  "id": "REV-003",
+  "lecon": "bc6-revision",
+  "notion": "Les filières énergétiques",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "La filière anaérobie lactique",
+  "enonce": "La filière anaérobie lactique",
+  "choix": [
+   "découpe le glucose ou le glycogène sans assez d'oxygène.",
+   "fournit environ 2 ATP par glucose.",
+   "domine les efforts intenses de 15 s à 1 min 30 environ.",
+   "peut fonctionner plusieurs heures."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "Glycogène = sucre stocké dans les muscles et le foie. Rapide mais peu rentable : 2 ATP par glucose.",
+  "definitions": []
+ },
+ {
+  "id": "REV-004",
+  "lecon": "bc6-revision",
+  "notion": "Les filières énergétiques",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "La filière aérobie",
+  "enonce": "La filière aérobie",
+  "choix": [
+   "utilise l'oxygène dans la mitochondrie.",
+   "peut utiliser les sucres et les graisses.",
+   "est la plus puissante des trois.",
+   "a la plus grande capacité."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Mitochondrie = « centrale » de la cellule. Environ 30 ATP par glucose, 15 fois plus rentable que sans oxygène, mais lente à démarrer (1 à 3 min).",
+  "definitions": []
+ },
+ {
+  "id": "REV-005",
+  "lecon": "bc6-revision",
+  "notion": "Les filières énergétiques",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Le chevauchement des filières",
+  "enonce": "Le chevauchement des filières",
+  "choix": [
+   "Les trois filières fonctionnent toujours ensemble.",
+   "Elles se relaient strictement l'une après l'autre.",
+   "La part de chacune dépend de la durée et de l'intensité.",
+   "Le schéma de Howald (1974) le représente."
+  ],
+  "reponse": [
+   0,
+   2,
+   3
+  ],
+  "explication": "Vers 1 min à 1 min 15 d'effort maximal, les parts aérobie et anaérobie s'égalisent.",
+  "definitions": []
+ },
+ {
+  "id": "REV-006",
+  "lecon": "bc6-revision",
+  "notion": "Lactate, acidose, VO2max et VMA",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Le lactate",
+  "enonce": "Le lactate",
+  "choix": [
+   "est un déchet qui reste plusieurs jours dans le muscle.",
+   "est réutilisé comme carburant par le cœur et le foie.",
+   "est éliminé en 30 min à 1 h environ.",
+   "provoque les courbatures du lendemain."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "On disait « acide lactique » ; dans le corps, c'est du lactate. Les courbatures (24 à 72 h après) n'ont rien à voir avec lui.",
+  "definitions": []
+ },
+ {
+  "id": "REV-007",
+  "lecon": "bc6-revision",
+  "notion": "Lactate, acidose, VO2max et VMA",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "L'acidose",
+  "enonce": "L'acidose",
+  "choix": [
+   "correspond à une hausse de l'acidité du muscle (baisse du pH).",
+   "vient de l'accumulation d'ions hydrogène.",
+   "donne la sensation de brûlure et fait perdre de la force.",
+   "rend les gestes plus précis."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "pH = mesure de l'acidité, de 0 (très acide) à 14. Ion hydrogène (H+) = particule qui rend un milieu acide.",
+  "definitions": []
+ },
+ {
+  "id": "REV-008",
+  "lecon": "bc6-revision",
+  "notion": "Lactate, acidose, VO2max et VMA",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Récupérer après un effort lactique",
+  "enonce": "Récupérer après un effort lactique",
+  "choix": [
+   "Nager souple quelques minutes élimine le lactate plus vite.",
+   "S'arrêter net et rester immobile est toujours le plus efficace.",
+   "La récupération active consiste à continuer à bouger doucement.",
+   "Le lactate disparaît en 5 secondes."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "Récupération active = bouger doucement ; passive = s'arrêter.",
+  "definitions": []
+ },
+ {
+  "id": "REV-009",
+  "lecon": "bc6-revision",
+  "notion": "Lactate, acidose, VO2max et VMA",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "VO2max",
+  "enonce": "VO2max",
+  "choix": [
+   "est le volume d'oxygène maximal consommé par minute.",
+   "s'exprime en ml/min/kg.",
+   "est la vitesse maximale sur 25 m.",
+   "mesure la « cylindrée » du moteur aérobie."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Plus la VO2max est haute, plus on produit d'énergie avec oxygène.",
+  "definitions": []
+ },
+ {
+  "id": "REV-010",
+  "lecon": "bc6-revision",
+  "notion": "Lactate, acidose, VO2max et VMA",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "VMA et seuil",
+  "enonce": "VMA et seuil",
+  "choix": [
+   "La VMA est la vitesse à laquelle on atteint sa VO2max.",
+   "On tient sa VMA environ 4 à 6 minutes.",
+   "Au-delà du seuil, le lactate s'accumule plus vite qu'il n'est éliminé.",
+   "L'endurance fondamentale se fait au-dessus de 100 % de la VMA."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "VMA = vitesse maximale aérobie. Endurance fondamentale : 60 à 75 % de la VMA, on peut parler. Seuil : intensité où l'acidose commence.",
+  "definitions": []
+ },
+ {
+  "id": "REV-011",
+  "lecon": "bc6-revision",
+  "notion": "La surcompensation et la récupération",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le principe de la surcompensation",
+  "enonce": "Le principe de la surcompensation",
+  "choix": [
+   "C'est l'entraînement lui-même qui rend plus fort, pendant l'effort.",
+   "C'est la récupération qui suit l'entraînement qui reconstruit, un peu au-dessus du niveau de départ.",
+   "Juste après une séance intense, la capacité est plus basse qu'avant.",
+   "Sans nouvelle charge, le bénéfice finit par se perdre."
+  ],
+  "reponse": [
+   1,
+   2,
+   3
+  ],
+  "explication": "Surcompensation = reconstruction un peu au-dessus du niveau de départ après un effort suivi d'une récupération suffisante.",
+  "definitions": []
+ },
+ {
+  "id": "REV-012",
+  "lecon": "bc6-revision",
+  "notion": "La surcompensation et la récupération",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Les cinq temps de la courbe, dans l'ordre",
+  "enonce": "Les cinq temps de la courbe, dans l'ordre",
+  "choix": [
+   "Charge → fatigue → récupération → surcompensation → retour.",
+   "Fatigue → charge → récupération → retour → surcompensation.",
+   "Charge → surcompensation → fatigue → récupération → retour."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "La séance suivante se place pendant la phase de surcompensation.",
+  "definitions": []
+ },
+ {
+  "id": "REV-013",
+  "lecon": "bc6-revision",
+  "notion": "La surcompensation et la récupération",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Les horloges de la récupération",
+  "enonce": "Les horloges de la récupération",
+  "choix": [
+   "La phosphocréatine se recharge en quelques minutes.",
+   "Le glycogène se recharge en 24 à 48 h, avec assez de glucides dans l'alimentation.",
+   "Le cœur et les vaisseaux s'adaptent en une nuit.",
+   "Les fibres musculaires se réparent en 1 à 3 jours."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Glucides = sucres de l'alimentation (pâtes, riz, pain, fruits). Chaque système récupère à son rythme ; cœur, vaisseaux et mitochondries s'adaptent sur plusieurs semaines.",
+  "definitions": []
+ },
+ {
+  "id": "REV-014",
+  "lecon": "bc6-revision",
+  "notion": "La surcompensation et la récupération",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Placer la séance suivante",
+  "enonce": "Placer la séance suivante",
+  "choix": [
+   "Trop tôt : la fatigue s'accumule et la technique se dégrade.",
+   "Au bon moment : chaque séance repart un peu plus haut.",
+   "Trop tard : le bénéfice est retombé, on stagne.",
+   "Le moment n'a aucune importance si la séance est dure."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "Ce sont les trois scénarios vus en séance.",
+  "definitions": []
+ },
+ {
+  "id": "REV-015",
+  "lecon": "bc6-revision",
+  "notion": "La surcompensation et la récupération",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Les pièges du ressenti",
+  "enonce": "Les pièges du ressenti",
+  "choix": [
+   "Se sentir bien le lendemain prouve qu'on est totalement récupéré.",
+   "Le ressenti revient avant la capacité.",
+   "Les courbatures ne mesurent pas la récupération.",
+   "Pas de courbatures = séance inutile."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "On compte en heures, pas en sensations. Courbatures = douleurs musculaires 24 à 72 h après un effort inhabituel.",
+  "definitions": []
+ },
+ {
+  "id": "REV-016",
+  "lecon": "bc6-revision",
+  "notion": "Surcompensation et musculation",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Répétitions, séries et RM",
+  "enonce": "Répétitions, séries et RM",
+  "choix": [
+   "Une série est un groupe de répétitions enchaînées sans pause.",
+   "Le 1RM est la charge la plus lourde qu'on peut soulever une seule fois.",
+   "On règle souvent les charges en pourcentage du 1RM.",
+   "RM veut dire « récupération minimale »."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "RM = répétition maximale. 10RM = la charge qu'on peut soulever 10 fois, pas une de plus.",
+  "definitions": []
+ },
+ {
+  "id": "REV-017",
+  "lecon": "bc6-revision",
+  "notion": "Surcompensation et musculation",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les réglages types en musculation",
+  "enonce": "Les réglages types en musculation",
+  "choix": [
+   "Force maximale : 1 à 5 répétitions, 85 à 100 % du 1RM, 3 à 5 min de récupération.",
+   "Hypertrophie : 6 à 12 répétitions, 65 à 85 % du 1RM, 1 à 2 min de récupération.",
+   "Endurance de force : 15 répétitions et plus, moins de 65 % du 1RM, récupération courte.",
+   "Force maximale : 30 répétitions avec 20 s de récupération."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "Hypertrophie = augmentation du volume du muscle. Ce sont des repères, adaptés à la personne et à son niveau.",
+  "definitions": []
+ },
+ {
+  "id": "REV-018",
+  "lecon": "bc6-revision",
+  "notion": "Surcompensation et musculation",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Surcompensation en musculation",
+  "enonce": "Surcompensation en musculation",
+  "choix": [
+   "Après une séance lourde, le même groupe musculaire a besoin de 48 à 72 h avant d'être retravaillé lourdement.",
+   "On peut travailler les jambes pendant que les épaules récupèrent.",
+   "Il faut refaire les mêmes muscles à fond tous les jours pour progresser plus vite.",
+   "Alterner les groupes musculaires sur des jours différents s'appelle un « split »."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Split (mot anglais : « séparer ») = répartir les groupes musculaires sur des jours différents.",
+  "definitions": []
+ },
+ {
+  "id": "REV-019",
+  "lecon": "bc6-revision",
+  "notion": "Surcompensation et musculation",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "La surcharge progressive",
+  "enonce": "La surcharge progressive",
+  "choix": [
+   "On augmente peu à peu la charge pour continuer à progresser.",
+   "On change une seule variable à la fois : la charge, ou les répétitions, ou les séries.",
+   "On augmente charge, répétitions et séries en même temps.",
+   "Sans augmentation progressive, le corps finit par ne plus s'adapter."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Si l'on change tout en même temps, on ne sait plus ce qui a produit l'effet, et le risque de surcharge augmente.",
+  "definitions": []
+ },
+ {
+  "id": "REV-020",
+  "lecon": "bc6-revision",
+  "notion": "Surcompensation et musculation",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les méthodes vues",
+  "enonce": "Les méthodes vues",
+  "choix": [
+   "Superset : deux exercices enchaînés sans pause, souvent un agoniste puis son antagoniste.",
+   "Pyramidal : la durée ou le nombre de répétitions monte puis redescend (10-20-30-40-30-20-10 s).",
+   "Circuit training : plusieurs ateliers enchaînés, avec des temps d'effort et de récupération fixés.",
+   "Superset : une seule répétition très lourde."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "Agoniste = muscle qui fait le mouvement ; antagoniste = muscle qui fait le mouvement inverse (ex. : pectoraux / dos).",
+  "definitions": []
+ },
+ {
+  "id": "REV-021",
+  "lecon": "bc6-revision",
+  "notion": "Endurance et endurance de force",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "L'endurance de force",
+  "enonce": "L'endurance de force",
+  "choix": [
+   "C'est la capacité à répéter ou maintenir longtemps un effort contre une résistance.",
+   "Elle se travaille avec des charges légères à modérées et beaucoup de répétitions.",
+   "Elle se travaille avec des récupérations courtes (30 s à 1 min 30).",
+   "Elle n'a aucun rapport avec le sauvetage."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "Charges de moins de 65 % du 1RM, 15 répétitions et plus, ou des temps d'effort de 30 s à 2 min.",
+  "definitions": []
+ },
+ {
+  "id": "REV-022",
+  "lecon": "bc6-revision",
+  "notion": "Endurance et endurance de force",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Endurance de force et filières",
+  "enonce": "Endurance de force et filières",
+  "choix": [
+   "Une série longue et intense en endurance de force sollicite surtout la filière lactique.",
+   "Une série de 1 répétition maximale sollicite surtout la filière alactique.",
+   "L'endurance de force ne sollicite que la filière aérobie.",
+   "Plus la série dure, plus la part aérobie augmente."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "On retrouve le chevauchement des filières : c'est la durée et l'intensité de la série qui décident.",
+  "definitions": []
+ },
+ {
+  "id": "REV-023",
+  "lecon": "bc6-revision",
+  "notion": "Endurance et endurance de force",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "L'endurance (aérobie)",
+  "enonce": "L'endurance (aérobie)",
+  "choix": [
+   "Capacité aérobie : tenir longtemps un effort modéré.",
+   "Puissance aérobie : tenir un effort élevé, proche de la VMA.",
+   "Une séance d'endurance facile se récupère en 12 à 24 h.",
+   "Une séance d'endurance facile demande une semaine de repos."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "L'endurance facile peut s'enchaîner ; elle sert même de récupération active.",
+  "definitions": []
+ },
+ {
+  "id": "REV-024",
+  "lecon": "bc6-revision",
+  "notion": "Endurance et endurance de force",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Construire sa semaine",
+  "enonce": "Construire sa semaine",
+  "choix": [
+   "Deux séances dures par semaine, bien espacées.",
+   "Entre deux séances dures : technique ou endurance facile.",
+   "Le même parcours chronométré à fond tous les jours.",
+   "Au moins un jour de repos complet."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "C'est l'application directe de la surcompensation.",
+  "definitions": []
+ },
+ {
+  "id": "REV-025",
+  "lecon": "bc6-revision",
+  "notion": "Endurance et endurance de force",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Le gainage",
+  "enonce": "Le gainage",
+  "choix": [
+   "Ce sont des exercices de maintien du tronc, sans bouger.",
+   "Il aide à garder l'alignement du corps pendant le remorquage.",
+   "Il est coûteux : il faut 72 h avant d'en refaire.",
+   "Une séance de gainage à faible intensité peut suivre une grosse séance."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Gainage, mobilité et technique à faible intensité se récupèrent en 12 à 24 h.",
+  "definitions": []
+ },
+ {
+  "id": "REV-026",
+  "lecon": "bc6-revision",
+  "notion": "Du côté du métier et de la certification",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Les gestes du sauvetage et les filières",
+  "enonce": "Les gestes du sauvetage et les filières",
+  "choix": [
+   "Le départ et le plongeon : filière alactique.",
+   "La nage d'approche rapide sur 25 à 50 m : surtout filière lactique.",
+   "Le remorquage jusqu'au bord : endurance de force, filière lactique puis aérobie.",
+   "Tenir un poste de surveillance : filière alactique."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "Nage d'approche, remorquage avec bouée tube, sortie par les échelles : ce sont des gestes du domaine V du référentiel SSA (« participer à une action coordonnée de sauvetage »).",
+  "definitions": []
+ },
+ {
+  "id": "REV-027",
+  "lecon": "bc6-revision",
+  "notion": "Du côté du métier et de la certification",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Se préparer aux épreuves physiques",
+  "enonce": "Se préparer aux épreuves physiques",
+  "choix": [
+   "Refaire le parcours complet à fond tous les jours fait progresser plus vite.",
+   "Un parcours chronométré complet se refait après 48 à 72 h.",
+   "L'endurance de force (remorquage, palmage) se prépare aussi hors du bassin, en circuit.",
+   "Les jours entre deux grosses séances servent à la technique."
+  ],
+  "reponse": [
+   1,
+   2,
+   3
+  ],
+  "explication": "Chaque passage « trop tôt » part d'un niveau plus bas que le précédent.",
+  "definitions": []
+ },
+ {
+  "id": "REV-028",
+  "lecon": "bc6-revision",
+  "notion": "Du côté du métier et de la certification",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Sur un poste de surveillance",
+  "enonce": "Sur un poste de surveillance",
+  "choix": [
+   "Ce qui baisse en premier avec la fatigue, c'est la vigilance.",
+   "Le sommeil fait partie de la récupération et de la sécurité du public.",
+   "La fatigue nerveuse dégrade le balayage visuel et les décisions.",
+   "Un sauveteur fatigué surveille aussi bien qu'un sauveteur reposé."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "Vigilance = capacité à rester attentif longtemps.",
+  "definitions": []
+ },
+ {
+  "id": "REV-029",
+  "lecon": "bc6-revision",
+  "notion": "Du côté du métier et de la certification",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Le surentraînement",
+  "enonce": "Le surentraînement",
+  "choix": [
+   "Performances en baisse sur plusieurs semaines.",
+   "Sommeil dégradé, plus d'envie.",
+   "Une seule séance ratée suffit à le diagnostiquer.",
+   "On enlève une séance dure sans chercher à « rattraper »."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Surentraînement = baisse durable de la performance par manque prolongé de récupération. Si ça dure ou s'accompagne de douleurs : avis médical.",
+  "definitions": []
+ },
+ {
+  "id": "REV-030",
+  "lecon": "bc6-revision",
+  "notion": "Du côté du métier et de la certification",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Sécurité pendant l'entraînement",
+  "enonce": "Sécurité pendant l'entraînement",
+  "choix": [
+   "On ne fait jamais d'apnée en état de fatigue.",
+   "On ne fait jamais d'apnée sans surveillance.",
+   "Un nageur qui s'arrête essoufflé et pâle reste seul pour récupérer.",
+   "On reste avec un nageur en difficulté et on alerte."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Apnée = arrêt volontaire de la respiration, ici sous l'eau. Le socle cite l'apnée et ses dangers parmi les risques à analyser (domaine II).",
+  "definitions": []
+ }
+]

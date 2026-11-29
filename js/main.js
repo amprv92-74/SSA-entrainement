@@ -1,0 +1,298 @@
+// Application SSA : navigation, écrans, sessions. Contenus dans data/, moteur dans pedagogy/, rendus dans questions/ et 3d/.
+import { getModules, getFichier, toutesQuestions } from './core/data.js';
+import { store } from './core/store.js';
+import { tirageLecon, tirageExamen, bilan, statut, STATUTS, melange, estJuste } from './pedagogy/engine.js';
+import { renderTexte, esc, defsHTML } from './questions/qcm.js';
+import { renderReperage } from './questions/reperage3d.js';
+import { voxelSVG, ICO } from './ui/icons.js';
+import { suivi, suivreTemps } from './core/suivi.js';
+
+const app = document.getElementById('app');
+const main = document.getElementById('main');
+let M = null, themeCourant = 'prepa', session = null, nettoyer = null;
+
+const reduire = () => store.reglages().mouvement === 'reduites' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+function appliquerReglages() {
+  document.documentElement.dataset.texte = store.reglages().texte;
+  document.documentElement.dataset.mouvement = reduire() ? 'reduit' : 'normal';
+}
+const pastille = s => `<span class="st ${STATUTS[s].cls}">${STATUTS[s].ico} ${STATUTS[s].lib}</span>`;
+const diff = n => `<span class="diff" aria-label="Difficulté ${n} sur 3">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
+
+// ---------- Navigation ----------
+const ECRANS = { accueil: ecranAccueil, modules: ecranModules, progression: ecranProgression, reglages: ecranReglages };
+function nav(actif) {
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === actif));
+}
+async function router() {
+  if (nettoyer) { nettoyer(); nettoyer = null; }
+  if (session && session.timer) clearInterval(session.timer);
+  session = null;
+  const r = (location.hash || '#accueil').slice(1);
+  const f = ECRANS[r] || ecranAccueil; nav(ECRANS[r] ? r : 'accueil');
+  app.classList.remove('en-activite');
+  await f(); main.scrollTop = 0; window.scrollTo(0, 0);
+}
+function aller(r) { if (location.hash === '#' + r) router(); else location.hash = r; }
+
+// ---------- Accueil ----------
+async function ecranAccueil() {
+  const couleurs = { navy: 'c-navy', gold: 'c-gold', coral: 'c-coral', water: 'c-water' };
+  const prog = t => { if (!t.lecons) return null; const v = t.lecons.map(l => store.meilleur(l)).filter(x => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const der = store.get().essais[0];
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><span class="eyebrow">SSA · Entraînement</span></div>
+    <h1 class="big">Prêt pour<br>le poste ?</h1>
+    <div class="grid4">${M.themes.map(t => { const p = prog(t); return `
+      <button type="button" class="card ${couleurs[t.couleur]}" data-theme="${t.id}">
+        <span class="ic">${voxelSVG(t.icone)}</span><b>${esc(t.titre)}</b><small>${esc(t.sous)}</small>
+        ${p !== null ? `<span class="mini"><i style="width:${p}%"></i></span>` : ''}</button>`; }).join('')}</div>
+    ${der ? `<button type="button" class="reprendre" data-lecon="${der.lecon}"><span><small>Dernière activité</small><b>${esc(der.titre)}</b></span><span>${Math.round(100 * der.pts / der.total)} % ›</span></button>` : ''}
+    <div class="links"><a href="#modules">‹ Plan de formation</a><a href="#progression">Ma progression ›</a></div>
+  </div>`;
+  main.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => {
+    const t = M.themes.find(x => x.id === b.dataset.theme);
+    if (t.mode === 'examen') lancerExamen(); else { themeCourant = t.id; aller('modules'); }
+  }));
+  const rep = main.querySelector('.reprendre'); if (rep) rep.addEventListener('click', () => lancerLecon(rep.dataset.lecon));
+}
+
+// ---------- Modules (leçons d'un thème) ----------
+async function ecranModules() {
+  const themes = M.themes.filter(t => t.lecons);
+  const t = themes.find(x => x.id === themeCourant) || themes[0];
+  const fichiers = {};
+  for (const id of t.lecons) { const l = M.lecons[id]; if (l.fichier && !fichiers[l.fichier]) fichiers[l.fichier] = await getFichier(l.fichier); }
+  const nbQ = id => { const l = M.lecons[id]; if (!l.fichier) return 0; return fichiers[l.fichier].filter(q => l.partie ? q.partie === l.partie : q.lecon === id).length; };
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><span class="eyebrow">Plan de formation${t.bloc ? ' · ' + t.bloc : ''}</span></div>
+    <div class="pills" role="tablist">${themes.map(x => `<button type="button" role="tab" class="pill ${x.id === t.id ? 'on' : ''}" aria-selected="${x.id === t.id}" data-t="${x.id}">${esc(x.titre)}</button>`).join('')}</div>
+    <div class="lecons">${t.lecons.map(id => {
+      const l = M.lecons[id];
+      if (l.verrou) return `<div class="lesson locked"><div><h3>${esc(l.titre)}</h3><p>Se débloque après la séance</p></div><span aria-label="verrouillé">🔒</span></div>`;
+      const best = store.meilleur(id), n = nbQ(id);
+      const info = `${l.format === '3d' ? 'Scène 3D' : n + ' questions'}${l.desc && l.format !== '3d' ? ' · ' + esc(l.desc) : ''}`;
+      if (l.recent) return `<button type="button" class="lesson recent" data-l="${id}"><div><span class="tag">RÉCENT</span><h3>${esc(l.titre)}</h3><p>${info} · ${diff(l.difficulte)}</p>${best !== null ? `<p>Meilleur score : ${best} %</p>` : ''}</div><span class="go">›</span><span class="blob"></span></button>`;
+      return `<button type="button" class="lesson" data-l="${id}"><div class="grow"><h3>${l.format === '3d' ? '<span class="b3d">3D</span> ' : ''}${esc(l.titre)}</h3><p>${info} · ${diff(l.difficulte)}</p>
+        ${best !== null ? `<div class="bar"><i style="width:${best}%"></i></div><p class="small">Meilleur score : ${best} % · ${STATUTS[statut(best)].lib}</p>` : ''}</div><span class="go">›</span></button>`;
+    }).join('')}</div></div>`;
+  main.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { themeCourant = b.dataset.t; ecranModules(); }));
+  main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => lancerLecon(b.dataset.l)));
+}
+
+// ---------- Sessions ----------
+async function lancerLecon(id) {
+  const l = M.lecons[id]; const questions = await tirageLecon(id);
+  demarrer({ type: 'lecon', lecon: id, titre: l.titre, questions });
+}
+async function lancerExamen() {
+  const questions = await tirageExamen();
+  demarrer({ type: 'examen', lecon: 'examen-blanc', titre: 'Examen blanc', questions, reponses: {}, reste: M.examen.duree });
+}
+function demarrer(s) {
+  if (nettoyer) { nettoyer(); nettoyer = null; }
+  session = Object.assign({ i: 0, resultats: [], t0: Date.now() }, s); nav(''); app.classList.add('en-activite'); afficherQuestion();
+}
+function enTete(s) {
+  const n = s.questions.length;
+  return `<div class="act-top"><button type="button" class="round" data-act="quitter" aria-label="Quitter l'activité">‹</button>
+    <span class="act-titre">${esc(s.titre)}</span>
+    ${s.type === 'examen' ? `<span class="timer" aria-live="off">${fmt(s.reste)}</span>` : n > 1 ? `<span class="count">${s.i + 1} / ${n}</span>` : ''}</div>
+    <div class="progress" aria-hidden="true"><i style="width:${100 * (s.i) / n}%"></i></div>`;
+}
+const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+function afficherQuestion() {
+  if (nettoyer) { nettoyer(); nettoyer = null; }
+  const s = session, q = s.questions[s.i];
+  if (q.format === 'reperage_3d') {
+    main.innerHTML = `<div class="act act-3d">${enTete(s)}<div class="stage"></div><div class="sheet"></div></div>`;
+    nettoyer = renderReperage(q, main.querySelector('.stage'), main.querySelector('.sheet'), { reduire: reduire(), onFin: r => { s.resultats.push(r); suivante(); } });
+  } else {
+    main.innerHTML = `<div class="act">${enTete(s)}<div class="qzone"></div>${s.type === 'examen' ? `<div class="exam-nav"><button type="button" class="btn sec" data-act="prec" ${s.i === 0 ? 'disabled' : ''}>‹ Précédente</button><button type="button" class="btn sec" data-act="terminer">Terminer l'examen</button></div>` : ''}</div>`;
+    renderTexte(q, main.querySelector('.qzone'), {
+      mode: s.type === 'examen' ? 'examen' : 'lecon', reponseExamen: s.reponses && s.reponses[q.id],
+      onFin: r => {
+        if (s.type === 'examen') { s.reponses[q.id] = r.choix; if (r.provisoire) return; return suivante(); }
+        s.resultats.push(r); suivante();
+      }
+    });
+    if (s.type === 'examen') {
+      main.querySelector('[data-act=prec]').addEventListener('click', () => { s.i--; afficherQuestion(); });
+      main.querySelector('[data-act=terminer]').addEventListener('click', e => confirmer(e.target, 'Terminer maintenant ?', finExamen));
+      if (!s.timer) s.timer = setInterval(() => { s.reste--; const t = main.querySelector('.timer'); if (t) { t.textContent = fmt(s.reste); t.classList.toggle('warn', s.reste <= 300); } if (s.reste <= 0) finExamen(); }, 1000);
+    }
+  }
+  main.querySelector('[data-act=quitter]').addEventListener('click', e => {
+    const fait = s.resultats.length || (s.reponses && Object.keys(s.reponses).length);
+    if (fait) confirmer(e.currentTarget, 'Quitter ? Ta progression sur cette activité sera perdue.', () => aller('modules')); else aller(s.type === 'examen' ? 'accueil' : 'modules');
+  });
+  main.scrollTop = 0; window.scrollTo(0, 0);
+  const h = main.querySelector('.q-enonce'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+// Confirmation dans la page (les boîtes de dialogue du navigateur ne sont pas utilisées)
+function confirmer(ancre, texte, ok) {
+  document.querySelectorAll('.confirm').forEach(x => x.remove());
+  const d = document.createElement('div'); d.className = 'confirm'; d.setAttribute('role', 'alertdialog');
+  d.innerHTML = `<p>${esc(texte)}</p><div><button type="button" class="btn sec">Annuler</button><button type="button" class="btn pri">Confirmer</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector('.sec').addEventListener('click', () => d.remove());
+  d.querySelector('.pri').addEventListener('click', () => { d.remove(); ok(); });
+  d.querySelector('.pri').focus();
+}
+function suivante() {
+  const s = session; s.i++;
+  if (s.i < s.questions.length) afficherQuestion(); else if (s.type === 'examen') finExamen(); else finLecon();
+}
+
+// ---------- Correction ----------
+function enregistrer(s, b, res) {
+  suivi.noter('activite', { lecon: s.lecon, titre: s.titre, mode: s.type, secondes: Math.round((Date.now() - s.t0) / 1000), pts: b.pts, total: b.total,
+    notions: Object.fromEntries(Object.entries(b.notions).map(([k, v]) => [k, { statut: v.statut, pts: v.pts, n: v.n }])),
+    reponses: (res || []).map(r => ({ id: r.q.id, ok: r.ok, essai: r.essai, cert: r.cert != null ? ['Sûr', 'Hésitant', 'Au hasard'][r.cert] : undefined })) });
+  store.ajouterEssai({ lecon: s.lecon, titre: s.titre, date: new Date().toISOString(), pts: b.pts, total: b.total,
+    notions: Object.fromEntries(Object.entries(b.notions).map(([k, v]) => [k, { pts: v.pts, n: v.n }])) });
+}
+function finLecon() {
+  const s = session; if (nettoyer) { nettoyer(); nettoyer = null; }
+  const b = bilan(s.resultats); enregistrer(s, b, s.resultats);
+  const pct = Math.round(100 * b.pts / b.total);
+  const rates = s.resultats.filter(r => r.q.format !== 'reperage_3d' && !(r.ok && r.essai === 1));
+  const hasard = s.resultats.filter(r => r.ok && r.cert === 2).length;
+  const r3d = s.resultats.find(r => r.q.format === 'reperage_3d');
+  const facettes = Array.from({ length: 9 }, (_, i) => `<rect x="${8 + (i % 3) * 16}" y="${40 - Math.floor(i / 3) * 16}" width="16" height="16" fill="${i < Math.round(pct / 100 * 9) ? (i % 4 === 3 ? '#4F86C9' : '#C9A84C') : '#1E2A45'}"/>`).join('');
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><span class="eyebrow">Correction · ${esc(s.titre)}</span></div>
+    <div class="res"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="10" fill="#151F36"/>${facettes}</svg>
+      <div><b>${r3d && s.questions.length === 1 ? `${r3d.total} / ${r3d.total} trouvées` : `${fmtPts(b.pts)} / ${b.total}`}</b>
+      <span>${pct} % · ${STATUTS[statut(pct)].lib}${r3d ? ` · ${r3d.erreurs} erreur${r3d.erreurs > 1 ? 's' : ''}` : ''}${hasard ? ` · ${hasard} bonne${hasard > 1 ? 's' : ''} réponse${hasard > 1 ? 's' : ''} au hasard` : ''}</span></div></div>
+    <p class="lbl">Par notion</p>
+    <div class="notions">${Object.entries(b.notions).map(([nom, n]) => `<div class="nt"><span>${esc(nom)}</span>${pastille(n.statut)}
+      ${(n.statut === 'P' || n.statut === 'N') && n.remediation ? `<details><summary>Comment progresser</summary><p>${esc(n.remediation)}</p></details>` : ''}</div>`).join('')}</div>
+    ${r3d ? `<div class="expl-card">${r3d.detail.map(d => `<p><b>${d.indice ? '◐' : '✓'} ${esc(d.label)}</b>${d.indice ? ' (avec indice)' : ''} : ${esc(d.pourquoi)}</p>`).join('')}${r3d.extra}</div>` : ''}
+    ${rates.length ? `<p class="lbl">À revoir (${rates.length})</p><div class="revoir">${rates.map(r => `<details class="expl-card"><summary>${esc(r.q.enonce)}</summary>
+      <p class="bonne">Réponse : ${r.q.reponse.map(i => esc(r.q.choix[i])).join(' · ')}</p>${r.q.explication ? `<p>${esc(r.q.explication)}</p>` : ''}${defsHTML(r.q.definitions)}</details>`).join('')}</div>` : ''}
+    <div class="cta">${rates.length ? '<button type="button" class="btn sec" data-a="refaire">Refaire les questions manquées</button>' : ''}
+      <button type="button" class="btn gold" data-a="retour">Continuer</button></div></div>`;
+  const ref = main.querySelector('[data-a=refaire]');
+  if (ref) ref.addEventListener('click', () => demarrer({ type: 'lecon', lecon: s.lecon, titre: s.titre, questions: melange(rates.map(r => r.q)) }));
+  main.querySelector('[data-a=retour]').addEventListener('click', () => aller(s.lecon === 'revision' ? 'progression' : 'modules'));
+  app.classList.remove('en-activite'); nav('progression'); main.scrollTop = 0; window.scrollTo(0, 0);
+}
+const fmtPts = p => Number.isInteger(p) ? p : p.toFixed(1).replace('.', ',');
+
+function finExamen() {
+  const s = session; if (!s || s.fini) return; s.fini = true; clearInterval(s.timer);
+  const res = s.questions.map(q => { const ch = s.reponses[q.id] || []; const ok = ch.length > 0 && estJuste(q, ch); return { q, ok, choix: ch, notions: { [q.notion]: { pts: ok ? 1 : 0, n: 1 } } }; });
+  const b = bilan(res); enregistrer(s, b, res);
+  const pct = Math.round(100 * b.pts / b.total), seuil = M.examen.seuil;
+  const faux = res.filter(r => !r.ok);
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><span class="eyebrow">Résultat · Examen blanc</span></div>
+    <div class="res"><div><b>${b.pts} / ${b.total}</b><span>${pct} % · temps utilisé ${fmt(M.examen.duree - Math.max(0, s.reste))}</span></div></div>
+    <div class="fb ${pct >= seuil ? 'ok' : 'no'}"><span class="ico">${pct >= seuil ? '✓' : 'i'}</span><span><b>${pct >= seuil ? 'Niveau satisfaisant pour cette simulation.' : 'À retravailler avant l\'épreuve.'}</b> Repère : ${seuil} %. ${esc(M.examen.seuil_libelle)}.</span></div>
+    <p class="lbl">Par partie</p>
+    <div class="notions">${Object.entries(b.notions).map(([nom, n]) => `<div class="nt"><span>${esc(nom)} <small>(${n.pts}/${n.n})</small></span>${pastille(n.statut)}</div>`).join('')}</div>
+    ${faux.length ? `<p class="lbl">Erreurs (${faux.length})</p><div class="revoir">${faux.map(r => `<details class="expl-card"><summary>${esc(r.q.enonce)}</summary>
+      <p>Les affirmations justes :</p><ul>${r.q.reponse.map(i => `<li>${esc(r.q.choix[i])}</li>`).join('')}</ul>${r.q.explication ? `<p>${esc(r.q.explication)}</p>` : ''}</details>`).join('')}</div>` : ''}
+    <div class="cta"><button type="button" class="btn sec" data-a="encore">Nouvel examen blanc</button><button type="button" class="btn gold" data-a="retour">Accueil</button></div></div>`;
+  main.querySelector('[data-a=encore]').addEventListener('click', lancerExamen);
+  main.querySelector('[data-a=retour]').addEventListener('click', () => aller('accueil'));
+  app.classList.remove('en-activite'); nav('progression'); main.scrollTop = 0; window.scrollTo(0, 0);
+}
+
+// ---------- Progression ----------
+async function ecranProgression() {
+  const st = store.get();
+  const notions = Object.entries(st.notions).map(([nom, n]) => ({ nom, ...n, s: statut(n.pct) })).sort((a, b) => a.pct - b.pct);
+  const fragiles = notions.filter(n => n.s === 'P' || n.s === 'N');
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><span class="eyebrow">Ma progression</span></div>
+    ${st.essais.length ? `
+    <div class="stats"><div><b>${st.essais.length}</b><span>activités</span></div><div><b>${notions.filter(n => n.s === 'M' || n.s === 'A').length}</b><span>notions acquises</span></div><div><b>${fragiles.length}</b><span>à consolider</span></div></div>
+    ${fragiles.length ? `<button type="button" class="btn gold large" data-a="reviser">Réviser mes ${fragiles.length} notion${fragiles.length > 1 ? 's' : ''} à consolider</button>` : ''}
+    <p class="lbl">Notions</p><div class="notions">${notions.map(n => `<div class="nt"><span>${esc(n.nom)}</span>${pastille(n.s)}<div class="bar"><i style="width:${n.pct}%"></i></div></div>`).join('')}</div>
+    <p class="lbl">Historique</p><div class="histo">${st.essais.slice(0, 10).map(e => `<div><span>${esc(e.titre)}<small>${new Date(e.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></span><b>${Math.round(100 * e.pts / e.total)} %</b></div>`).join('')}</div>
+    <p class="note">Ta progression est enregistrée sur cet appareil et transmise à ton formateur. Le statut d'une notion est la moyenne de tes 3 derniers essais.</p>`
+    : `<div class="vide">${voxelSVG('cube3d')}<h2>Pas encore d'activité</h2><p>Fais une première leçon : ta progression par notion s'affichera ici, avec les notions à consolider.</p><a class="btn gold" href="#modules">Choisir une leçon</a></div>`}
+  </div>`;
+  const rv = main.querySelector('[data-a=reviser]');
+  if (rv) rv.addEventListener('click', async () => {
+    const noms = new Set(fragiles.map(n => n.nom));
+    const qs = (await toutesQuestions()).filter(q => noms.has(q.notion) && q.format !== 'reperage_3d');
+    const sc = (await getFichier('bassin-danger')).filter(q => Object.values(q.cibles).some(c => noms.has(c.notion)));
+    demarrer({ type: 'lecon', lecon: 'revision', titre: 'Révision ciblée', questions: [...sc, ...melange(qs).slice(0, 15)] });
+  });
+}
+
+// ---------- Identification et information (première ouverture) ----------
+function ecranBienvenue(fin) {
+  const S = M.suivi, id = suivi.identite() || {};
+  app.classList.add('en-activite');
+  main.innerHTML = `<div class="scr bienvenue">
+    <div class="topbar"><span class="eyebrow">SSA · Entraînement</span></div>
+    <h1 class="big">Bienvenue</h1>
+    <p class="note">Indique qui tu es pour que ton formateur puisse suivre ta progression.</p>
+    <form id="f-id" class="form" novalidate>
+      <label for="i-prenom">Prénom</label><input id="i-prenom" name="prenom" autocomplete="given-name" required value="${esc(id.prenom || '')}">
+      <label for="i-nom">Nom</label><input id="i-nom" name="nom" autocomplete="family-name" required value="${esc(id.nom || '')}">
+      <label for="i-mail">Adresse mail</label><input id="i-mail" name="mail" type="email" autocomplete="email" inputmode="email" required value="${esc(id.mail || '')}">
+      <label for="i-groupe">Ton groupe</label><select id="i-groupe" name="groupe" required><option value="">Choisir</option>${S.groupes.map(([v, l]) => `<option value="${v}" ${id.groupe === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+      <div class="info">
+        <b>Ce que l'application transmet à ton formateur</b>
+        <p>Ton prénom, ton nom, ton mail et ton groupe ; pour chaque activité : la date, le temps passé, tes réponses et tes scores par notion.</p>
+        <p><b>Pourquoi :</b> suivre ta progression et adapter les séances. <b>Qui les voit :</b> ton formateur et l'équipe pédagogique de ${esc(S.responsable)}. <b>Combien de temps :</b> ${esc(S.conservation)}.</p>
+        <p>Tu peux demander à consulter, corriger ou supprimer tes données ${S.contact ? `en écrivant à <b>${esc(S.contact)}</b>` : 'auprès de ton formateur'}.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="i-ok" required> J'ai lu ces informations</label>
+      <p class="err" id="i-err" aria-live="polite"></p>
+      <button type="submit" class="btn gold large">Commencer</button>
+    </form></div>`;
+  main.querySelector('#f-id').addEventListener('input', () => { main.querySelector('#i-err').textContent = ''; });
+  main.querySelector('#f-id').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target, v = k => f.elements[k].value.trim();
+    const err = !v('prenom') || !v('nom') ? 'Indique ton prénom et ton nom.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail')) ? 'Vérifie ton adresse mail.' : !v('groupe') ? 'Choisis ton groupe.' : !f.querySelector('#i-ok').checked ? 'Coche la case pour confirmer que tu as lu les informations.' : '';
+    if (err) { main.querySelector('#i-err').textContent = err; return; }
+    const nouveau = !suivi.identite();
+    suivi.setIdentite({ prenom: v('prenom'), nom: v('nom'), mail: v('mail').toLowerCase(), groupe: v('groupe'), information: new Date().toISOString() });
+    if (nouveau) suivi.noter('ouverture', { premiere: true });
+    app.classList.remove('en-activite'); fin();
+  });
+}
+
+// ---------- Réglages ----------
+async function ecranReglages() {
+  const r = store.reglages();
+  const opt = (k, v, lib) => `<button type="button" class="seg ${r[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}" aria-pressed="${r[k] === v}">${lib}</button>`;
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><span class="eyebrow">Réglages</span></div>
+    <div class="set"><b>Taille du texte</b><div class="segs">${opt('texte', 'normal', 'Normale')}${opt('texte', 'grand', 'Grande')}</div></div>
+    <div class="set"><b>Animations</b><div class="segs">${opt('mouvement', 'auto', 'Normales')}${opt('mouvement', 'reduites', 'Réduites')}</div></div>
+    <div class="set"><b>Mon identité</b><p>${(() => { const i = suivi.identite() || {}; return `${esc(i.prenom || '')} ${esc(i.nom || '')} · ${esc(i.mail || '')} · ${esc((M.suivi.groupes.find(g => g[0] === i.groupe) || [, ''])[1])}`; })()}</p>
+      <p>${suivi.enAttente() ? `${suivi.enAttente()} activité(s) en attente d'envoi : elles partiront à la prochaine connexion.` : 'Toutes tes activités ont été transmises.'}</p>
+      <button type="button" class="btn sec" data-a="ident">Modifier</button></div>
+    <div class="set"><b>Ma progression</b><p>Elle est enregistrée sur cet appareil et transmise à ton formateur.</p><button type="button" class="btn sec" data-a="effacer">Effacer ma progression</button></div>
+    <div class="set"><b>À propos</b><p>Entraînement SSA · version ${esc(M.version)}. Fonctionne hors ligne une fois installée. Tes activités sont transmises à ton formateur (voir « Mon identité »).</p></div>
+  </div>`;
+  main.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => { store.setReglage(b.dataset.k, b.dataset.v); appliquerReglages(); ecranReglages(); }));
+  main.querySelector('[data-a=ident]').addEventListener('click', () => ecranBienvenue(() => aller('reglages')));
+  main.querySelector('[data-a=effacer]').addEventListener('click', e => confirmer(e.target, 'Effacer toute ta progression sur cet appareil ?', () => { store.effacer(); ecranReglages(); }));
+}
+
+// ---------- Démarrage ----------
+(async function () {
+  document.querySelector('.nav').innerHTML = [['accueil', 'Accueil'], ['modules', 'Modules'], ['progression', 'Progression'], ['reglages', 'Réglages']]
+    .map(([r, l]) => `<a href="#${r}" data-r="${r}">${ICO[r]}<span>${l}</span></a>`).join('');
+  appliquerReglages();
+  try { M = await getModules(); }
+  catch (e) { main.innerHTML = '<div class="scr"><p>Impossible de charger les questions. Vérifie ta connexion puis recharge la page.</p></div>'; return; }
+  suivi.init(M.suivi, M.version);
+  const lancer = () => { suivreTemps(); router(); };
+  window.addEventListener('hashchange', () => { if (suivi.identite()) router(); });
+  // Un clic sur l'onglet déjà actif (ex. depuis une correction) recharge quand même l'écran
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); router(); } });
+  if (suivi.identite()) { suivi.noter('ouverture', {}); lancer(); } else ecranBienvenue(lancer);
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();

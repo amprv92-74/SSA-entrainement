@@ -1,0 +1,731 @@
+[
+ {
+  "id": "M10-001",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et les cinq temps du cycle",
+  "remediation": "Redessine la courbe de mémoire, sans le support, et place dessus les cinq temps dans l'ordre : charge, fatigue, récupération, surcompensation, retour. Puis dis à voix haute, en une phrase, à quel moment on devient plus fort. Support p. 2 et 3.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "À quel moment deviens-tu plus fort ?",
+  "choix": [
+   "Pendant la séance",
+   "Pendant la récupération qui suit la séance",
+   "Au moment des courbatures",
+   "Dès l'échauffement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La séance ne fait que casser quelque chose et vider des réserves. C'est la réparation qui suit qui construit le progrès. Support p. 2.",
+  "definitions": [
+   [
+    "Surcompensation",
+    "le moment où le corps est au-dessus de son niveau de départ, parce qu'il a reconstruit un peu plus que ce qui avait été détruit."
+   ]
+  ]
+ },
+ {
+  "id": "M10-002",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et les cinq temps du cycle",
+  "remediation": "Redessine la courbe de mémoire, sans le support, et place dessus les cinq temps dans l'ordre : charge, fatigue, récupération, surcompensation, retour. Puis dis à voix haute, en une phrase, à quel moment on devient plus fort. Support p. 2 et 3.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Les cinq temps du cycle, dans l'ordre, sont :",
+  "choix": [
+   "Charge, récupération, fatigue, surcompensation, retour",
+   "Fatigue, charge, récupération, retour, surcompensation",
+   "Charge, fatigue, récupération, surcompensation, retour",
+   "Récupération, charge, fatigue, retour, surcompensation"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "On s'entraîne (charge), on est plus bas qu'avant (fatigue), le corps répare (récupération), il reconstruit un peu plus (surcompensation), et sans nouvelle charge le bénéfice se perd (retour). Support p. 3.",
+  "definitions": [
+   [
+    "Charge",
+    "la quantité de travail d'une séance : ce que tu fais, combien de temps, à quelle intensité."
+   ]
+  ]
+ },
+ {
+  "id": "M10-003",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et les cinq temps du cycle",
+  "remediation": "Redessine la courbe de mémoire, sans le support, et place dessus les cinq temps dans l'ordre : charge, fatigue, récupération, surcompensation, retour. Puis dis à voix haute, en une phrase, à quel moment on devient plus fort. Support p. 2 et 3.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu replaces ta séance suivante avant d'avoir récupéré, et tu le fais plusieurs fois de suite. Que se passe-t-il ?",
+  "choix": [
+   "Tu progresses deux fois plus vite",
+   "Chaque séance repart d'un niveau plus bas que la précédente",
+   "Rien ne change",
+   "Tu gagnes en souplesse seulement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est le mécanisme de la baisse de performance malgré un gros volume de travail : tu travailles beaucoup et tu recules. Support p. 3.",
+  "definitions": [
+   [
+    "Fenêtre de surcompensation",
+    "la période pendant laquelle tu es au-dessus de ton niveau de départ. C'est là qu'il faut replacer la séance suivante."
+   ]
+  ]
+ },
+ {
+  "id": "M10-004",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et les cinq temps du cycle",
+  "remediation": "Redessine la courbe de mémoire, sans le support, et place dessus les cinq temps dans l'ordre : charge, fatigue, récupération, surcompensation, retour. Puis dis à voix haute, en une phrase, à quel moment on devient plus fort. Support p. 2 et 3.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Tu attends trop longtemps avant la séance suivante. Que se passe-t-il ?",
+  "choix": [
+   "Tu continues de progresser",
+   "Tu repars chaque fois du même point",
+   "Tu perds définitivement tes acquis",
+   "Tu progresses plus vite"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le corps ne garde pas ce qui ne sert pas : le bénéfice retombe et tu repars du même niveau. Tu ne recules pas, mais tu n'avances plus. Support p. 3.",
+  "definitions": []
+ },
+ {
+  "id": "M10-005",
+  "lecon": "bc6-surcompensation",
+  "notion": "Ce que le corps répare pendant la récupération",
+  "remediation": "Reprends le tableau du support p. 4 et, pour chacun des cinq éléments (glycogène, fibres, système nerveux, cœur, mitochondries), dis ce qui se passe pendant l'effort puis pendant la récupération. Ajoute une phrase sur le sommeil.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le glycogène, c'est :",
+  "choix": [
+   "Un déchet produit par l'effort",
+   "Le sucre stocké dans le muscle et le foie",
+   "Une hormone de la récupération",
+   "Une fibre musculaire rapide"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est le carburant que tu vides à l'effort. Il se reconstitue à partir de ce que tu manges : sans glucides, la reconstitution traîne. Support p. 4.",
+  "definitions": [
+   [
+    "Glycogène",
+    "le sucre stocké dans le muscle et le foie. C'est le carburant que tu vides à l'effort."
+   ]
+  ]
+ },
+ {
+  "id": "M10-006",
+  "lecon": "bc6-surcompensation",
+  "notion": "Ce que le corps répare pendant la récupération",
+  "remediation": "Reprends le tableau du support p. 4 et, pour chacun des cinq éléments (glycogène, fibres, système nerveux, cœur, mitochondries), dis ce qui se passe pendant l'effort puis pendant la récupération. Ajoute une phrase sur le sommeil.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Une microlésion musculaire, c'est :",
+  "choix": [
+   "Une blessure qui interdit de s'entraîner",
+   "Un petit dégât dans la fibre, dont la réparation te rend plus fort",
+   "Une crampe",
+   "Un manque de souplesse"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Elle apparaît surtout quand tu freines une charge ou que tu fais un effort inhabituel. C'est sa réparation qui construit le progrès. Support p. 4.",
+  "definitions": [
+   [
+    "Microlésion",
+    "un petit dégât dans la fibre musculaire, provoqué par l'effort. C'est sa réparation qui te rend plus fort."
+   ]
+  ]
+ },
+ {
+  "id": "M10-007",
+  "lecon": "bc6-surcompensation",
+  "notion": "Ce que le corps répare pendant la récupération",
+  "remediation": "Reprends le tableau du support p. 4 et, pour chacun des cinq éléments (glycogène, fibres, système nerveux, cœur, mitochondries), dis ce qui se passe pendant l'effort puis pendant la récupération. Ajoute une phrase sur le sommeil.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu n'as aucune courbature, mais tu te sens « sans jus » et tes gestes sont moins précis. Qu'est-ce qui n'a pas récupéré ?",
+  "choix": [
+   "Les réserves de sucre",
+   "Le système nerveux",
+   "Le cœur",
+   "La souplesse"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Commander un effort maximal coûte cher au cerveau et aux nerfs, pas seulement au muscle. Le système nerveux récupère souvent plus lentement que le muscle. Support p. 4.",
+  "definitions": [
+   [
+    "Fatigue nerveuse",
+    "la fatigue du système qui commande le mouvement. Elle se voit à la précision du geste et à la vitesse, pas aux courbatures."
+   ]
+  ]
+ },
+ {
+  "id": "M10-008",
+  "lecon": "bc6-surcompensation",
+  "notion": "Ce que le corps répare pendant la récupération",
+  "remediation": "Reprends le tableau du support p. 4 et, pour chacun des cinq éléments (glycogène, fibres, système nerveux, cœur, mitochondries), dis ce qui se passe pendant l'effort puis pendant la récupération. Ajoute une phrase sur le sommeil.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le sommeil, dans la récupération, c'est :",
+  "choix": [
+   "Un bonus agréable mais secondaire",
+   "Le moment où l'essentiel de la réparation se fait",
+   "Utile seulement après une compétition",
+   "Sans effet mesurable"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Une nuit courte, c'est une récupération tronquée, donc une surcompensation qui n'arrive pas. Tu peux faire tout le reste correctement : si tu dors mal, tu t'entraînes pour rien. Support p. 4.",
+  "definitions": []
+ },
+ {
+  "id": "M10-009",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les délais de récupération",
+  "remediation": "Classe six séances de ta semaine de la moins coûteuse à la plus coûteuse, puis écris en face le délai avant de refaire la même. Vérifie avec le support p. 5. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "Exercice mental",
+  "enonce": "Tu viens de faire des sprints et du travail lactique. Avant de refaire la même chose, tu attends :",
+  "choix": [
+   "12 h",
+   "24 h",
+   "48 à 72 h",
+   "Une semaine entière"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le système nerveux et les fibres rapides mettent du temps à revenir. Ce sont des ordres de grandeur, pas une loi : ils varient selon le niveau, l'âge, le sommeil et l'alimentation. Support p. 5.",
+  "definitions": [
+   [
+    "Anaérobie lactique",
+    "la filière des efforts intenses d'environ 30 s à 1 min 30. Elle produit du lactate et des ions acides."
+   ]
+  ]
+ },
+ {
+  "id": "M10-010",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les délais de récupération",
+  "remediation": "Classe six séances de ta semaine de la moins coûteuse à la plus coûteuse, puis écris en face le délai avant de refaire la même. Vérifie avec le support p. 5. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Après une endurance facile, à allure de conversation, le délai avant de refaire la même séance est de :",
+  "choix": [
+   "12 à 24 h",
+   "48 h",
+   "72 h",
+   "96 h"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Peu de dégâts, réserves peu entamées : cette séance peut s'enchaîner. Support p. 5.",
+  "definitions": [
+   [
+    "Allure de conversation",
+    "l'intensité à laquelle tu peux parler en phrases complètes sans être essoufflé. C'est le repère de l'endurance facile."
+   ]
+  ]
+ },
+ {
+  "id": "M10-011",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les délais de récupération",
+  "remediation": "Classe six séances de ta semaine de la moins coûteuse à la plus coûteuse, puis écris en face le délai avant de refaire la même. Vérifie avec le support p. 5. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu as fait une séance inhabituelle, avec beaucoup de freinage, et tu es très courbaturé. Avant de la refaire :",
+  "choix": [
+   "12 h suffisent",
+   "24 h suffisent",
+   "72 h et parfois plus",
+   "Dès que les courbatures disparaissent"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "C'est ce type d'effort qui provoque le plus de dégâts dans les fibres. Et le ressenti n'est pas le bon indicateur : compte en heures, pas en sensations. Support p. 5.",
+  "definitions": [
+   [
+    "Freinage",
+    "la phase où le muscle retient la charge au lieu de la soulever, par exemple la descente lente. C'est elle qui provoque le plus de microlésions."
+   ]
+  ]
+ },
+ {
+  "id": "M10-012",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les délais de récupération",
+  "remediation": "Classe six séances de ta semaine de la moins coûteuse à la plus coûteuse, puis écris en face le délai avant de refaire la même. Vérifie avec le support p. 5. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Gainage, mobilité et technique à faible intensité :",
+  "choix": [
+   "Demandent 72 h de récupération",
+   "Peuvent se faire presque tous les jours et peuvent même aider à récupérer",
+   "Ne servent à rien dans une semaine chargée",
+   "Doivent précéder toute séance dure"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La charge est faible : ces séances servent de récupération active. Support p. 5.",
+  "definitions": [
+   [
+    "Récupération active",
+    "continuer à bouger doucement après l'effort au lieu de s'arrêter net. Cela accélère le retour à la normale."
+   ]
+  ]
+ },
+ {
+  "id": "M10-013",
+  "lecon": "bc6-surcompensation",
+  "notion": "Surcompensation, nage et surveillance",
+  "remediation": "Pour trois séances de bassin (parcours chronométré, séries d'endurance, travail technique), écris ce qu'elles coûtent et quand refaire la même. Puis explique ce que la fatigue change dans une prise de poste de surveillance. Support p. 6 et 7.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu prépares les épreuves et tu refais le parcours complet chronométré tous les jours. Que se passe-t-il réellement ?",
+  "choix": [
+   "Le chrono descend régulièrement",
+   "Le chrono stagne deux ou trois jours, puis remonte",
+   "Le chrono ne change jamais",
+   "Tu gagnes surtout en technique"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Chaque passage part d'un niveau plus bas que le précédent. Deux séances dures par semaine au maximum, et entre les deux, de l'aérobie et de la technique. Support p. 6.",
+  "definitions": [
+   [
+    "Aérobie",
+    "la filière des efforts longs, qui utilise l'oxygène. Elle fournit peu de puissance mais très longtemps."
+   ]
+  ]
+ },
+ {
+  "id": "M10-014",
+  "lecon": "bc6-surcompensation",
+  "notion": "Surcompensation, nage et surveillance",
+  "remediation": "Pour trois séances de bassin (parcours chronométré, séries d'endurance, travail technique), écris ce qu'elles coûtent et quand refaire la même. Puis explique ce que la fatigue change dans une prise de poste de surveillance. Support p. 6 et 7.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Un parcours chronométré complet avec mannequin, à fond. Quand refaire la même séance ?",
+  "choix": [
+   "Le lendemain",
+   "48 à 72 h, jamais deux jours de suite",
+   "12 h",
+   "Dès que l'envie revient"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Très coûteuse : effort intense et technique sous fatigue en même temps. Support p. 6.",
+  "definitions": []
+ },
+ {
+  "id": "M10-015",
+  "lecon": "bc6-surcompensation",
+  "notion": "Surcompensation, nage et surveillance",
+  "remediation": "Pour trois séances de bassin (parcours chronométré, séries d'endurance, travail technique), écris ce qu'elles coûtent et quand refaire la même. Puis explique ce que la fatigue change dans une prise de poste de surveillance. Support p. 6 et 7.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Le lendemain d'une grosse séance de bassin, qu'est-ce qui aide la récupération ?",
+  "choix": [
+   "Un deuxième parcours chronométré",
+   "Du travail technique à faible intensité",
+   "Une séance de sprints",
+   "Rien, le repos strict est la seule option"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le geste se construit sans fatiguer, et le mouvement doux accélère le retour à la normale. Une séance dure, au contraire, empêche la récupération. Support p. 6.",
+  "definitions": []
+ },
+ {
+  "id": "M10-016",
+  "lecon": "bc6-surcompensation",
+  "notion": "Surcompensation, nage et surveillance",
+  "remediation": "Pour trois séances de bassin (parcours chronométré, séries d'endurance, travail technique), écris ce qu'elles coûtent et quand refaire la même. Puis explique ce que la fatigue change dans une prise de poste de surveillance. Support p. 6 et 7.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu prends un poste de surveillance de trois heures après une nuit de cinq heures et une séance dure la veille. Qu'est-ce qui est d'abord touché ?",
+  "choix": [
+   "La force maximale des bras",
+   "La vigilance et la qualité du balayage visuel",
+   "La souplesse",
+   "La capacité d'apnée seulement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Sur un poste de surveillance, ce n'est pas l'énergie qui limite, c'est l'attention, l'hydratation et la posture. La fatigue nerveuse dégrade d'abord la surveillance, avant la performance physique. Support p. 7.",
+  "definitions": [
+   [
+    "Balayage visuel",
+    "le parcours organisé du regard sur la zone de baignade, pour qu'aucun secteur ne reste non observé."
+   ]
+  ]
+ },
+ {
+  "id": "M10-017",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les pièges : ressenti, courbatures, surentraînement",
+  "remediation": "Écris les trois signes qui disent qu'une séance est bien placée, puis les trois signes du surentraînement. Explique pourquoi les courbatures ne mesurent pas la récupération. Support p. 8 et 9.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Les courbatures mesurent :",
+  "choix": [
+   "La qualité de la séance",
+   "Le niveau de récupération",
+   "Ni l'une ni l'autre",
+   "Le volume de travail hebdomadaire"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "On peut être courbaturé et récupéré, et récupéré sans jamais avoir eu de courbatures. Elles ne disent ni que la séance était bonne, ni que tu es prêt. Support p. 8.",
+  "definitions": []
+ },
+ {
+  "id": "M10-018",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les pièges : ressenti, courbatures, surentraînement",
+  "remediation": "Écris les trois signes qui disent qu'une séance est bien placée, puis les trois signes du surentraînement. Explique pourquoi les courbatures ne mesurent pas la récupération. Support p. 8 et 9.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Trois signes disent qu'une séance est bien placée : performances qui montent lentement sur trois à quatre semaines, bon sommeil, et :",
+  "choix": [
+   "Des courbatures à chaque séance",
+   "L'envie d'y retourner",
+   "Un chrono meilleur chaque jour",
+   "Une perte de poids"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Si les trois signes disparaissent en même temps, c'est que tu recharges trop tôt. Support p. 9.",
+  "definitions": []
+ },
+ {
+  "id": "M10-019",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les pièges : ressenti, courbatures, surentraînement",
+  "remediation": "Écris les trois signes qui disent qu'une séance est bien placée, puis les trois signes du surentraînement. Explique pourquoi les courbatures ne mesurent pas la récupération. Support p. 8 et 9.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tes performances baissent, ton sommeil se dégrade et l'envie a disparu. Que fais-tu ?",
+  "choix": [
+   "Tu ajoutes une séance dure",
+   "Tu enlèves une séance dure",
+   "Tu gardes la même semaine en serrant les dents",
+   "Tu remplaces tout par du repos complet pendant un mois"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Ce sont les signes du surentraînement, c'est-à-dire d'un rechargement toujours trop tôt. On enlève une séance dure, on ne l'ajoute pas, et on ne s'arrête pas complètement. Support p. 9.",
+  "definitions": [
+   [
+    "Surentraînement",
+    "l'état où l'on recharge toujours trop tôt. Les performances baissent, le sommeil se dégrade, l'envie disparaît."
+   ]
+  ]
+ },
+ {
+  "id": "M10-020",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les pièges : ressenti, courbatures, surentraînement",
+  "remediation": "Écris les trois signes qui disent qu'une séance est bien placée, puis les trois signes du surentraînement. Explique pourquoi les courbatures ne mesurent pas la récupération. Support p. 8 et 9.",
+  "format": "qcm",
+  "etiquette": "Organisation",
+  "enonce": "Dans la salle où se déroule la séance pratique, qu'est-ce que tu vérifies avant de faire travailler le groupe ?",
+  "choix": [
+   "Rien, la salle est réservée donc elle est conforme",
+   "L'espace par stagiaire, l'état du sol, le matériel et le sens de circulation",
+   "Seulement le nombre de tapis",
+   "Seulement l'heure de fin"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La sécurisation de l'espace de pratique fait partie du métier : espace, sol, matériel, circulation, et un point d'eau accessible. Un espace mal organisé crée la blessure que la récupération ne réparera pas.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-001",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et la courbe",
+  "remediation": "Revois la vidéo jusqu'à 3 minutes, puis dessine la courbe de mémoire avec ses cinq temps (charge, fatigue, récupération, surcompensation, retour). Compare avec la diapo 5.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "D'après le principe de la surcompensation, qu'est-ce qui rend plus fort ?",
+  "choix": [
+   "La séance elle-même, pendant l'effort",
+   "La récupération qui suit la séance",
+   "Les étirements après l'effort",
+   "Le fait de s'entraîner tous les jours"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La séance fatigue. C'est pendant la récupération que le corps répare… et un peu plus que nécessaire.",
+  "definitions": [
+   [
+    "Surcompensation",
+    "reconstruction un peu au-dessus du niveau de départ, après un effort suivi d'une récupération suffisante."
+   ]
+  ]
+ },
+ {
+  "id": "M4S-002",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et la courbe",
+  "remediation": "Revois la vidéo jusqu'à 3 minutes, puis dessine la courbe de mémoire avec ses cinq temps (charge, fatigue, récupération, surcompensation, retour). Compare avec la diapo 5.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Juste après une séance intense, ta capacité est :",
+  "choix": [
+   "Plus haute qu'avant la séance",
+   "Identique",
+   "Plus basse qu'avant la séance",
+   "Impossible à savoir"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "C'est la phase de fatigue : réserves vidées, fibres sollicitées. La remontée vient ensuite.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-003",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et la courbe",
+  "remediation": "Revois la vidéo jusqu'à 3 minutes, puis dessine la courbe de mémoire avec ses cinq temps (charge, fatigue, récupération, surcompensation, retour). Compare avec la diapo 5.",
+  "format": "qcm",
+  "etiquette": "Remettre dans l'ordre",
+  "enonce": "Quel est le bon ordre des cinq temps de la courbe ?",
+  "choix": [
+   "Charge → fatigue → récupération → surcompensation → retour",
+   "Fatigue → charge → surcompensation → récupération → retour",
+   "Charge → surcompensation → fatigue → retour → récupération",
+   "Récupération → charge → fatigue → retour → surcompensation"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Sans nouvelle charge, le bénéfice se perd : c'est le retour au niveau de départ.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-004",
+  "lecon": "bc6-surcompensation",
+  "notion": "Le principe et la courbe",
+  "remediation": "Revois la vidéo jusqu'à 3 minutes, puis dessine la courbe de mémoire avec ses cinq temps (charge, fatigue, récupération, surcompensation, retour). Compare avec la diapo 5.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "L'homéostasie, c'est :",
+  "choix": [
+   "Une maladie du muscle",
+   "Un type d'entraînement",
+   "Une boisson de récupération",
+   "La capacité du corps à maintenir constants ses grands équilibres"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Un effort perturbe l'équilibre (température, acidité, sucre, eau) ; le corps réagit pour le rétablir, et un peu au-delà.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-005",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les horloges de la récupération",
+  "remediation": "Relis le tableau « Tout ne récupère pas à la même vitesse » (diapo 7). Cache la colonne des délais et retrouve-les pour la phosphocréatine, le lactate, le glycogène et les fibres.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien de temps faut-il pour recharger le glycogène après une grosse séance ?",
+  "choix": [
+   "Quelques minutes",
+   "24 à 48 heures",
+   "Une semaine",
+   "Il ne se recharge jamais"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Il se reconstitue à partir de ce que tu manges : sans glucides, cela traîne.",
+  "definitions": [
+   [
+    "Glycogène",
+    "sucre stocké dans les muscles et le foie."
+   ],
+   [
+    "Glucides",
+    "sucres apportés par l'alimentation : pâtes, riz, pain, fruits…"
+   ]
+  ]
+ },
+ {
+  "id": "M4S-006",
+  "lecon": "bc6-surcompensation",
+  "notion": "Les horloges de la récupération",
+  "remediation": "Relis le tableau « Tout ne récupère pas à la même vitesse » (diapo 7). Cache la colonne des délais et retrouve-les pour la phosphocréatine, le lactate, le glycogène et les fibres.",
+  "format": "qcm",
+  "etiquette": "Vrai / faux justifié",
+  "enonce": "« Tout récupère au même rythme : énergie, muscles, nerfs, cœur. »",
+  "choix": [
+   "Vrai, en 24 h",
+   "Vrai, en une semaine",
+   "Faux : la phosphocréatine en minutes, le glycogène en 1 à 2 jours, le cœur s'adapte sur des semaines",
+   "Faux : seuls les muscles récupèrent"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Chaque système a son horloge. On peut être récupéré pour un système et pas pour un autre.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-007",
+  "lecon": "bc6-surcompensation",
+  "notion": "Placer la séance suivante",
+  "remediation": "Relis les diapos 8 à 11. Puis écris ta semaine type : place d'abord deux séances dures, au moins 48 h d'écart, et remplis le reste avec de la technique ou de l'endurance facile.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Pour progresser avant l'examen, Samir refait le parcours chronométré complet tous les jours. Son chrono stagne puis remonte. Pourquoi ?",
+  "choix": [
+   "Il ne s'entraîne pas assez",
+   "Le parcours est trop facile",
+   "Il manque d'étirements",
+   "Il repart chaque jour d'un niveau encore bas : c'est le scénario « trop tôt »"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Chaque passage part d'un niveau plus bas que le précédent. Il faut deux séances dures par semaine, espacées de 48 à 72 h.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-008",
+  "lecon": "bc6-surcompensation",
+  "notion": "Placer la séance suivante",
+  "remediation": "Relis les diapos 8 à 11. Puis écris ta semaine type : place d'abord deux séances dures, au moins 48 h d'écart, et remplis le reste avec de la technique ou de l'endurance facile.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Après une séance de sprints courts et intenses, combien de temps attendre avant de refaire la même ?",
+  "choix": [
+   "48 à 72 heures",
+   "2 heures",
+   "12 heures",
+   "Deux semaines"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Le système nerveux et les fibres rapides mettent du temps à revenir. Entre-temps, technique ou endurance facile.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-009",
+  "lecon": "bc6-surcompensation",
+  "notion": "Placer la séance suivante",
+  "remediation": "Relis les diapos 8 à 11. Puis écris ta semaine type : place d'abord deux séances dures, au moins 48 h d'écart, et remplis le reste avec de la technique ou de l'endurance facile.",
+  "format": "qcm",
+  "etiquette": "Vrai / faux justifié",
+  "enonce": "« Si je n'ai pas de courbatures, c'est que je suis récupéré. »",
+  "choix": [
+   "Vrai",
+   "Vrai, si j'ai bien dormi une nuit",
+   "Faux : les courbatures ne mesurent pas la récupération",
+   "Faux : il faut toujours avoir des courbatures"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "On peut être récupéré avec des courbatures, et pas récupéré sans en avoir. Le ressenti revient avant la capacité : on compte en heures.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-010",
+  "lecon": "bc6-surcompensation",
+  "notion": "Dans le métier : vigilance, sommeil, surentraînement",
+  "remediation": "Relis les diapos 12 et 13. Explique en une minute à un camarade pourquoi arriver reposé sur son poste fait partie de la sécurité du public, et quels sont les trois signes du surentraînement.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Sur un poste de surveillance, qu'est-ce qui baisse en premier quand on est fatigué ?",
+  "choix": [
+   "La force des bras",
+   "La vigilance : balayage visuel et qualité des décisions",
+   "La vitesse de nage",
+   "Rien ne change"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La fatigue nerveuse dégrade l'attention avant la performance physique. Le sommeil fait partie de la sécurité du public.",
+  "definitions": []
+ },
+ {
+  "id": "M4S-011",
+  "lecon": "bc6-surcompensation",
+  "notion": "Dans le métier : vigilance, sommeil, surentraînement",
+  "remediation": "Relis les diapos 12 et 13. Explique en une minute à un camarade pourquoi arriver reposé sur son poste fait partie de la sécurité du public, et quels sont les trois signes du surentraînement.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Lequel de ces ensembles de signes doit faire penser au surentraînement ?",
+  "choix": [
+   "Performances en baisse sur plusieurs semaines, sommeil dégradé, plus d'envie",
+   "Une courbature le lendemain d'une séance",
+   "Une séance ratée isolée",
+   "Un bon chrono suivi d'une journée de repos"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Les signes comptent ensemble, sur la durée. On enlève alors une séance dure, sans tout arrêter et sans rattraper.",
+  "definitions": [
+   [
+    "Surentraînement",
+    "baisse durable de la performance causée par un manque prolongé de récupération."
+   ]
+  ]
+ },
+ {
+  "id": "M4S-012",
+  "lecon": "bc6-surcompensation",
+  "notion": "Dans le métier : vigilance, sommeil, surentraînement",
+  "remediation": "Relis les diapos 12 et 13. Explique en une minute à un camarade pourquoi arriver reposé sur son poste fait partie de la sécurité du public, et quels sont les trois signes du surentraînement.",
+  "format": "qcm",
+  "etiquette": "Sécurité",
+  "enonce": "Tu as mal dormi et tu te sens épuisé le matin d'une séance d'apnée prévue. Que fais-tu ?",
+  "choix": [
+   "Tu fais la séance normalement",
+   "Tu fais l'apnée seul pour ne déranger personne",
+   "Tu allonges les apnées pour compenser",
+   "Tu préviens le formateur et tu ne fais pas d'apnée en état de fatigue"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "L'apnée est coûteuse pour le système nerveux et ne se pratique jamais en état de fatigue, ni sans surveillance.",
+  "definitions": [
+   [
+    "Apnée",
+    "arrêt volontaire de la respiration, ici sous l'eau."
+   ]
+  ]
+ }
+]

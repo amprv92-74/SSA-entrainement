@@ -1,0 +1,507 @@
+[
+ {
+  "id": "M3-001",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "L'énergie du muscle et les trois filières",
+  "remediation": "Relis la partie 1 du support (p. 1-2) et la fiche vocabulaire (mots ◐). Puis, sans le support, dis à voix haute : ce qu'est l'ATP, le nom des trois filières, et pour chacune un geste du sauvetage où elle domine.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quelle est la seule forme d'énergie que le muscle sait utiliser directement pour se contracter ?",
+  "choix": [
+   "Le glucose",
+   "L'oxygène",
+   "L'ATP",
+   "Les graisses"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le muscle ne peut pas utiliser directement les aliments : il doit d'abord fabriquer de l'ATP. Les filières servent à la refabriquer.",
+  "definitions": [
+   [
+    "ATP",
+    "adénosine triphosphate : la « monnaie d'énergie » du muscle. Une fois utilisée, il reste de l'ADP (adénosine diphosphate), la « pile vide » qu'on recharge."
+   ]
+  ]
+ },
+ {
+  "id": "M3-002",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "L'énergie du muscle et les trois filières",
+  "remediation": "Relis la partie 1 du support (p. 1-2) et la fiche vocabulaire (mots ◐). Puis, sans le support, dis à voix haute : ce qu'est l'ATP, le nom des trois filières, et pour chacune un geste du sauvetage où elle domine.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Une filière énergétique, c'est :",
+  "choix": [
+   "Un des trois moyens que le corps utilise pour refabriquer l'ATP",
+   "Un type d'entraînement",
+   "Un muscle profond",
+   "Une méthode d'étirement"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Il y en a trois : anaérobie alactique, anaérobie lactique, aérobie.",
+  "definitions": [
+   [
+    "Filière énergétique",
+    "un des trois moyens que le corps utilise pour refabriquer l'ATP."
+   ]
+  ]
+ },
+ {
+  "id": "M3-003",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "L'énergie du muscle et les trois filières",
+  "remediation": "Relis la partie 1 du support (p. 1-2) et la fiche vocabulaire (mots ◐). Puis, sans le support, dis à voix haute : ce qu'est l'ATP, le nom des trois filières, et pour chacune un geste du sauvetage où elle domine.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "« Anaérobie » veut dire :",
+  "choix": [
+   "Avec oxygène",
+   "Sans lactate",
+   "Très long",
+   "Sans oxygène (ou pas assez pour suffire)"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Aérobie = avec oxygène. Anaérobie = sans oxygène. Alactique = sans lactate. Lactique = avec lactate.",
+  "definitions": [
+   [
+    "Aérobie",
+    "avec oxygène."
+   ],
+   [
+    "Anaérobie",
+    "sans oxygène, ou sans assez d'oxygène pour suffire."
+   ]
+  ]
+ },
+ {
+  "id": "M3-004",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "L'énergie du muscle et les trois filières",
+  "remediation": "Relis la partie 1 du support (p. 1-2) et la fiche vocabulaire (mots ◐). Puis, sans le support, dis à voix haute : ce qu'est l'ATP, le nom des trois filières, et pour chacune un geste du sauvetage où elle domine.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Plongeon et les 6 à 8 premières secondes de nage à fond vers la victime : quelle filière domine ?",
+  "choix": [
+   "Aérobie",
+   "Anaérobie alactique",
+   "Anaérobie lactique",
+   "Aucune"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Effort très court et maximal : c'est la phosphocréatine, réserve du muscle, qui recharge l'ATP tout de suite. Elle s'épuise en quelques secondes.",
+  "definitions": [
+   [
+    "Anaérobie alactique",
+    "filière des efforts très courts et maximaux, sans oxygène et sans lactate."
+   ],
+   [
+    "Phosphocréatine (PCr)",
+    "petite réserve d'énergie du muscle, immédiate mais vite épuisée."
+   ]
+  ]
+ },
+ {
+  "id": "M3-005",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "L'énergie du muscle et les trois filières",
+  "remediation": "Relis la partie 1 du support (p. 1-2) et la fiche vocabulaire (mots ◐). Puis, sans le support, dis à voix haute : ce qu'est l'ATP, le nom des trois filières, et pour chacune un geste du sauvetage où elle domine.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tenir un poste de surveillance et nager longtemps à allure régulière : quelle filière domine ?",
+  "choix": [
+   "Aérobie",
+   "Anaérobie lactique",
+   "Anaérobie alactique",
+   "Les trois à parts égales"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Effort long et modéré : c'est l'aérobie, la filière qui a la plus grande capacité.",
+  "definitions": [
+   [
+    "Filière aérobie",
+    "filière qui utilise l'oxygène ; carburants : glucose, glycogène et graisses. Elle met quelques minutes à être pleinement en route."
+   ]
+  ]
+ },
+ {
+  "id": "M3-006",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "L'énergie du muscle et les trois filières",
+  "remediation": "Relis la partie 1 du support (p. 1-2) et la fiche vocabulaire (mots ◐). Puis, sans le support, dis à voix haute : ce qu'est l'ATP, le nom des trois filières, et pour chacune un geste du sauvetage où elle domine.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Nage rapide vers la victime pendant environ 45 secondes : quelle filière domine ?",
+  "choix": [
+   "Aérobie",
+   "Anaérobie alactique",
+   "Anaérobie lactique",
+   "Aucune, c'est trop court"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Effort intense de 15 s à environ 1 min 30 : la filière lactique domine.",
+  "definitions": [
+   [
+    "Anaérobie lactique",
+    "filière des efforts intenses de 15 s à environ 1 min 30. Elle utilise les sucres (glucose, glycogène) et produit du lactate."
+   ]
+  ]
+ },
+ {
+  "id": "M3-007",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "L'énergie du muscle et les trois filières",
+  "remediation": "Relis la partie 1 du support (p. 1-2) et la fiche vocabulaire (mots ◐). Puis, sans le support, dis à voix haute : ce qu'est l'ATP, le nom des trois filières, et pour chacune un geste du sauvetage où elle domine.",
+  "format": "qcm",
+  "etiquette": "Vrai / faux justifié",
+  "enonce": "« Pendant un sauvetage, une seule filière fonctionne à la fois. »",
+  "choix": [
+   "Vrai : elles se relaient l'une après l'autre",
+   "Faux : les trois fonctionnent toujours ensemble, c'est la part de chacune qui change",
+   "Vrai : seule l'aérobie fonctionne dans l'eau"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est l'idée clé posée en séance : la part de chaque filière dépend de la durée et de l'intensité. Nous détaillerons ce chevauchement en séance.",
+  "definitions": []
+ },
+ {
+  "id": "M3-008",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pourquoi les membres inférieurs",
+  "remediation": "Reprends le tableau « action professionnelle → muscles sollicités » (support partie 2). Pour 3 actions du métier (palmage, sortie par l'échelle, remorquage), nomme les muscles qui travaillent, puis dis ce que le stretching apporte et n'apporte pas à la récupération.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pourquoi la séance a-t-elle donné la priorité aux membres inférieurs ?",
+  "choix": [
+   "Parce que ce sont les muscles les plus faciles à étirer",
+   "Parce que les bras ne s'étirent pas",
+   "Pour gagner de la vitesse au départ",
+   "Parce que le métier les sollicite toute la journée : nage, palmage, remorquage, échelle, station debout"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Les mêmes muscles des jambes reviennent dans presque toutes les actions du sauveteur : ce sont eux qu'on étire en priorité après l'effort.",
+  "definitions": [
+   [
+    "Membres inférieurs",
+    "hanches, cuisses, jambes et pieds."
+   ]
+  ]
+ },
+ {
+  "id": "M3-009",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pourquoi les membres inférieurs",
+  "remediation": "Reprends le tableau « action professionnelle → muscles sollicités » (support partie 2). Pour 3 actions du métier (palmage, sortie par l'échelle, remorquage), nomme les muscles qui travaillent, puis dis ce que le stretching apporte et n'apporte pas à la récupération.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Après une longue séance de palmage, quels muscles sont les plus sollicités ?",
+  "choix": [
+   "Mollets, voûte plantaire, quadriceps et fléchisseurs de hanche",
+   "Pectoraux et triceps",
+   "Abdominaux seulement",
+   "Muscles du cou"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Le palmage fait travailler toute la jambe, et surtout le mollet et le pied : on y ressent souvent des crampes.",
+  "definitions": [
+   [
+    "Palmage",
+    "nage avec palmes."
+   ],
+   [
+    "Triceps sural",
+    "le mollet : gastrocnémiens (jumeaux) et soléaire."
+   ],
+   [
+    "Voûte plantaire",
+    "arche sous le pied."
+   ]
+  ]
+ },
+ {
+  "id": "M3-010",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pourquoi les membres inférieurs",
+  "remediation": "Reprends le tableau « action professionnelle → muscles sollicités » (support partie 2). Pour 3 actions du métier (palmage, sortie par l'échelle, remorquage), nomme les muscles qui travaillent, puis dis ce que le stretching apporte et n'apporte pas à la récupération.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La sortie de bassin par l'échelle sollicite surtout :",
+  "choix": [
+   "Les adducteurs seulement",
+   "Les ischio-jambiers seulement",
+   "Les quadriceps, les fessiers et les mollets",
+   "La voûte plantaire seulement"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Monter, c'est tendre le genou (quadriceps) et étendre la hanche (fessiers), en poussant sur le pied (mollets).",
+  "definitions": [
+   [
+    "Quadriceps",
+    "muscle de l'avant de la cuisse, il tend le genou."
+   ],
+   [
+    "Fessiers",
+    "muscles de la fesse, ils étendent et stabilisent la hanche."
+   ]
+  ]
+ },
+ {
+  "id": "M3-011",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pourquoi les membres inférieurs",
+  "remediation": "Reprends le tableau « action professionnelle → muscles sollicités » (support partie 2). Pour 3 actions du métier (palmage, sortie par l'échelle, remorquage), nomme les muscles qui travaillent, puis dis ce que le stretching apporte et n'apporte pas à la récupération.",
+  "format": "qcm",
+  "etiquette": "Vrai / faux justifié",
+  "enonce": "« Le stretching après l'effort supprime les courbatures du lendemain. »",
+  "choix": [
+   "Vrai, c'est son rôle principal",
+   "Faux : son effet sur les courbatures est très faible ; il aide surtout à revenir au calme et à se détendre",
+   "Vrai, à condition de tenir plus de 2 minutes"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Une revue Cochrane (Herbert, de Noronha et Kamper, 2011) montre un effet très faible sur les courbatures. Le stretching reste utile pour le retour au calme, la détente et le repérage des zones tendues.",
+  "definitions": [
+   [
+    "Courbatures (DOMS)",
+    "Delayed Onset Muscle Soreness : douleurs musculaires d'apparition retardée, 24 à 72 h après un effort inhabituel."
+   ]
+  ]
+ },
+ {
+  "id": "M3-012",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pourquoi les membres inférieurs",
+  "remediation": "Reprends le tableau « action professionnelle → muscles sollicités » (support partie 2). Pour 3 actions du métier (palmage, sortie par l'échelle, remorquage), nomme les muscles qui travaillent, puis dis ce que le stretching apporte et n'apporte pas à la récupération.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Qu'est-ce qui protège le mieux des blessures ?",
+  "choix": [
+   "Le renforcement musculaire",
+   "S'étirer longtemps avant chaque séance",
+   "Ne jamais s'étirer",
+   "Les étirements avec rebonds"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "S'étirer ne protège pas des blessures (Lauersen, 2014). Le renforcement, oui : environ deux tiers de risque en moins.",
+  "definitions": []
+ },
+ {
+  "id": "M3-013",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pratiquer un stretching de récupération",
+  "remediation": "Refais seul la séquence de 12 minutes (support partie 4) en annonçant à voix haute, pour chaque posture : le muscle, la durée, la sensation recherchée. Vérifie l'échelle étirement / tension / douleur.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pour un stretching de récupération après l'effort, on tient chaque position :",
+  "choix": [
+   "5 secondes",
+   "2 à 3 minutes",
+   "Le plus longtemps possible",
+   "20 à 40 secondes"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Après l'effort : étirement passif ou postural, 20 à 40 s par position. Au-delà de 60 s d'étirement statique, on perd de la force.",
+  "definitions": [
+   [
+    "Étirement passif",
+    "une force extérieure (sol, mur, serviette) installe la position ; le muscle reste relâché."
+   ]
+  ]
+ },
+ {
+  "id": "M3-014",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pratiquer un stretching de récupération",
+  "remediation": "Refais seul la séquence de 12 minutes (support partie 4) en annonçant à voix haute, pour chaque posture : le muscle, la durée, la sensation recherchée. Vérifie l'échelle étirement / tension / douleur.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pourquoi entre-t-on lentement dans la position ?",
+  "choix": [
+   "Pour gagner du temps",
+   "Pour éviter le réflexe myotatique : un muscle étiré trop vite se contracte",
+   "Parce que c'est plus joli",
+   "Pour chauffer le muscle"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Un étirement brusque fait contracter le muscle qu'on veut allonger. Pas d'à-coups, pas de rebonds.",
+  "definitions": [
+   [
+    "Réflexe myotatique",
+    "contraction automatique d'un muscle étiré trop vite, déclenchée par le fuseau neuromusculaire (capteur de longueur et de vitesse dans le muscle)."
+   ]
+  ]
+ },
+ {
+  "id": "M3-015",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pratiquer un stretching de récupération",
+  "remediation": "Refais seul la séquence de 12 minutes (support partie 4) en annonçant à voix haute, pour chaque posture : le muscle, la durée, la sensation recherchée. Vérifie l'échelle étirement / tension / douleur.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Pendant l'étirement des ischio-jambiers, ton voisin ressent une douleur vive derrière le genou. Que doit-il faire ?",
+  "choix": [
+   "Tenir encore 10 secondes",
+   "Respirer plus fort et continuer",
+   "Arrêter immédiatement",
+   "Pousser un peu plus pour passer le cap"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Échelle des trois sensations : étirement → je reste ; tension → je relâche d'un cran ; douleur → j'arrête, tout de suite.",
+  "definitions": [
+   [
+    "Ischio-jambiers",
+    "muscles de l'arrière de la cuisse."
+   ],
+   [
+    "Échelle des trois sensations",
+    "étirement (je reste), tension (je relâche d'un cran), douleur (j'arrête)."
+   ]
+  ]
+ },
+ {
+  "id": "M3-016",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pratiquer un stretching de récupération",
+  "remediation": "Refais seul la séquence de 12 minutes (support partie 4) en annonçant à voix haute, pour chaque posture : le muscle, la durée, la sensation recherchée. Vérifie l'échelle étirement / tension / douleur.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel repère simple montre qu'on est allé trop loin ?",
+  "choix": [
+   "On ne peut plus parler normalement",
+   "On transpire",
+   "On a chaud",
+   "Le muscle tremble un peu"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "« Si tu ne peux pas parler normalement, tu es allé trop loin. » On ne bloque jamais sa respiration : on expire en entrant dans la posture.",
+  "definitions": []
+ },
+ {
+  "id": "M3-017",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Pratiquer un stretching de récupération",
+  "remediation": "Refais seul la séquence de 12 minutes (support partie 4) en annonçant à voix haute, pour chaque posture : le muscle, la durée, la sensation recherchée. Vérifie l'échelle étirement / tension / douleur.",
+  "format": "qcm",
+  "etiquette": "Mini-cas · sécurité",
+  "enonce": "Tu fais faire un retour au calme au bord du bassin, juste après une séance de nage. Que mets-tu en place en premier ?",
+  "choix": [
+   "Les stagiaires s'assoient directement sur le carrelage mouillé",
+   "On enchaîne sans s'arrêter pour ne pas refroidir",
+   "On s'étire dans l'eau, accroché au mur",
+   "Les stagiaires se sèchent, se couvrent, et travaillent sur une serviette ou un tapis sec, ou debout ; l'espace est dégagé et loin du bord"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Un sol mouillé fait glisser, un corps mouillé refroidit vite, un corps froid se crispe. On organise l'espace avant de commencer.",
+  "definitions": []
+ },
+ {
+  "id": "M3-018",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Construire un cours de stretch",
+  "remediation": "Écris (ou dis à ton formateur) un mini-cours de retour au calme de 10 minutes : un objectif, un but dit dans la consigne, le moment, la méthode, 4 exercices. Puis passe-le à la grille de cohérence (support partie 3 et dernière page).",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "L'objectif et le but : lequel est dit au pratiquant dans la consigne ?",
+  "choix": [
+   "L'objectif",
+   "Le but",
+   "Aucun des deux",
+   "Les deux, avec les mêmes mots"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'objectif appartient à l'éducateur : c'est la transformation qu'il vise. Le but appartient au pratiquant : c'est ce qu'il doit réussir, dit concrètement dans la consigne. Exemple : objectif « revenir au calme », but « tenir 30 s en parlant normalement ».",
+  "definitions": [
+   [
+    "Objectif",
+    "transformation visée par l'éducateur, observable."
+   ],
+   [
+    "But",
+    "ce que le pratiquant doit réussir, concret, dit dans la consigne."
+   ]
+  ]
+ },
+ {
+  "id": "M3-019",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Construire un cours de stretch",
+  "remediation": "Écris (ou dis à ton formateur) un mini-cours de retour au calme de 10 minutes : un objectif, un but dit dans la consigne, le moment, la méthode, 4 exercices. Puis passe-le à la grille de cohérence (support partie 3 et dernière page).",
+  "format": "qcm",
+  "etiquette": "Remettre dans l'ordre",
+  "enonce": "Dans quel ordre prend-on les décisions pour construire un cours de stretch ?",
+  "choix": [
+   "Exercices → zones → moment → objectif → progression",
+   "Méthode → objectif → zones → moment → progression",
+   "Objectif → moment → méthode → zones → progression",
+   "Zones → exercices → objectif → méthode → moment"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "On ne commence jamais par les exercices. Chaque décision réduit le choix de la suivante.",
+  "definitions": []
+ },
+ {
+  "id": "M3-020",
+  "lecon": "bc6-filieres-stretching",
+  "notion": "Construire un cours de stretch",
+  "remediation": "Écris (ou dis à ton formateur) un mini-cours de retour au calme de 10 minutes : un objectif, un but dit dans la consigne, le moment, la méthode, 4 exercices. Puis passe-le à la grille de cohérence (support partie 3 et dernière page).",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Ton cours a pour orientation « préparer » les jambes avant une épreuve de nage. Quelle méthode choisis-tu ?",
+  "choix": [
+   "Actif dynamique lent : mouvements contrôlés répétés 8 à 15 fois",
+   "Étirements passifs tenus 2 minutes",
+   "CRE en amplitude maximale",
+   "Aucun échauffement"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Le moment décide de la méthode : avant, on prépare en dynamique ; après, on revient au calme en passif. Le statique long avant l'effort coûte de la force.",
+  "definitions": [
+   [
+    "Actif dynamique lent",
+    "mouvement contrôlé dans l'amplitude, répété 8 à 15 fois, sans tenue longue."
+   ],
+   [
+    "CRE",
+    "Contracter – Relâcher – Étirer, méthode de la famille PNF (Proprioceptive Neuromuscular Facilitation, facilitation neuromusculaire proprioceptive), réservée aux séances dédiées."
+   ]
+  ]
+ }
+]

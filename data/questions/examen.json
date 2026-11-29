@@ -1,0 +1,3808 @@
+[
+ {
+  "id": "EX-001",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Choix du drapeau",
+  "enonce": "Choix du drapeau",
+  "choix": [
+   "Pour un vent de force 4 à 5, il est recommandé de mettre le drapeau jaune.",
+   "En cas de brume intense ne permettant pas la surveillance, il faut mettre le drapeau vert.",
+   "Pour un vent de force inférieure à 3, il est recommandé de mettre le drapeau vert."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-002",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Les analyses d’eau",
+  "enonce": "Les analyses d’eau",
+  "choix": [
+   "peuvent entraîner la fermeture d’une baignade si elles sont mauvaises.",
+   "sont effectuées sous contrôle de l’agence régionale de la santé.",
+   "sont uniquement réalisées en piscine."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-003",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "L’affichage météo au poste de secours comprend entre autre :",
+  "enonce": "L’affichage météo au poste de secours comprend entre autre :",
+  "choix": [
+   "les observations météorologiques du jour.",
+   "la durée d’ensoleillement du jour.",
+   "les heures de marées et coefficients du jour."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-004",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "En mer",
+  "enonce": "En mer",
+  "choix": [
+   "avec un drapeau jaune hissé, j’interdis la baignade.",
+   "avec un drapeau rouge hissé, j’interdis la baignade.",
+   "avec une échelle de Beaufort qui indique force 6, je hisse le drapeau vert."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-005",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Pour la force du vent, l’échelle de Beaufort va de :",
+  "enonce": "Pour la force du vent, l’échelle de Beaufort va de :",
+  "choix": [
+   "0 à 9",
+   "0 à 12",
+   "0 à 15",
+   "0 à 30"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-006",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Le drapeau jaune peut être hissé lorsque la différence de température entre l’air et l’eau est trop importante.",
+  "enonce": "Le drapeau jaune peut être hissé lorsque la différence de température entre l’air et l’eau est trop importante.",
+  "choix": [
+   "Vrai",
+   "Faux, la température n’intervient pas dans le choix du drapeau.",
+   "Faux, c’est le drapeau rouge qui doit être hissé.",
+   "Faux, c’est l’échelle de Beaufort qui détermine la couleur du drapeau."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-007",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "L’échelle de Beaufort est :",
+  "enonce": "L’échelle de Beaufort est :",
+  "choix": [
+   "une grille de lecture qui indique la force du vent et l’état de la mer.",
+   "une échelle de valeur qui informe de la hauteur des marées.",
+   "un indicateur dans le choix du drapeau à hisser."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-008",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Une piqûre de vive :",
+  "enonce": "Une piqûre de vive :",
+  "choix": [
+   "peut provoquer une violente douleur.",
+   "peut occasionner des nécroses de la peau.",
+   "est provoquée par un animal de la classe des physalies."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-009",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Une baïne :",
+  "enonce": "Une baïne :",
+  "choix": [
+   "représente l’amplitude de la mer.",
+   "est une sorte de cuvette remplie d’eau.",
+   "peut être dangereuse pour la baignade.",
+   "se trouve exclusivement en Méditerranée."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-010",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Les analyses de qualité de l’eau en piscine :",
+  "enonce": "Les analyses de qualité de l’eau en piscine :",
+  "choix": [
+   "sont confidentielles et ne doivent pas être vues du public.",
+   "doivent être affichées et visibles par le public.",
+   "sont réalisées au moins 4 fois par mois par l’agence régionale de santé."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-011",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "En atlantique, les dangers liés aux marées sont à prendre au sérieux :",
+  "enonce": "En atlantique, les dangers liés aux marées sont à prendre au sérieux :",
+  "choix": [
+   "surtout en présence de baïnes.",
+   "en marée montante uniquement.",
+   "lors des marées de fort coefficient."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-012",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Le balisage",
+  "enonce": "Le balisage",
+  "choix": [
+   "Il existe différents types de marques (latérales, dangers isolés, eaux saines, spéciales, cardinales...).",
+   "Les marques latérales peuvent être rouges ou vertes.",
+   "Le sens conventionnel est du port vers la haute mer.",
+   "Les marques Nord, Sud, Est et Ouest sont des marques de dangers isolés."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-013",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "En piscine, les analyses d’eau effectuées par le personnel :",
+  "enonce": "En piscine, les analyses d’eau effectuées par le personnel :",
+  "choix": [
+   "peuvent entraîner la fermeture d’une baignade si elles sont mauvaises.",
+   "sont obligatoires 1 fois par mois.",
+   "doivent être effectuées au moins deux fois par jour."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-014",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Une noyade :",
+  "enonce": "Une noyade :",
+  "choix": [
+   "peut être provoquée par un malaise dans l’eau.",
+   "peut être provoquée par un traumatisme violent.",
+   "peut être provoquée par une hypothermie.",
+   "est toujours le fait d’un mauvais nageur."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-015",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "L'A.R.S. :",
+  "enonce": "L'A.R.S. :",
+  "choix": [
+   "est l'Agence Régionale de Sécurité.",
+   "est l'Agence Régionale de Santé.",
+   "a, dans le cadre de ses missions, uniquement le contrôle de la qualité de l’eau des piscines."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-016",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "L'échelle de Beaufort est :",
+  "enonce": "L'échelle de Beaufort est :",
+  "choix": [
+   "Une grille de notation des sauveteurs en fin de saison.",
+   "Une grille qui indique la force du vent et les effets sur l’état de la mer.",
+   "Une échelle de valeur qui informe de la hauteur des marées.",
+   "internationale et permet à tous les marins de la comprendre."
+  ],
+  "reponse": [
+   1,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-017",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "En mer les \"bâches\" :",
+  "enonce": "En mer les \"bâches\" :",
+  "choix": [
+   "se trouvent principalement sur les côtes de la Manche et de la Bretagne.",
+   "sont toujours en Méditerranée.",
+   "ne sont absolument pas dangereuses."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-018",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Vous avez un vent de terre sous petite brise, que faites-vous ?",
+  "enonce": "Vous avez un vent de terre sous petite brise, que faites-vous ?",
+  "choix": [
+   "Je peux hisser un cône orange.",
+   "Je hisse uniquement le drapeau rouge.",
+   "Je peux hisser le drapeau vert ou jaune.",
+   "Je ferme la baignade."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-019",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "La météo marine annonce force 10 sur l'échelle de Beaufort :",
+  "enonce": "La météo marine annonce force 10 sur l'échelle de Beaufort :",
+  "choix": [
+   "C'est une tempête.",
+   "C'est un coup de vent.",
+   "Je devrais interdire la baignade en raison du danger.",
+   "Je mets le drapeau jaune."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-020",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Sur une plage où il n'y a pas de poste de secours :",
+  "enonce": "Sur une plage où il n'y a pas de poste de secours :",
+  "choix": [
+   "la baignade est aux risques et périls des usagers.",
+   "la baignade est autorisée mais il n’y a pas de surveillance.",
+   "le maire est obligé de mettre en place une surveillance."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-021",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Les baïnes :",
+  "enonce": "Les baïnes :",
+  "choix": [
+   "doivent être situées dans la zone de baignade pour être sécurisée au maximum.",
+   "sont dangereuses pour la baignade.",
+   "peuvent entraîner un nageur au large.",
+   "peuvent amener les sauveteurs à rétrécir la zone de baignade."
+  ],
+  "reponse": [
+   1,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-022",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Le balisage en navigation comprend :",
+  "enonce": "Le balisage en navigation comprend :",
+  "choix": [
+   "des marques latérales.",
+   "des marques cardinales.",
+   "des marques transversales.",
+   "des marques d’eaux saines."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-023",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Sur le territoire métropolitain, lorsque l’on vient du large, les chenaux traversiers :",
+  "enonce": "Sur le territoire métropolitain, lorsque l’on vient du large, les chenaux traversiers :",
+  "choix": [
+   "sont matérialisés par des bouées, cylindriques à bâbord et coniques à tribord.",
+   "sont matérialisés par des bouées de couleur verte à bâbord et rouge à tribord.",
+   "peuvent être autorisés à la baignade."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-024",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Il existe, dans la réglementation française, plusieurs catégories de baignades :",
+  "enonce": "Il existe, dans la réglementation française, plusieurs catégories de baignades :",
+  "choix": [
+   "Les baignades interdites, aux risques et périls des usagers, autorisées et aménagées.",
+   "Les baignades aux risques et périls des usagers, autorisées et surveillées.",
+   "Les baignades aux risques et périls des usagers, surveillées et non-surveillées."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-025",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Une zone de bain est balisée :",
+  "enonce": "Une zone de bain est balisée :",
+  "choix": [
+   "avec des bouées sphériques jaunes.",
+   "avec des bouées cylindriques jaunes.",
+   "obligatoirement avec des bouées rouges."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-026",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Les unités de mesure en mer :",
+  "enonce": "Les unités de mesure en mer :",
+  "choix": [
+   "L’unité de mesure de la distance est le mile (1609 m).",
+   "L’unité de mesure de la vitesse est le nœud.",
+   "Un bateau naviguant à 5 nœuds circule à une vitesse approximative de 9km/h.",
+   "1 mille nautique est équivalent à 1852 m."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-027",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Sur l’échelle de Beaufort :",
+  "enonce": "Sur l’échelle de Beaufort :",
+  "choix": [
+   "le chiffre 10 correspond à une tempête.",
+   "le chiffre 0 correspond à une mer calme.",
+   "les chiffres correspondent à la hauteur des vagues mesurées en mètre.",
+   "l’échelle de Beaufort va de 0 à 20."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-028",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Pour prendre la météo marine, vous pouvez :",
+  "enonce": "Pour prendre la météo marine, vous pouvez :",
+  "choix": [
+   "faire le 112.",
+   "consulter l’application mobile ou le site internet de Météo France.",
+   "écouter le bulletin météo émis par les C.R.O.S.S. et les Sémaphores sur le canal VHF."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-029",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Les analyses d’eau :",
+  "enonce": "Les analyses d’eau :",
+  "choix": [
+   "sont obligatoirement affichées.",
+   "sont uniquement réalisées en piscine.",
+   "sont effectuées sous le contrôle de l’agence régionale de santé.",
+   "sont également réalisées en lac et en mer."
+  ],
+  "reponse": [
+   0,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-030",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Lorsque l’on vient du large, les chenaux traversiers :",
+  "enonce": "Lorsque l’on vient du large, les chenaux traversiers :",
+  "choix": [
+   "sont matérialisés par des bouées cylindriques à bâbord.",
+   "sont matérialisés par des bouées cylindriques à tribord.",
+   "sont matérialisés par des bouées de couleur jaune."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-031",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "S’il n’y a pas d’interdiction, il est possible de se baigner en plan d’eau ou rivière.",
+  "enonce": "S’il n’y a pas d’interdiction, il est possible de se baigner en plan d’eau ou rivière.",
+  "choix": [
+   "Oui.",
+   "Non, il faut obligatoirement un poste de secours à proximité.",
+   "Le maire doit d’abord faire une demande d’ouverture de baignade à la préfecture."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-032",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Il est possible de se baigner dans les plans d’eau :",
+  "enonce": "Il est possible de se baigner dans les plans d’eau :",
+  "choix": [
+   "qui sont autorisés par le maire.",
+   "où il n’y a pas de panneau baignade interdite.",
+   "seulement s’il y a un poste de secours.",
+   "seulement s’il y a un panneau baignade à vos risques et périls."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-033",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Sur chaque lieu de baignade :",
+  "enonce": "Sur chaque lieu de baignade :",
+  "choix": [
+   "Il est obligatoire d’avoir un poste de secours.",
+   "La décision d’implantation d’un poste de secours est en premier ressort de la compétence du maire.",
+   "En l’absence de surveillance, la baignade est aux risques et périls de l’usager."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-034",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Les bouées coniques jaunes servent à baliser :",
+  "enonce": "Les bouées coniques jaunes servent à baliser :",
+  "choix": [
+   "un chenal traversier.",
+   "la limite des 300 m.",
+   "la limite de la zone de baignade.",
+   "le côté gauche d’un chenal traversier lorsque je regarde de la plage."
+  ],
+  "reponse": [
+   0,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-035",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Le marnage :",
+  "enonce": "Le marnage :",
+  "choix": [
+   "représente la différence de hauteur d’eau entre une basse mer et une haute mer.",
+   "ne concerne que les zones qui ne sont pas soumises aux marées.",
+   "donne la hauteur des vagues."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-036",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Dès que l’on détecte des méduses, la fermeture de la baignade est obligatoire.",
+  "enonce": "Dès que l’on détecte des méduses, la fermeture de la baignade est obligatoire.",
+  "choix": [
+   "Oui.",
+   "Non, les méduses sont régulièrement présentes dans la mer.",
+   "Oui, si les autorités sanitaires l’exigent."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-037",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "En cas de vent de terre important :",
+  "enonce": "En cas de vent de terre important :",
+  "choix": [
+   "Les enfants voient s’envoler leurs jouets vers le large.",
+   "Une vigilance particulière doit être observée.",
+   "Il peut exister un drapeau spécifique en cas de danger lié au vent de terre.",
+   "le drapeau rouge doit obligatoirement être hissé."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-038",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "La baignade est surveillée dès lors qu’il y a :",
+  "enonce": "La baignade est surveillée dès lors qu’il y a :",
+  "choix": [
+   "un poste de secours.",
+   "un arrêté d’ouverture de la baignade.",
+   "des sauveteurs sur la plage.",
+   "un drapeau vert sur le mât du poste de secours."
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-039",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Une interdiction de baignade est affichée uniquement en cas d’eau polluée ?",
+  "enonce": "Une interdiction de baignade est affichée uniquement en cas d’eau polluée ?",
+  "choix": [
+   "Vrai, c’est la seule raison.",
+   "Vrai, mais l’affichage peut être fait uniquement à la mairie.",
+   "Faux, d’autres raisons sont possibles.",
+   "Faux, c’est le maire qui peut l’avoir affichée pour être déchargé de la surveillance."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-040",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Quelle est l’unité de mesure de la vitesse en milieu maritime ?",
+  "enonce": "Quelle est l’unité de mesure de la vitesse en milieu maritime ?",
+  "choix": [
+   "le nœud",
+   "le kilomètre par heure",
+   "le mile par heure"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-041",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Une zone de baignade surveillée :",
+  "enonce": "Une zone de baignade surveillée :",
+  "choix": [
+   "peut être délimitée par des piquets avec un drapeau rouge et jaune.",
+   "n’a pas de limite qui détermine la zone de surveillance.",
+   "est toujours limitée à 300 m à droite et à gauche du poste de secours.",
+   "peut être amovible en fonction de l’état de la mer."
+  ],
+  "reponse": [
+   0,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-042",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Qui détermine la couleur du drapeau ?",
+  "enonce": "Qui détermine la couleur du drapeau ?",
+  "choix": [
+   "L’échelle de Beaufort",
+   "Le maire de la commune",
+   "Le chef de poste",
+   "Le responsable local de Météo France"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-043",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Les baïnes :",
+  "enonce": "Les baïnes :",
+  "choix": [
+   "se trouvent exclusivement en Méditerranée.",
+   "sont idéales pour la baignade des enfants.",
+   "sont dangereuses pour la baignade.",
+   "servent à amarrer un navire."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-044",
+  "lecon": "examen-partie-1",
+  "notion": "Connaissance du milieu",
+  "partie": 1,
+  "format": "multi",
+  "etiquette": "Lorsque aucun drapeau n’est hissé durant les heures de surveillance :",
+  "enonce": "Lorsque aucun drapeau n’est hissé durant les heures de surveillance :",
+  "choix": [
+   "la baignade n’est plus surveillée.",
+   "tous les sauveteurs sont peut-être en intervention.",
+   "les sauveteurs doivent interdire l’accès à la baignade."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-045",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Depuis l'abrogation de l'article D. 322-14 (décret n° 2023-437 du 3 juin 2023), un SSA (ex-BNSSA) peut surveiller seul :",
+  "enonce": "Depuis l'abrogation de l'article D. 322-14 (décret n° 2023-437 du 3 juin 2023), un SSA (ex-BNSSA) peut surveiller seul :",
+  "choix": [
+   "un plan d'eau d'accès gratuit, aménagé et autorisé, sans démarche préalable.",
+   "un établissement d'accès payant, après déclaration au préfet du lieu de son activité principale.",
+   "un établissement d'accès payant, uniquement avec une dérogation préfectorale limitée dans le temps.",
+   "une baignade en mer aménagée, autorisée et gratuite, dans les mêmes conditions qu'une piscine d'accès gratuit."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-046",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Qui a autorité pour intervenir en premier dans le cas d’une pollution sur la plage ?",
+  "enonce": "Qui a autorité pour intervenir en premier dans le cas d’une pollution sur la plage ?",
+  "choix": [
+   "Le maire.",
+   "Le Préfet du département.",
+   "Le Préfet maritime.",
+   "Le Ministre de l’Intérieur"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-047",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Combien y a-t-il de C.R.O.S.S. principaux en Méditerranée ?",
+  "enonce": "Combien y a-t-il de C.R.O.S.S. principaux en Méditerranée ?",
+  "choix": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-048",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Dans le cas d’une concession à un plagiste :",
+  "enonce": "Dans le cas d’une concession à un plagiste :",
+  "choix": [
+   "la responsabilité du maire pourra toujours être recherchée en cas d’accident.",
+   "le maire est déchargé de la sécurité.",
+   "un poste de secours est obligatoire."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-049",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Depuis l'abrogation de l'article D. 322-14 par le décret n° 2023-437 du 3 juin 2023, la dérogation préfectorale à durée limitée (1 à 4 mois) pour pallier l'absence de M.N.S. :",
+  "enonce": "Depuis l'abrogation de l'article D. 322-14 par le décret n° 2023-437 du 3 juin 2023, la dérogation préfectorale à durée limitée (1 à 4 mois) pour pallier l'absence de M.N.S. :",
+  "choix": [
+   "a été remplacée par une simple déclaration au préfet, sans limite de durée.",
+   "existe toujours, avec une durée de 1 à 4 mois.",
+   "n'a jamais existé dans le code du sport."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-050",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un SSA (ex-BNSSA) peut-il enseigner contre rémunération ?",
+  "enonce": "Un SSA (ex-BNSSA) peut-il enseigner contre rémunération ?",
+  "choix": [
+   "Oui, l'aquagym.",
+   "Oui, la natation.",
+   "Non, l'article L. 212-1 du code du sport réserve l'enseignement rémunéré à un diplôme spécifique."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-051",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "A partir de quel âge peut-on conduire un scooter des mers, avec le permis ?",
+  "enonce": "A partir de quel âge peut-on conduire un scooter des mers, avec le permis ?",
+  "choix": [
+   "14 ans",
+   "16 ans",
+   "18 ans"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-052",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Qui a autorité pour intervenir dans le cas d’une personne disparue en haute mer ?",
+  "enonce": "Qui a autorité pour intervenir dans le cas d’une personne disparue en haute mer ?",
+  "choix": [
+   "Le maire",
+   "Le Préfet du département",
+   "Le Préfet maritime",
+   "Le C.R.O.S.S."
+  ],
+  "reponse": [
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-053",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Combien existe t-il de permis de plaisance pour naviguer en mer ?",
+  "enonce": "Combien existe t-il de permis de plaisance pour naviguer en mer ?",
+  "choix": [
+   "4",
+   "3",
+   "2"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-054",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un surveillant de baignade peut travailler :",
+  "enonce": "Un surveillant de baignade peut travailler :",
+  "choix": [
+   "en piscine comme assistant d’un M.N.S.",
+   "dans le cadre d’un accueil de loisirs pour la surveillance de mineurs.",
+   "en lieu et place d’un B.N.S.S.A., dans un poste de secours."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-055",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Avec le SSA (ex-BNSSA), contre rémunération, je peux :",
+  "enonce": "Avec le SSA (ex-BNSSA), contre rémunération, je peux :",
+  "choix": [
+   "encadrer des élèves en club et enseigner la natation.",
+   "assurer des cours d'aquagym.",
+   "surveiller des enfants en accueil de loisirs.",
+   "surveiller un plan d'eau d'accès gratuit, sans déclaration ni dérogation."
+  ],
+  "reponse": [
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-056",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "En mer, dans la zone des 300 mètres et en l’absence de balisage :",
+  "enonce": "En mer, dans la zone des 300 mètres et en l’absence de balisage :",
+  "choix": [
+   "je peux pratiquer le ski nautique.",
+   "je ne dois pas dépasser les 3 nœuds.",
+   "je ne dois pas dépasser les 5 nœuds.",
+   "il n’y a pas de limitation."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-057",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Dans un club de natation sportive, contre rémunération :",
+  "enonce": "Dans un club de natation sportive, contre rémunération :",
+  "choix": [
+   "un B.N.S.S.A. peut assurer la surveillance des adhérents.",
+   "un B.N.S.S.A. peut encadrer les activités et assurer certains cours.",
+   "un titulaire du titre de M.N.S. peut assurer l’enseignement de la natation.",
+   "un titulaire du titre de Surveillant de Baignade peut assurer l’enseignement de la natation."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-058",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Avec un permis “bateau de plaisance option côtière”, je peux naviguer :",
+  "enonce": "Avec un permis “bateau de plaisance option côtière”, je peux naviguer :",
+  "choix": [
+   "de jour uniquement.",
+   "de nuit uniquement.",
+   "de jour comme de nuit."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-059",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Qui est responsable de la zone des 300 mètres sur le littoral maritime ?",
+  "enonce": "Qui est responsable de la zone des 300 mètres sur le littoral maritime ?",
+  "choix": [
+   "Le maire",
+   "Le Ministre de l’Intérieur",
+   "Le Préfet maritime"
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-060",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Les C.R.O.S.S. principaux sont au nombre de :",
+  "enonce": "Les C.R.O.S.S. principaux sont au nombre de :",
+  "choix": [
+   "2 en outre-mer.",
+   "8 en métropole.",
+   "5 en métropole.",
+   "4 en outre-mer."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-061",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un titulaire du SSA (ex-BNSSA) peut :",
+  "enonce": "Un titulaire du SSA (ex-BNSSA) peut :",
+  "choix": [
+   "travailler seul dans une piscine municipale d'accès payant, après déclaration au préfet du lieu de son activité principale.",
+   "surveiller uniquement les lieux d'accès gratuit.",
+   "surveiller la baignade dans un accueil de loisirs."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-062",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "J’ai 16 ans,",
+  "enonce": "J’ai 16 ans,",
+  "choix": [
+   "Je peux passer le permis mer option côtière.",
+   "Je peux passer le permis plaisance en eaux intérieures.",
+   "Je dois attendre d’avoir 18 ans pour passer le permis mer option côtière.",
+   "Je dois attendre d’avoir 18 ans pour passer le permis plaisance en eaux intérieures."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-063",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Depuis 2023, pour qu'un SSA (ex-BNSSA) surveille seul un établissement payant en l'absence de M.N.S., l'employeur :",
+  "enonce": "Depuis 2023, pour qu'un SSA (ex-BNSSA) surveille seul un établissement payant en l'absence de M.N.S., l'employeur :",
+  "choix": [
+   "le fait déclarer au préfet du lieu de son activité principale, sans limite de durée.",
+   "doit solliciter une dérogation préfectorale d'une durée maximale de 6 mois.",
+   "doit attendre une durée minimale d'un mois avant que le SSA puisse exercer."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-064",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un SSA (ex-BNSSA) peut-il surveiller seul une baignade d'accès payant ?",
+  "enonce": "Un SSA (ex-BNSSA) peut-il surveiller seul une baignade d'accès payant ?",
+  "choix": [
+   "Non, jamais.",
+   "Oui, à condition d'avoir plus de deux ans d'ancienneté.",
+   "Oui, à condition d'être déclaré au préfet du lieu de son activité principale — ce régime a remplacé la dérogation préfectorale limitée, abrogée en 2023."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-065",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un titulaire du surveillant de baignade peut :",
+  "enonce": "Un titulaire du surveillant de baignade peut :",
+  "choix": [
+   "surveiller un groupe de 50 enfants en baignade non aménagée mais autorisée.",
+   "surveiller un groupe de 30 enfants de moins de 6 ans en baignade non aménagée mais autorisée.",
+   "surveiller un groupe de 30 enfants de plus de 6 ans en baignade non aménagée mais autorisée.",
+   "surveiller un groupe de 15 enfants de moins de 6 ans en baignade non aménagée mais autorisée."
+  ],
+  "reponse": [
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-066",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Dans la zone des 300 mètres :",
+  "enonce": "Dans la zone des 300 mètres :",
+  "choix": [
+   "le Préfet maritime est le seul responsable",
+   "le Préfet maritime peut intervenir en cas de fortes pollution.",
+   "le maire exerce la police en baignade"
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-067",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "La natation scolaire peut être surveillée par :",
+  "enonce": "La natation scolaire peut être surveillée par :",
+  "choix": [
+   "un parent d'élève agréé.",
+   "un titulaire du B.P.J.E.P.S. option natation et activités aquatiques (NAA).",
+   "une personne portant le titre de M.N.S.",
+   "une personne portant le titre de surveillant de baignade."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-068",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Suite à une noyade dans un lieu surveillé, la responsabilité civile du SSA (ex-BNSSA) :",
+  "enonce": "Suite à une noyade dans un lieu surveillé, la responsabilité civile du SSA (ex-BNSSA) :",
+  "choix": [
+   "peut être engagée.",
+   "ne peut jamais être engagée.",
+   "n'est pas engagée si un M.N.S. est présent."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-069",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Depuis 2023, la déclaration au préfet, pour un SSA (ex-BNSSA) qui veut surveiller seul un établissement payant, équivaut :",
+  "enonce": "Depuis 2023, la déclaration au préfet, pour un SSA (ex-BNSSA) qui veut surveiller seul un établissement payant, équivaut :",
+  "choix": [
+   "à pouvoir travailler sans maître-nageur sauveteur, sans limite de durée.",
+   "à une déclaration d'exercice pour l'établissement concerné.",
+   "à être autorisé à donner des cours de natation."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-070",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Qui peut assurer l'enseignement contre rémunération de l'aquagym ?",
+  "enonce": "Qui peut assurer l'enseignement contre rémunération de l'aquagym ?",
+  "choix": [
+   "un BPJEPS AAN",
+   "un BNSSA",
+   "un MNS",
+   "aucun diplôme n'est requis"
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-071",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Avec le permis hauturier, on peut naviguer :",
+  "enonce": "Avec le permis hauturier, on peut naviguer :",
+  "choix": [
+   "en rivière uniquement.",
+   "de jour comme de nuit.",
+   "au-delà de 6 milles d’un abri."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-072",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Depuis la suppression du régime de dérogation en 2023, un SSA (ex-BNSSA) peut surveiller seul :",
+  "enonce": "Depuis la suppression du régime de dérogation en 2023, un SSA (ex-BNSSA) peut surveiller seul :",
+  "choix": [
+   "un plan d'eau d'accès gratuit.",
+   "une piscine d'accès payant, après déclaration au préfet.",
+   "un plan d'eau d'accès payant, après déclaration au préfet.",
+   "une baignade en accueil de loisirs."
+  ],
+  "reponse": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-073",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Depuis 2023, sans dérogation (ce régime n'existant plus), un SSA (ex-BNSSA) :",
+  "enonce": "Depuis 2023, sans dérogation (ce régime n'existant plus), un SSA (ex-BNSSA) :",
+  "choix": [
+   "peut assurer la surveillance d'un accès payant, en assistance d'un M.N.S.",
+   "peut assurer la surveillance d'un plan d'eau d'accès gratuit.",
+   "peut assurer la surveillance d'une baignade pour les besoins d'un accueil collectif de mineurs.",
+   "peut surveiller seul une piscine d'accès payant, à condition d'être déclaré au préfet."
+  ],
+  "reponse": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-074",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Lorsqu'un SSA (ex-BNSSA) travaille en piscine d'accès payant, dans 2 départements au cours de l'année, il doit faire :",
+  "enonce": "Lorsqu'un SSA (ex-BNSSA) travaille en piscine d'accès payant, dans 2 départements au cours de l'année, il doit faire :",
+  "choix": [
+   "une seule déclaration dans le département de son choix.",
+   "une déclaration au préfet du lieu de sa principale activité.",
+   "une déclaration à la région qui gère les 2 départements."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-075",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Avec un SSA (ex-BNSSA), sans qu'aucune dérogation ne soit nécessaire (ce régime ayant disparu en 2023), je peux :",
+  "enonce": "Avec un SSA (ex-BNSSA), sans qu'aucune dérogation ne soit nécessaire (ce régime ayant disparu en 2023), je peux :",
+  "choix": [
+   "surveiller une baignade pour un club de natation.",
+   "surveiller seul un plan d'eau d'accès payant, après déclaration au préfet.",
+   "assurer la sécurité des centres d'accueil de loisirs pour mineurs.",
+   "enseigner contre rémunération la natation, même en assistance d'un maître-nageur."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-076",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un SSA (ex-BNSSA) qui travaille dans une piscine municipale peut surveiller :",
+  "enonce": "Un SSA (ex-BNSSA) qui travaille dans une piscine municipale peut surveiller :",
+  "choix": [
+   "seul, toute l'année, après déclaration au préfet — ce régime a remplacé la dérogation limitée en 2023.",
+   "seul, uniquement entre 1 et 4 mois, avec dérogation.",
+   "seul, uniquement s'il a réussi un concours de la fonction publique."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-077",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Dans un lieu d'accès payant, un SSA (ex-BNSSA) doit être déclaré au préfet :",
+  "enonce": "Dans un lieu d'accès payant, un SSA (ex-BNSSA) doit être déclaré au préfet :",
+  "choix": [
+   "pour travailler seul.",
+   "pour travailler en présence d'un M.N.S.",
+   "pour obtenir une carte professionnelle.",
+   "il n'a pas de déclaration à faire, seuls les maîtres-nageurs doivent se déclarer."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-078",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Depuis 2023, un SSA (ex-BNSSA) déclaré au préfet peut :",
+  "enonce": "Depuis 2023, un SSA (ex-BNSSA) déclaré au préfet peut :",
+  "choix": [
+   "entraîner contre rémunération des nageurs dans un club de natation.",
+   "surveiller seul une piscine municipale d'accès payant.",
+   "donner des cours de natation dans la piscine d'un camping."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-079",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un B.N.S.S.A. peut piloter un bateau à moteur qui est à sa disposition au poste de secours :",
+  "enonce": "Un B.N.S.S.A. peut piloter un bateau à moteur qui est à sa disposition au poste de secours :",
+  "choix": [
+   "sans permis, quelle que soit la puissance du moteur s’il ne dépasse pas une vitesse de 5 nœuds.",
+   "sans permis, quelle que soit la puissance du moteur, c’est un engin de secours.",
+   "sans permis, uniquement si la puissance du moteur est inférieure à 6 CV.",
+   "avec permis de plaisance, option côtière, quelle que soit la puissance du moteur à une distance maximum de 6 milles d’un abri."
+  ],
+  "reponse": [
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-080",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Avec un permis mer côtier, vous pouvez :",
+  "enonce": "Avec un permis mer côtier, vous pouvez :",
+  "choix": [
+   "naviguer jusqu’à 6 milles d’un abri de jour comme de nuit.",
+   "naviguer jusqu’à 10 milles des côtes de jour uniquement.",
+   "naviguer sans limitation de distance.",
+   "naviguer sans limite de vitesse au-delà des 300 m."
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-081",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Parmi ces obligations, lesquelles sont applicables au SSA (ex-BNSSA) souhaitant exercer en piscine ?",
+  "enonce": "Parmi ces obligations, lesquelles sont applicables au SSA (ex-BNSSA) souhaitant exercer en piscine ?",
+  "choix": [
+   "Être à jour de la formation continue annuelle d'équipier secouriste (PSE2) — condition d'employabilité.",
+   "Le récépissé de déclaration de la préfecture, pour un accès payant.",
+   "Le certificat de vaccination pour l'hépatite B.",
+   "L'affichage du diplôme ou du certificat, en un lieu visible."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-082",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Pour une navigation de plaisance avec un bateau classé en catégorie de type C :",
+  "enonce": "Pour une navigation de plaisance avec un bateau classé en catégorie de type C :",
+  "choix": [
+   "Je dois naviguer à proximité des côtes et à moins de 6 milles d’un abri.",
+   "Le navire doit pouvoir résister à un vent pouvant aller jusqu’à force 6 et à des vagues de 4 m.",
+   "Les fusées de détresse ne sont pas obligatoires."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-083",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "La responsabilité civile d’un B.N.S.S.A. peut être engagée pour une faute dont l’origine est considérée comme :",
+  "enonce": "La responsabilité civile d’un B.N.S.S.A. peut être engagée pour une faute dont l’origine est considérée comme :",
+  "choix": [
+   "uniquement volontaire.",
+   "uniquement non volontaire.",
+   "volontaire et non volontaire."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-084",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Un titulaire du permis “eaux intérieures”.",
+  "enonce": "Un titulaire du permis “eaux intérieures”.",
+  "choix": [
+   "peut assurer la conduite, en eaux intérieures, d’un bateau de plaisance dont la longueur est limitée à 20 m.",
+   "peut naviguer en mer dans la limite des 300 m.",
+   "doit se soumettre à un recyclage tous les 5 ans.",
+   "est limité à une puissance moteur de 20 Cv."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-085",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Une activité de gym aquatique peut-elle être encadrée, contre rémunération, par un SSA (ex-BNSSA) légalement déclaré ?",
+  "enonce": "Une activité de gym aquatique peut-elle être encadrée, contre rémunération, par un SSA (ex-BNSSA) légalement déclaré ?",
+  "choix": [
+   "Oui, sans condition.",
+   "Oui, avec dérogation.",
+   "Non — cela relève de l'article L. 212-1 du code du sport, hors champ du SSA."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-086",
+  "lecon": "examen-partie-2",
+  "notion": "Diplômes, compétences & obligations",
+  "partie": 2,
+  "format": "multi",
+  "etiquette": "Les zones de navigation :",
+  "enonce": "Les zones de navigation :",
+  "choix": [
+   "Il existe trois zones de navigation.",
+   "Il existe deux zones de navigation.",
+   "La première zone de navigation se limite à moins de 6 milles d’un abri."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-087",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "En combien de catégories sont classifiées les baignades en eau libre ?",
+  "enonce": "En combien de catégories sont classifiées les baignades en eau libre ?",
+  "choix": [
+   "1 catégorie",
+   "2 catégories",
+   "3 catégories",
+   "4 catégories"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-088",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Qui a autorité pour intervenir dans le cas d’un bateau immatriculé, à la dérive ?",
+  "enonce": "Qui a autorité pour intervenir dans le cas d’un bateau immatriculé, à la dérive ?",
+  "choix": [
+   "Le maire",
+   "Le Préfet du département",
+   "Le Préfet maritime",
+   "Le Ministre de l’Intérieur"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-089",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le maire :",
+  "enonce": "Le maire :",
+  "choix": [
+   "recrute le personnel de surveillance des plages.",
+   "détermine la couleur du drapeau à hisser.",
+   "fait afficher un arrêté municipal pour la baignade.",
+   "dispose des pouvoirs de police spéciale."
+  ],
+  "reponse": [
+   0,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-090",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Combien y a-t-il de C.R.O.S.S. principaux en France métropolitaine ?",
+  "enonce": "Combien y a-t-il de C.R.O.S.S. principaux en France métropolitaine ?",
+  "choix": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-091",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le S.A.M.U. est :",
+  "enonce": "Le S.A.M.U. est :",
+  "choix": [
+   "un service hospitalier.",
+   "rattaché aux sapeurs pompiers.",
+   "un service de la préfecture."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-092",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Dans un lieu de baignade, avec un accueil de loisirs accompagné d’un surveillant de baignade :",
+  "enonce": "Dans un lieu de baignade, avec un accueil de loisirs accompagné d’un surveillant de baignade :",
+  "choix": [
+   "les enfants peuvent se baigner dans un lieu aménagé et surveillé.",
+   "les enfants peuvent se baigner dans un lieu non aménagé et non surveillé.",
+   "les enfants peuvent se baigner dans un lieu signalé comme dangereux."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-093",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Les limites de zone de bain :",
+  "enonce": "Les limites de zone de bain :",
+  "choix": [
+   "peuvent être délimitées par des drapeaux rouge et jaune.",
+   "déterminent la limite de réglementation du maire.",
+   "peuvent bouger au cours de la journée.",
+   "en mer, vers le large la responsabilité administrative du maire s’arrête à 300 m."
+  ],
+  "reponse": [
+   0,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-094",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Il existe différentes catégories de baignade qui sont :",
+  "enonce": "Il existe différentes catégories de baignade qui sont :",
+  "choix": [
+   "les zones dangereuses, où il est interdit de se baigner.",
+   "les zones où le public peut se baigner à ses risques et périls.",
+   "les zones de baignades aménagées et surveillées.",
+   "les zones de baignades aménagées et non surveillées."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-095",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le préfet maritime peut intervenir dans la zone des 300 mètres :",
+  "enonce": "Le préfet maritime peut intervenir dans la zone des 300 mètres :",
+  "choix": [
+   "si l’ampleur de la catastrophe est trop importante pour être gérée par le maire.",
+   "seulement si le maire donne son accord.",
+   "si la zone n’est pas aménagée pour la baignade."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-096",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le C.R.O.S.S. :",
+  "enonce": "Le C.R.O.S.S. :",
+  "choix": [
+   "est sous l’autorité du Préfet maritime.",
+   "est sous l’autorité du Préfet de Région.",
+   "assure des missions de surveillance et de sauvetage."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-097",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Les analyses bactériologiques d’une zone de baignade sont ordonnées par :",
+  "enonce": "Les analyses bactériologiques d’une zone de baignade sont ordonnées par :",
+  "choix": [
+   "le maire",
+   "un laboratoire agréé",
+   "l’agence régionale de la santé",
+   "le chef de poste"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-098",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le droit des baignades est de la responsabilité :",
+  "enonce": "Le droit des baignades est de la responsabilité :",
+  "choix": [
+   "du directeur de l’agence régionale de l’eau.",
+   "du maire.",
+   "du président du syndicat d’eau.",
+   "du président d’une communauté de communes."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-099",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Quels sont les principaux recruteurs de personnel dans les postes de secours ?",
+  "enonce": "Quels sont les principaux recruteurs de personnel dans les postes de secours ?",
+  "choix": [
+   "Les maires",
+   "Les services départementaux d’incendie et secours",
+   "Les compagnies républicaines de sécurité",
+   "Les conseils départementaux"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-100",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le C.R.O.S.S. veille 24h/24 les appels de détresse, en V.H.F., sur :",
+  "enonce": "Le C.R.O.S.S. veille 24h/24 les appels de détresse, en V.H.F., sur :",
+  "choix": [
+   "le canal 16",
+   "le canal 15",
+   "le canal 17"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-101",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le S.A.M.U. :",
+  "enonce": "Le S.A.M.U. :",
+  "choix": [
+   "est le Service d’Aide Médicale Urgente.",
+   "est le Service d’Assistance Médicalisé d’Urgence.",
+   "dispose de S.M.U.R."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-102",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le Préfet peut prendre la décision d’interdire une baignade :",
+  "enonce": "Le Préfet peut prendre la décision d’interdire une baignade :",
+  "choix": [
+   "lorsque le maire ne respecte pas ses obligations.",
+   "lorsqu’un conflit politique oppose le maire et le Préfet.",
+   "ne peut pas l’interdire, mais c’est le maire qui sera responsable devant la justice.",
+   "sur avis, de la direction départementale à la jeunesse, à l’engagement et aux sports."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-103",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Au-delà de la bande des 300 m, un plaisancier appelle à l’aide. Les sauveteurs :",
+  "enonce": "Au-delà de la bande des 300 m, un plaisancier appelle à l’aide. Les sauveteurs :",
+  "choix": [
+   "ne doivent pas intervenir car c’est de la responsabilité du Préfet maritime.",
+   "ne doivent pas intervenir car ils peuvent se mettent en péril eux-mêmes.",
+   "doivent porter secours même en dehors de leur zone de surveillance.",
+   "doivent informer le C.R.O.S.S."
+  ],
+  "reponse": [
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-104",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Lorsqu’une baignade en milieu naturel est ouverte, les analyses de l’eau sont faites :",
+  "enonce": "Lorsqu’une baignade en milieu naturel est ouverte, les analyses de l’eau sont faites :",
+  "choix": [
+   "à la convenance du maire.",
+   "au minimum une fois par mois.",
+   "uniquement en cas d’aspect inquiétant de l’eau."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-105",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Dans un établissement de bain d’accès payant :",
+  "enonce": "Dans un établissement de bain d’accès payant :",
+  "choix": [
+   "l’affichage des diplômes est obligatoire.",
+   "l’affichage des diplômes n’est pas obligatoire.",
+   "le personnel chargé de la surveillance doit être déclaré auprès de la préfecture."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-106",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Où le P.O.S.S. doit-il obligatoirement être installé ?",
+  "enonce": "Où le P.O.S.S. doit-il obligatoirement être installé ?",
+  "choix": [
+   "Dans tous les établissements de bain d’accès payant.",
+   "Dans les lieux de baignades autorisés et d’accès payant.",
+   "Dans les piscines de copropriétés."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-107",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Sur une commune du littoral, le maire reste responsable de la baignade :",
+  "enonce": "Sur une commune du littoral, le maire reste responsable de la baignade :",
+  "choix": [
+   "durant toute l’année.",
+   "uniquement pendant la période estivale.",
+   "n’est jamais responsable tant qu’il n’a pas installé de poste de secours."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-108",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "En cas de noyade dans la bande des 300 m, au-delà de leur zone de surveillance, les sauveteurs :",
+  "enonce": "En cas de noyade dans la bande des 300 m, au-delà de leur zone de surveillance, les sauveteurs :",
+  "choix": [
+   "ne doivent pas intervenir car ils quittent leur zone de surveillance.",
+   "doivent intervenir en mettant en œuvre les moyens dont ils disposent.",
+   "doivent prévenir le maire avant de porter secours.",
+   "doivent prévenir le C.R.O.S.S. avant de porter secours."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-109",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Qui a autorité pour intervenir en premier lieu, en cas de faible pollution, en bordure de plage ?",
+  "enonce": "Qui a autorité pour intervenir en premier lieu, en cas de faible pollution, en bordure de plage ?",
+  "choix": [
+   "Le maire",
+   "Le Préfet du département",
+   "Le Préfet maritime",
+   "Le Ministère de l’Intérieur"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-110",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Sur une plage, en dehors de la saison estivale, un maire peut interdire la baignade pour être déchargé de sa responsabilité en cas de noyade.",
+  "enonce": "Sur une plage, en dehors de la saison estivale, un maire peut interdire la baignade pour être déchargé de sa responsabilité en cas de noyade.",
+  "choix": [
+   "Vrai, car la baignade est interdite.",
+   "Vrai, même si les personnes se baignent à leurs risques et périls.",
+   "Faux, un maire reste responsable de sa plage en toutes circonstances."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-111",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Comment se nomme le document affiché dans un poste de secours pour réglementer la plage ?",
+  "enonce": "Comment se nomme le document affiché dans un poste de secours pour réglementer la plage ?",
+  "choix": [
+   "Une loi",
+   "Un décret ministériel",
+   "Un arrêté municipal",
+   "Une circulaire ministérielle"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-112",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Le maire peut salarier un sauveteur dans un poste de secours comme :",
+  "enonce": "Le maire peut salarier un sauveteur dans un poste de secours comme :",
+  "choix": [
+   "travailleur indépendant",
+   "employé communal",
+   "auto-entrepreneur"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-113",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Qui recrute le personnel pour armer les postes de secours ?",
+  "enonce": "Qui recrute le personnel pour armer les postes de secours ?",
+  "choix": [
+   "Le maire",
+   "Le Préfet du département",
+   "Le Préfet maritime"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-114",
+  "lecon": "examen-partie-3",
+  "notion": "Organisation administrative",
+  "partie": 3,
+  "format": "multi",
+  "etiquette": "Un surveillant de baignade :",
+  "enonce": "Un surveillant de baignade :",
+  "choix": [
+   "peut organiser une baignade de mineurs sur une plage surveillée.",
+   "peut organiser une baignade de mineurs sur une plage non surveillée.",
+   "peut assurer la surveillance de mineurs uniquement en assistance d’un M.N.S."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-115",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le C.R.O.S.S. :",
+  "enonce": "Le C.R.O.S.S. :",
+  "choix": [
+   "coordonne les opérations de sauvetage.",
+   "met en place les zones aménagées de baignade.",
+   "recrute les équipes qui assurent la surveillance des plages.",
+   "assure la surveillance et la police des pêches maritimes."
+  ],
+  "reponse": [
+   0,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-116",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les drapeaux de couleur :",
+  "enonce": "Les drapeaux de couleur :",
+  "choix": [
+   "sont au nombre de 3 (Vert / Jaune / Rouge).",
+   "sont obligatoires en piscine.",
+   "Le mât, sur lequel ils sont hissés, ne peut porter que des signaux relatifs aux conditions de baignade.",
+   "doivent toujours être hissés en cas d’intervention des sauveteurs."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-117",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Suite à un appel du C.R.O.S.S. tous les sauveteurs doivent partir en mer porter secours. Avant de quitter la surveillance de la plage :",
+  "enonce": "Suite à un appel du C.R.O.S.S. tous les sauveteurs doivent partir en mer porter secours. Avant de quitter la surveillance de la plage :",
+  "choix": [
+   "ils hissent le drapeau rouge.",
+   "ils abaissent le drapeau des conditions de baignades en place.",
+   "ils informent les usagers de la suspension de la surveillance."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-118",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les C.R.O.S.S. :",
+  "enonce": "Les C.R.O.S.S. :",
+  "choix": [
+   "coordonnent les missions de sauvetage en mer.",
+   "disposent entre autres des moyens de la S.N.S.M.",
+   "Le C.R.O.S.S. Etel assure la couverture de toute la zone Atlantique."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-119",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Un poste de secours doit être de couleur :",
+  "enonce": "Un poste de secours doit être de couleur :",
+  "choix": [
+   "bleue",
+   "Indifférente, mais identifiable par un bandeau rouge et jaune de 20 cm.",
+   "rouge",
+   "blanche"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-120",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le P.O.S.S. est obligatoire :",
+  "enonce": "Le P.O.S.S. est obligatoire :",
+  "choix": [
+   "dans tous les lieux de baignade.",
+   "dans les piscines uniquement.",
+   "uniquement dans les lieux d’accès payant.",
+   "uniquement lorsqu’il y a un maître nageur sauveteur."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-121",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "En zone métropolitaine, lorsque l’on vient du large, en entrant dans un port :",
+  "enonce": "En zone métropolitaine, lorsque l’on vient du large, en entrant dans un port :",
+  "choix": [
+   "on trouve à tribord des balises vertes.",
+   "on trouve à bâbord des balises rouges.",
+   "on trouve à tribord des balises rouges.",
+   "on trouve à bâbord des balises vertes."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-122",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les analyses de qualité de l’eau doivent être affichées.",
+  "enonce": "Les analyses de qualité de l’eau doivent être affichées.",
+  "choix": [
+   "Non c’est une information confidentielle.",
+   "Oui, au poste de secours, et visible par le public.",
+   "Uniquement à l’office de tourisme et en Mairie."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-123",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Qui coordonne les secours en mer ?",
+  "enonce": "Qui coordonne les secours en mer ?",
+  "choix": [
+   "Les C.R.S.",
+   "Le S.D.I.S.",
+   "Le C.R.O.S.S.",
+   "La S.N.S.M."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-124",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Pour fermer un poste, le drapeau est baissé :",
+  "enonce": "Pour fermer un poste, le drapeau est baissé :",
+  "choix": [
+   "avant le rangement de tout le matériel.",
+   "après le rangement de tout le matériel.",
+   "à l’heure fixée par les horaires de surveillance."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-125",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "La zone de bain :",
+  "enonce": "La zone de bain :",
+  "choix": [
+   "doit toujours se situer au même endroit.",
+   "Le maire est responsable de sa matérialisation.",
+   "Le Préfet maritime est responsable de sa matérialisation.",
+   "lorsqu’elle est signalée par des limites amovibles, le chef de Poste est responsable de sa matérialisation."
+  ],
+  "reponse": [
+   1,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-126",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Une zone de baignade surveillée peut être délimitée par :",
+  "enonce": "Une zone de baignade surveillée peut être délimitée par :",
+  "choix": [
+   "des fanions vert montés sur des piquets qui peuvent être mobiles.",
+   "des drapeaux rouge et jaune montés sur des piquets qui peuvent être mobiles.",
+   "des bouées sphériques jaunes",
+   "des panneaux fixes à fond blancs et inscription en rouge."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-127",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Un véhicule nautique à moteur (V.N.M.) :",
+  "enonce": "Un véhicule nautique à moteur (V.N.M.) :",
+  "choix": [
+   "a une puissance propulsive dépassant 4Cv.",
+   "peut être conduit, seul, sans permis.",
+   "doit contenir dans son équipement un gilet de sauvetage.",
+   "n’a pas obligatoirement de coupe-circuit."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-128",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les bouées",
+  "enonce": "Les bouées",
+  "choix": [
+   "Les marques cardinales signalent un danger particulier.",
+   "Le maire peut poser des bouées dans la zone de 300 mètres.",
+   "Une bouée triangulaire est une marque latérale tribord."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-129",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le drapeau rouge est hissé.",
+  "enonce": "Le drapeau rouge est hissé.",
+  "choix": [
+   "Il signale que la zone de baignade est interdite et surveillée.",
+   "Il permet au sauveteur de quitter le poste.",
+   "Il indique que la baignade est dangereuse mais surveillée.",
+   "Il peut l’être en présence d’un orage."
+  ],
+  "reponse": [
+   0,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-130",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le P.O.S.S. :",
+  "enonce": "Le P.O.S.S. :",
+  "choix": [
+   "doit être affiché dans un endroit visible au public.",
+   "n’est pas obligatoirement affiché.",
+   "Recense notamment tous les risques potentiels que peut présenter le lieu où il s’applique.",
+   "ne recense que les risques liés à l’eau."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-131",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le chef de poste :",
+  "enonce": "Le chef de poste :",
+  "choix": [
+   "détient la responsabilité du choix du drapeau.",
+   "le maire peut lui imposer la couleur du drapeau.",
+   "peut voir sa responsabilité pénale engagée en cas d’homicide par noyade dans la zone surveillée.",
+   "doit régulièrement envoyer des patrouilles pour surveiller les zones non surveillées."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-132",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le P.O.S.S. :",
+  "enonce": "Le P.O.S.S. :",
+  "choix": [
+   "doit comprendre un descriptif des installations.",
+   "n’est pas obligatoire en piscine.",
+   "est le plan d’organisation de la surveillance et des secours."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-133",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Lors de sa 1ère prise de service en milieu naturel, un B.N.S.S.A. :",
+  "enonce": "Lors de sa 1ère prise de service en milieu naturel, un B.N.S.S.A. :",
+  "choix": [
+   "doit consulter le plan de secours s’il existe.",
+   "doit vérifier l’ensemble du matériel.",
+   "doit détenir le permis bateau."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-134",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le S.D.I.S. dépêche sur les lieux d’un accident :",
+  "enonce": "Le S.D.I.S. dépêche sur les lieux d’un accident :",
+  "choix": [
+   "Un véhicule de secours aux blessés.",
+   "Un véhicule de secours et d’assistance aux victimes.",
+   "Un véhicule d’assistance de secours et de soins urgents.",
+   "Une ambulance de réanimation."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-135",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le P.O.S.S. c’est :",
+  "enonce": "Le P.O.S.S. c’est :",
+  "choix": [
+   "le plan d’organisation de la surveillance et des secours.",
+   "le plan d’occupation du sauvetage et des secours.",
+   "le préfet opérationnel pour la sécurité et le sauvetage."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-136",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "L’entretien des baignades surveillées nécessite que :",
+  "enonce": "L’entretien des baignades surveillées nécessite que :",
+  "choix": [
+   "des pancartes rappellent aux usagers les mesures d’hygiène auxquelles ils doivent se conformer.",
+   "c’est le chef de poste qui est responsable de l’hygiène du nettoyage de la plage.",
+   "les communes doivent disposer des douches, WC et réceptacles de déchets sur la plage."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-137",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les sauveteurs abaissent le drapeau :",
+  "enonce": "Les sauveteurs abaissent le drapeau :",
+  "choix": [
+   "quand une intervention importante le nécessite.",
+   "pour aller manger.",
+   "à la fermeture du poste de secours.",
+   "quand la mer est dangereuse."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-138",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le C.R.O.S.S. veille :",
+  "enonce": "Le C.R.O.S.S. veille :",
+  "choix": [
+   "au respect des règlements maritimes nationaux.",
+   "à la sécurité des gens de la mer.",
+   "au respect des règles de plongée en mer."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-139",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les C.R.O.S.S. sont sous l’autorité :",
+  "enonce": "Les C.R.O.S.S. sont sous l’autorité :",
+  "choix": [
+   "des préfectures de département.",
+   "des préfectures maritimes.",
+   "des sous-préfectures."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-140",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Le C.O.D.I.S. gère les interventions de secours sur :",
+  "enonce": "Le C.O.D.I.S. gère les interventions de secours sur :",
+  "choix": [
+   "l’arrondissement",
+   "le département",
+   "la région"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-141",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Dans une baignade surveillée, l’aménagement d’une zone dite “petit bain” :",
+  "enonce": "Dans une baignade surveillée, l’aménagement d’une zone dite “petit bain” :",
+  "choix": [
+   "est obligatoire.",
+   "est souhaitable, dès que possible.",
+   "voit sa profondeur d’eau limitée à 2 m."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-142",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Dans une piscine intercommunale et ouverte au public, le P.O.S.S. :",
+  "enonce": "Dans une piscine intercommunale et ouverte au public, le P.O.S.S. :",
+  "choix": [
+   "est obligatoire.",
+   "est un document interne et ne doit pas être affiché.",
+   "n’est pas obligatoire mais recommandé."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-143",
+  "lecon": "examen-partie-4",
+  "notion": "Organisation de la sécurité",
+  "partie": 4,
+  "format": "multi",
+  "etiquette": "Les engins de plage :",
+  "enonce": "Les engins de plage :",
+  "choix": [
+   "doivent naviguer dans la zone des 300 m.",
+   "peuvent naviguer jusqu’à 1 mille d’un abri.",
+   "nécessitent une surveillance accrue par vent de terre."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-144",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "La chasse sous-marine :",
+  "enonce": "La chasse sous-marine :",
+  "choix": [
+   "est autorisée avec des bouteilles de plongée.",
+   "est autorisée de jour comme de nuit.",
+   "Il est interdit de détenir un fusil chargé hors de l’eau.",
+   "Le produit de la pêche peut être vendu."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-145",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Les bateaux gonflables et les matelas pneumatiques sont :",
+  "enonce": "Les bateaux gonflables et les matelas pneumatiques sont :",
+  "choix": [
+   "uniquement utilisés dans la bande des 300 m.",
+   "ne sont pas considérés comme des engins de plages.",
+   "doivent être utilisés dans le chenal traversier.",
+   "sont utilisables jusqu’à 1 mille des côtes."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-146",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "En mer, un véhicule nautique à moteur de 100 Cv, peut être piloté avec :",
+  "enonce": "En mer, un véhicule nautique à moteur de 100 Cv, peut être piloté avec :",
+  "choix": [
+   "le permis de conduire automobile catégorie A.",
+   "le permis mer option côtière.",
+   "aucun permis.",
+   "le permis hauturier."
+  ],
+  "reponse": [
+   1,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-147",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Quelle est la vitesse maximale autorisée avec un bateau à moteur dans la zone des 300 mètres ?",
+  "enonce": "Quelle est la vitesse maximale autorisée avec un bateau à moteur dans la zone des 300 mètres ?",
+  "choix": [
+   "3 nœuds",
+   "5 nœuds",
+   "Non limitée."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-148",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Si un groupe de 40 enfants de plus de 6 ans et de moins de 12 ans est sur une plage “non surveillée” mais autorisée avec 1 surveillant de baignade et 8 animateurs :",
+  "enonce": "Si un groupe de 40 enfants de plus de 6 ans et de moins de 12 ans est sur une plage “non surveillée” mais autorisée avec 1 surveillant de baignade et 8 animateurs :",
+  "choix": [
+   "le surveillant de baignade peut organiser une baignade.",
+   "la baignade doit être matérialisée.",
+   "il n’y a pas d’obligation de matérialisation ou de balisage."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-149",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "La planche à voile peut se pratiquer :",
+  "enonce": "La planche à voile peut se pratiquer :",
+  "choix": [
+   "dans la bande des 300 m.",
+   "dans la zone de baignade surveillée.",
+   "uniquement en dehors de la zone de baignade.",
+   "uniquement en dehors de la bande des 300 m."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-150",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Une activité de plongeur peut être signalée par :",
+  "enonce": "Une activité de plongeur peut être signalée par :",
+  "choix": [
+   "un pavillon bleu et blanc alpha.",
+   "un pavillon rouge et blanc nommé “croix de Saint André”.",
+   "un pavillon rouge barré d’une bande blanche nommé “C.M.A.S.”.",
+   "aucun de ces pavillons."
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-151",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Avec un centre de vacances, vous pouvez vous baigner :",
+  "enonce": "Avec un centre de vacances, vous pouvez vous baigner :",
+  "choix": [
+   "où vous voulez.",
+   "en dehors des zones surveillées et en dehors des zones dangereuses.",
+   "sur des plages surveillées."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-152",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Concernant les groupes d’enfants en centre de vacances :",
+  "enonce": "Concernant les groupes d’enfants en centre de vacances :",
+  "choix": [
+   "les enfants de plus de 6 ans peuvent être 20 dans l’eau au maximum.",
+   "pour les enfants de plus de 6 ans, un animateur pour 8 doit être présent dans l’eau.",
+   "les enfants de moins de 6 ans peuvent être au maximum 40 dans l’eau.",
+   "pour les enfants de moins de 6 ans, un animateur pour 5 doit être présent dans l’eau."
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-153",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Pour pratiquer la chasse sous-marine il faut :",
+  "enonce": "Pour pratiquer la chasse sous-marine il faut :",
+  "choix": [
+   "chasser la nuit.",
+   "utiliser un scaphandre autonome.",
+   "avoir 16 ans."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-154",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Pour pratiquer la chasse sous-marine il faut :",
+  "enonce": "Pour pratiquer la chasse sous-marine il faut :",
+  "choix": [
+   "être âgé de 16 ans au moins",
+   "signaler sa présence au moyen d’une bouée surmontée d’un pavillon.",
+   "chasser entre le coucher et le lever du soleil."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-155",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Les plongeurs en scaphandre autonome",
+  "enonce": "Les plongeurs en scaphandre autonome",
+  "choix": [
+   "peuvent pratiquer la chasse sous-marine.",
+   "utilisent le pavillon Bravo pour se signaler.",
+   "n’ont pas besoin de se signaler en surface.",
+   "utilisent le pavillon Alpha pour se signaler."
+  ],
+  "reponse": [
+   0,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-156",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Avec une planche aérotractée (kitesurf), je peux naviguer :",
+  "enonce": "Avec une planche aérotractée (kitesurf), je peux naviguer :",
+  "choix": [
+   "au maximum jusqu’à 1 mille d’un abri.",
+   "jusqu’à 2 milles d’un abri, au maximum.",
+   "jusqu’à 6 milles d’un abri, au maximum.",
+   "sans limitation de distance, si je suis expérimenté."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-157",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Sur une plage, aménagée et surveillée, on doit trouver obligatoirement :",
+  "enonce": "Sur une plage, aménagée et surveillée, on doit trouver obligatoirement :",
+  "choix": [
+   "un panneau journalier d’information.",
+   "un panneau permanent d’information.",
+   "un panneau de l’office de tourisme."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-158",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "La pêche à la ligne, en milieu maritime :",
+  "enonce": "La pêche à la ligne, en milieu maritime :",
+  "choix": [
+   "est autorisée dans les zones de baignade.",
+   "est interdite dans les ports.",
+   "doit respecter la réglementation sur les tailles des poissons."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-159",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Pour pratiquer le ski nautique :",
+  "enonce": "Pour pratiquer le ski nautique :",
+  "choix": [
+   "je dois porter un gilet de sauvetage.",
+   "en rivière, je peux pratiquer n’importe où.",
+   "en mer, je dois pratiquer au-delà de la zone des 300 m."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-160",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Les surfeurs doivent :",
+  "enonce": "Les surfeurs doivent :",
+  "choix": [
+   "évoluer, si elle existe, dans une zone délimitée par un drapeau à damier noir et blanc.",
+   "évoluer, si elle existe, dans une zone délimitée par une flamme rouge avec un rond vert.",
+   "interrompre leur activité par drapeau rouge."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-161",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Une piscine privée et réservée aux enfants d’un centre de vacances :",
+  "enonce": "Une piscine privée et réservée aux enfants d’un centre de vacances :",
+  "choix": [
+   "peut être surveillée par un S.B.",
+   "peut être surveillée par un B.N.S.S.A.",
+   "doit obligatoirement être surveillée par un M.N.S."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-162",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Pour les particuliers, la pêche en mer :",
+  "enonce": "Pour les particuliers, la pêche en mer :",
+  "choix": [
+   "est réglementée.",
+   "peut être réalisée en toute zone.",
+   "ne nécessite pas de permis de pêche en zone maritime."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-163",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "La chasse sous-marine est autorisée :",
+  "enonce": "La chasse sous-marine est autorisée :",
+  "choix": [
+   "avec des bouteilles de plongée.",
+   "dans les ports.",
+   "à l’aide d’un fusil à armement manuel."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-164",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "La pêche des coquillages :",
+  "enonce": "La pêche des coquillages :",
+  "choix": [
+   "est libre.",
+   "est réglementée.",
+   "ne fait l’objet d’aucune veille sanitaire spécifique."
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-165",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Un scooter des mers :",
+  "enonce": "Un scooter des mers :",
+  "choix": [
+   "peut naviguer, en l’absence de balisage, à la vitesse de 5 nœuds pour sortir de la bande des 300 m.",
+   "peut naviguer à pleine vitesse dès lors qu’il ne s’agit pas d’une zone de baignade.",
+   "ne peut pas naviguer dans la bande des 300 m."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-166",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Un kayak de mer :",
+  "enonce": "Un kayak de mer :",
+  "choix": [
+   "ne peut évoluer qu’en présence d’une embarcation.",
+   "doit disposer d’un dispositif permettant le remorquage.",
+   "ne doit pas obligatoirement avoir un gilet de sauvetage doté d’une réserve de flottabilité."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-167",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Pour la sécurité des plongeurs, un club ou une structure professionnelle doit :",
+  "enonce": "Pour la sécurité des plongeurs, un club ou une structure professionnelle doit :",
+  "choix": [
+   "disposer de matériel de secours.",
+   "avoir un directeur de plongée sur place.",
+   "se signaler au moyen du pavillon Afma."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-168",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Les engins pneumatiques tractés pour les particuliers :",
+  "enonce": "Les engins pneumatiques tractés pour les particuliers :",
+  "choix": [
+   "doivent avoir une personne à bord en plus du pilote pour surveiller l’activité.",
+   "doivent, arborer un drapeau fluorescent orange de 2 m.",
+   "Les personnes embarquées sur l’engin pneumatique n’ont pas besoin de gilets."
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-169",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Quelle est la vitesse maximale autorisée avec un bateau à moteur dans un chenal traversier ?",
+  "enonce": "Quelle est la vitesse maximale autorisée avec un bateau à moteur dans un chenal traversier ?",
+  "choix": [
+   "3 nœuds",
+   "5 nœuds",
+   "Non limitée"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-170",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Pour pratiquer le ski nautique, vous pouvez être seul à bord du bateau, si :",
+  "enonce": "Pour pratiquer le ski nautique, vous pouvez être seul à bord du bateau, si :",
+  "choix": [
+   "vous êtes titulaire du brevet d’État de ski nautique et équipé d’un rétroviseur.",
+   "vous avez un rétroviseur sur votre embarcation.",
+   "vous êtes seul sur le plan d’eau."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-171",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Pour pratiquer la planche à voile :",
+  "enonce": "Pour pratiquer la planche à voile :",
+  "choix": [
+   "il faut pratiquer de jour uniquement.",
+   "on peut le faire de jour comme de nuit.",
+   "le port du gilet de sauvetage est recommandé."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-172",
+  "lecon": "examen-partie-5",
+  "notion": "Surveillance et sécurité des activités spécifiques",
+  "partie": 5,
+  "format": "multi",
+  "etiquette": "Le surf se pratique :",
+  "enonce": "Le surf se pratique :",
+  "choix": [
+   "uniquement dans la zone de baignade.",
+   "uniquement hors de la zone de baignade.",
+   "dans une zone qui peut être délimitée par un drapeau à damier noir et blanc."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-173",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "La noyadde :",
+  "enonce": "La noyadde :",
+  "choix": [
+   "a toujours pour origine une défaillance physique (épuisement, manque de technique de nage,...)",
+   "nécessite un suivi médical après inhalation",
+   "se présente avec 3 stades dans le tableau clinique"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-174",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Lors d'un accident de plongée",
+  "enonce": "Lors d'un accident de plongée",
+  "choix": [
+   "il suffit d'organiser la prise en charge du plongeur accidenté",
+   "il faut organiser la prise en charge de la palanquée complète",
+   "en mer, le CROSS doit être informé",
+   "en lac, Voies Navigables de France doit être informé"
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-175",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Le chlore utilisé en piscine pour le traitement de l'eau :",
+  "enonce": "Le chlore utilisé en piscine pour le traitement de l'eau :",
+  "choix": [
+   "peut s'avérer très toxique",
+   "peut être conditionné sous forme liquide, solide et gazeuse",
+   "a des propriété spécifique pour ne pas brûler au contact avec la peau",
+   "a des propriété spécifique pour ne pas exploser en cas de mauvaise manipulation"
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-176",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Dans le cas d'un enfant en arrêt cardiaque, suite à une noyade, il faut :",
+  "enonce": "Dans le cas d'un enfant en arrêt cardiaque, suite à une noyade, il faut :",
+  "choix": [
+   "commencer immédiatement par faire 5 insufflations",
+   "commencer immédiatement par faire le massage cardiaque",
+   "masser au moins à 100 compression à la minute",
+   "masser au moins à 150 compressions à la minute"
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-177",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Un malaise dû à une exposition prolongée au soleil :",
+  "enonce": "Un malaise dû à une exposition prolongée au soleil :",
+  "choix": [
+   "peut avoir des répercussion neurologiques",
+   "peut être le signe d'une atteinte grave",
+   "impose au sauveteur de faire boire la personne"
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-178",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Pour un adulte sous inhalation d'oxygène avec un masque haute concentration, on règle le débit initial à :",
+  "enonce": "Pour un adulte sous inhalation d'oxygène avec un masque haute concentration, on règle le débit initial à :",
+  "choix": [
+   "15 l/mn",
+   "6 l/mn",
+   "9 l/mn"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-179",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "A la suite d'une piqûre de vive :",
+  "enonce": "A la suite d'une piqûre de vive :",
+  "choix": [
+   "je dois nettoyer la plaie",
+   "le venin étant thermolabile, je dois approcher une source de chaleur pour le détruire",
+   "la victime peut se baigner sitôt la plaie désinfectée"
+  ],
+  "reponse": [
+   0,
+   1
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-180",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Le matériel de réanimation cardio-pulmonaire est composé :",
+  "enonce": "Le matériel de réanimation cardio-pulmonaire est composé :",
+  "choix": [
+   "d'un ballon auto remplisseur",
+   "d'une bouteille d'air comprimé",
+   "d'un aspirateur de mucosités",
+   "d'un défibrillateur"
+  ],
+  "reponse": [
+   0,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-181",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Les stades de la noyade :",
+  "enonce": "Les stades de la noyade :",
+  "choix": [
+   "permettent de simplifier la communication entre les sauveteurs",
+   "sont au nombre de cinq au tableau cliniques",
+   "lorsque vous êtes en présence d'un stade 2, la victime est inconsciente"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-182",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Soins apportés :",
+  "enonce": "Soins apportés :",
+  "choix": [
+   "Une personne suspectée d'avoir inhalé de l'eau doit être hospitalisée.",
+   "Une personne inconsciente qui ne ventile pas doit être placée en P.L.S.",
+   "La défibrillation précoce augmente les chances de survie lors d'une réanimation cardio-pulmonaire.",
+   "Certains malaises ou maladies graves peuvent entraîner une détresse vitale dans l'eau."
+  ],
+  "reponse": [
+   0,
+   2,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-183",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Évaluation des fonctions vitales :",
+  "enonce": "Évaluation des fonctions vitales :",
+  "choix": [
+   "Il existe quatre fonctions vitales.",
+   "Dans l'ordre, le sauveteur contrôle la ventilation, l'inconscience, la circulation.",
+   "L'évaluation de la fonction circulatoire ne doit pas excéder 10 secondes.",
+   "Même en cas d'hémorragie visible, le sauveteur effectue d'abord le contrôle des fonctions vitales."
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-184",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Lors d'un accident de plongée,",
+  "enonce": "Lors d'un accident de plongée,",
+  "choix": [
+   "une des raisons peut être une remontée trop rapide.",
+   "les paramètres de durée et de profondeur ne rentrent pas en ligne de compte.",
+   "il est utile de préciser le nombre de plongeurs dans la palanquée.",
+   "l'administration d'oxygène et d'aspirine est déconseillée."
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-185",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Lors d'un traumatisme du rachis survenant dans l'eau en piscine :",
+  "enonce": "Lors d'un traumatisme du rachis survenant dans l'eau en piscine :",
+  "choix": [
+   "il est préférable d'extraire la victime rapidement, et ce même si elle est consciente.",
+   "il est préférable de stabiliser la victime dans l'eau en attendant les secours.",
+   "un des facteurs aggravant peut être l'hypothermie."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-186",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Une personne que vous trouvez assise se plaint de douleurs dorsales en sortant d'un toboggan aquatique. Etant un sauveteur isolé :",
+  "enonce": "Une personne que vous trouvez assise se plaint de douleurs dorsales en sortant d'un toboggan aquatique. Etant un sauveteur isolé :",
+  "choix": [
+   "vous assurez un maintien de la tête en attendant l'arrivée des secours extérieurs.",
+   "vous demandez à la personne de se relever pour se rendre à l'infirmerie.",
+   "vous placez seul un collier cervical en attendant l'arrivée des secours extérieurs."
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-187",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Lors d'une noyade :",
+  "enonce": "Lors d'une noyade :",
+  "choix": [
+   "chez l'adulte, il n'est pas nécessaire de réaliser 5 insufflations avant de débuter une réanimation.",
+   "chez l'enfant, il est nécessaire de réaliser 5 insufflations avant de débuter une réanimation.",
+   "on peut effectuer une R.C.P. dans l'eau, lors d'un remorquage."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-188",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Lors d'une piqûre de vive au pied, le venin étant thermolabile :",
+  "enonce": "Lors d'une piqûre de vive au pied, le venin étant thermolabile :",
+  "choix": [
+   "vous frottez la piqûre de vive avec du sable.",
+   "vous conseillez à la personne de marcher dans le sable chaud.",
+   "vous préparez une bassine d'eau chaude.",
+   "vous informez immédiatement le centre anti-poison."
+  ],
+  "reponse": [
+   1,
+   2
+  ],
+  "explication": "",
+  "definitions": []
+ },
+ {
+  "id": "EX-189",
+  "lecon": "examen-partie-6",
+  "notion": "Conduite à tenir en cas d'accident - Premiers soins",
+  "partie": 6,
+  "format": "multi",
+  "etiquette": "Utilisation de l'oxygène",
+  "enonce": "Utilisation de l'oxygène",
+  "choix": [
+   "L'utilisation d'une bouteille d'oxygène demande des précautions particulières.",
+   "Je peux utiliser un masque d'inhalation pour délivrer de l'oxygène.",
+   "Fumer à proximité d'une bouteille d'oxygène n'est pas dangereux.",
+   "Je ne dois pas laisser une bouteille d'oxygène en plein soleil l'été."
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "",
+  "definitions": []
+ }
+]

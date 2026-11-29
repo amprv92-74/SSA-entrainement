@@ -1,0 +1,551 @@
+[
+ {
+  "id": "M11-001",
+  "lecon": "bc6-circuit-training",
+  "notion": "Sens, curseurs et filières",
+  "remediation": "Complète pour un circuit de ton choix : « Je fais ce circuit pour modifier… (une des 5 capacités) », « Mes choix », « Je saurai que ça marche si… ». Puis refais la table de mixage sur papier avec 3 cartes filière (alactique, lactique, aérobie), en ne bougeant qu'un curseur à la fois. Support p. 3 à 5 et 8.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu veux développer la filière lactique de ton groupe et pouvoir comparer d'un tour à l'autre. Que choisis-tu ?",
+  "choix": [
+   "Un parcours ouvert, avec des obstacles variés",
+   "Un circuit fermé d'ateliers fixes, répété plusieurs tours",
+   "Une séance de nage libre",
+   "Un jeu collectif"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le circuit répète le même tour : on contrôle la charge et on compare d'un tour à l'autre. Il sert à développer une qualité. Progression : circuit (je construis la qualité) → parcours (j'apprends à m'en servir) → simulation professionnelle (j'interviens). Support p. 3-4.",
+  "definitions": [
+   [
+    "Circuit (fermé)",
+    "ateliers fixes, on tourne et on revient au départ ; le même tour se répète, ce qui permet de contrôler la charge et de comparer. Il sert à développer une qualité."
+   ],
+   [
+    "Parcours (ouvert)",
+    "un départ, une arrivée, des obstacles variés ; on s'adapte, on choisit sa trajectoire. Il sert à utiliser ses qualités en situation."
+   ]
+  ]
+ },
+ {
+  "id": "M11-002",
+  "lecon": "bc6-circuit-training",
+  "notion": "Sens, curseurs et filières",
+  "remediation": "Complète pour un circuit de ton choix : « Je fais ce circuit pour modifier… (une des 5 capacités) », « Mes choix », « Je saurai que ça marche si… ». Puis refais la table de mixage sur papier avec 3 cartes filière (alactique, lactique, aérobie), en ne bougeant qu'un curseur à la fois. Support p. 3 à 5 et 8.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu fais un circuit pour modifier ta vitesse, une des 5 capacités physiques de base. Quels choix et quelle contrainte respectes-tu ?",
+  "choix": [
+   "Efforts de 30 s à 1 min 30, récupération courte, beaucoup de tours",
+   "Efforts de 5 à 10 s explosifs, récupération complète, ateliers placés en début de circuit et peu de tours",
+   "Ateliers de vitesse en fin de circuit, quand tu es bien échauffé",
+   "8 à 15 répétitions à l'élastique, sans pause"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La fatigue annule la vitesse : on la travaille en début de circuit, avec des efforts très courts et une récupération complète. Un circuit training sert à modifier une des 5 capacités physiques de base, que chacun mesure sur lui-même. Support p. 4-5.",
+  "definitions": [
+   [
+    "Capacités physiques de base",
+    "endurance, force, vitesse, souplesse, coordination. Un circuit en vise une ; les autres travaillent aussi, mais ce sont tes choix qui décident laquelle progresse."
+   ],
+   [
+    "Vitesse (ce que le circuit modifie)",
+    "des ordres nerveux plus rapides et des fibres rapides mieux recrutées."
+   ]
+  ]
+ },
+ {
+  "id": "M11-003",
+  "lecon": "bc6-circuit-training",
+  "notion": "Sens, curseurs et filières",
+  "remediation": "Complète pour un circuit de ton choix : « Je fais ce circuit pour modifier… (une des 5 capacités) », « Mes choix », « Je saurai que ça marche si… ». Puis refais la table de mixage sur papier avec 3 cartes filière (alactique, lactique, aérobie), en ne bougeant qu'un curseur à la fois. Support p. 3 à 5 et 8.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Mêmes exercices, même durée totale : deux circuits te fatiguent différemment. Qu'est-ce qui décide de la filière travaillée ?",
+  "choix": [
+   "La liste des exercices",
+   "Les réglages d'effort et de repos",
+   "Le matériel",
+   "La taille du groupe"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Ce ne sont pas les exercices qui décident, ce sont les réglages : c'est la table de mixage (support p. 2).",
+  "definitions": [
+   [
+    "Filière énergétique",
+    "une des trois voies qui refabriquent l'ATP (anaérobie alactique, anaérobie lactique, aérobie). Elles fonctionnent toujours ensemble, dans des proportions qui changent avec la durée et l'intensité."
+   ]
+  ]
+ },
+ {
+  "id": "M11-004",
+  "lecon": "bc6-circuit-training",
+  "notion": "Sens, curseurs et filières",
+  "remediation": "Complète pour un circuit de ton choix : « Je fais ce circuit pour modifier… (une des 5 capacités) », « Mes choix », « Je saurai que ça marche si… ». Puis refais la table de mixage sur papier avec 3 cartes filière (alactique, lactique, aérobie), en ne bougeant qu'un curseur à la fois. Support p. 3 à 5 et 8.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pour viser la filière lactique, la durée d'effort par atelier est de :",
+  "choix": [
+   "5 à 10 s",
+   "30 s à 1 min 30",
+   "Plusieurs minutes",
+   "Plus de 10 minutes"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "5 à 10 s correspond à l'alactique, plusieurs minutes à l'aérobie.",
+  "definitions": [
+   [
+    "Anaérobie lactique",
+    "filière des efforts intenses d'environ 30 s à 1 min 30. Elle produit du lactate et des ions acides."
+   ]
+  ]
+ },
+ {
+  "id": "M11-005",
+  "lecon": "bc6-circuit-training",
+  "notion": "Sens, curseurs et filières",
+  "remediation": "Complète pour un circuit de ton choix : « Je fais ce circuit pour modifier… (une des 5 capacités) », « Mes choix », « Je saurai que ça marche si… ». Puis refais la table de mixage sur papier avec 3 cartes filière (alactique, lactique, aérobie), en ne bougeant qu'un curseur à la fois. Support p. 3 à 5 et 8.",
+  "format": "qcm",
+  "etiquette": "Exercice mental",
+  "enonce": "Effort de 45 s en lactique. La récupération vaut 1 à 2 fois l'effort. Quelle est la fourchette ?",
+  "choix": [
+   "10 à 20 s",
+   "45 à 90 s",
+   "4 à 7 min",
+   "Aucune récupération"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "45 × 1 = 45 s et 45 × 2 = 90 s. La récupération est courte et incomplète.",
+  "definitions": []
+ },
+ {
+  "id": "M11-006",
+  "lecon": "bc6-circuit-training",
+  "notion": "Sens, curseurs et filières",
+  "remediation": "Complète pour un circuit de ton choix : « Je fais ce circuit pour modifier… (une des 5 capacités) », « Mes choix », « Je saurai que ça marche si… ». Puis refais la table de mixage sur papier avec 3 cartes filière (alactique, lactique, aérobie), en ne bougeant qu'un curseur à la fois. Support p. 3 à 5 et 8.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "On garde les mêmes ateliers, mais on passe à des efforts de 8 s explosifs avec une récupération longue et complète. Quelle filière travaille maintenant ?",
+  "choix": [
+   "Aérobie",
+   "Lactique",
+   "Alactique",
+   "Aucune"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Un effort très court et maximal avec une récupération de 5 à 10 fois l'effort, c'est l'alactique : le départ et le sprint vers la victime.",
+  "definitions": [
+   [
+    "Anaérobie alactique",
+    "filière des efforts très courts et maximaux (jusqu'à 10 à 15 s). Très puissante, très vite épuisée."
+   ]
+  ]
+ },
+ {
+  "id": "M11-007",
+  "lecon": "bc6-circuit-training",
+  "notion": "Méthodes, origine et sécurité",
+  "remediation": "Associe les 7 frises de 4 minutes à leur méthode, avec la définition de chacune (support p. 9). Puis fais le tour d'un circuit avec la check-list espace, sol, matériel, sens de rotation.",
+  "format": "qcm",
+  "etiquette": "Exercice mental",
+  "enonce": "Un Tabata, c'est 8 fois 20 s d'effort très intense et 10 s de récupération. Combien de temps dure-t-il au total ?",
+  "choix": [
+   "2 min",
+   "4 min",
+   "8 min",
+   "20 min"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "8 × 30 s = 240 s, soit 4 minutes.",
+  "definitions": [
+   [
+    "Tabata",
+    "8 fois 20 s d'effort très intense et 10 s de récupération, soit 4 minutes (Tabata, 1996)."
+   ]
+  ]
+ },
+ {
+  "id": "M11-008",
+  "lecon": "bc6-circuit-training",
+  "notion": "Méthodes, origine et sécurité",
+  "remediation": "Associe les 7 frises de 4 minutes à leur méthode, avec la définition de chacune (support p. 9). Puis fais le tour d'un circuit avec la check-list espace, sol, matériel, sens de rotation.",
+  "format": "qcm",
+  "etiquette": "Mini-cas · sécurité",
+  "enonce": "Tu fais tourner ton circuit de 6 ateliers pour le groupe. Avant de lancer le premier tour, que vérifies-tu en priorité ?",
+  "choix": [
+   "Que la musique et le chrono sont prêts",
+   "Que chaque atelier a son espace libre, que le sol est sec et dégagé, que les élastiques sont bien fixés et que le sens de rotation est annoncé",
+   "Que les ateliers les plus durs sont placés au début",
+   "Que chacun connaît son score du dernier circuit"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Tout le groupe circule en même temps. Un atelier trop proche d'un autre, un élastique qui lâche ou une rotation floue suffisent pour un choc ou une chute. On sécurise l'espace avant de mesurer quoi que ce soit (étape 6 : « Je sécurise et je mesure », support p. 14).",
+  "definitions": [
+   [
+    "Atelier",
+    "un exercice, à un endroit de la salle."
+   ],
+   [
+    "Transition",
+    "le temps pour passer d'un atelier au suivant."
+   ]
+  ]
+ },
+ {
+  "id": "M11-009",
+  "lecon": "bc6-circuit-training",
+  "notion": "Méthodes, origine et sécurité",
+  "remediation": "Associe les 7 frises de 4 minutes à leur méthode, avec la définition de chacune (support p. 9). Puis fais le tour d'un circuit avec la check-list espace, sol, matériel, sens de rotation.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Un circuit pyramidal fait monter puis redescendre la durée d'effort (10-20-30-40-30-20-10 s). À quoi sert-il dans la séance ?",
+  "choix": [
+   "À mesurer un record",
+   "À installer de la progressivité dans la séance",
+   "À travailler uniquement l'alactique",
+   "À récupérer entre deux circuits"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La montée puis la descente des durées permet d'entrer progressivement dans l'effort et d'en sortir.",
+  "definitions": [
+   [
+    "Pyramidal",
+    "méthode où la durée (ou le nombre de répétitions) monte puis redescend : 10-20-30-40-30-20-10 s."
+   ]
+  ]
+ },
+ {
+  "id": "M11-010",
+  "lecon": "bc6-circuit-training",
+  "notion": "Méthodes, origine et sécurité",
+  "remediation": "Associe les 7 frises de 4 minutes à leur méthode, avec la définition de chacune (support p. 9). Puis fais le tour d'un circuit avec la check-list espace, sol, matériel, sens de rotation.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le circuit training est né :",
+  "choix": [
+   "À l'Université de Leeds, dans les années 1950",
+   "Aux États-Unis, dans les années 2000",
+   "Au Japon, en 1996",
+   "À l'INSEP, en 1996"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Morgan et Adamson l'ont conçu pour faire travailler un grand groupe en même temps, chacun à son niveau, avec peu de matériel. Le Japon en 1996, c'est l'étude de Tabata.",
+  "definitions": [
+   [
+    "Circuit training",
+    "méthode où l'on enchaîne plusieurs ateliers avec des temps d'effort et de récupération fixés à l'avance."
+   ]
+  ]
+ },
+ {
+  "id": "M11-011",
+  "lecon": "bc6-circuit-training",
+  "notion": "Le lactate et la récupération",
+  "remediation": "Réponds à voix haute, sans le support, à : « Qu'est-ce qui te fait ralentir ? », « Que devient le lactate ? », « D'où viennent les courbatures ? ». Vérifie avec le support p. 2. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "Vrai / faux justifié",
+  "enonce": "« Le lactate est un déchet qui empoisonne le muscle. »",
+  "choix": [
+   "Vrai, il faut l'éliminer vite",
+   "Faux, c'est un carburant que le cœur et les muscles réutilisent",
+   "Faux, il n'existe que chez les sportifs de haut niveau"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est la première des trois idées à garder sur le lactate.",
+  "definitions": [
+   [
+    "Lactate",
+    "molécule produite par la filière lactique. C'est un carburant que le cœur et les muscles réutilisent, pas un déchet."
+   ]
+  ]
+ },
+ {
+  "id": "M11-012",
+  "lecon": "bc6-circuit-training",
+  "notion": "Le lactate et la récupération",
+  "remediation": "Réponds à voix haute, sans le support, à : « Qu'est-ce qui te fait ralentir ? », « Que devient le lactate ? », « D'où viennent les courbatures ? ». Vérifie avec le support p. 2. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "En fin de 3e tour lactique, ce qui t'oblige à ralentir, c'est :",
+  "choix": [
+   "L'acidose : le muscle devient trop acide",
+   "Le manque d'air dans les poumons",
+   "Le lactate accumulé comme un déchet",
+   "La déshydratation"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "C'est la deuxième idée à garder : ce qui te fait ralentir, c'est l'acidose, pas le lactate.",
+  "definitions": [
+   [
+    "Acidose",
+    "hausse de l'acidité dans le muscle pendant un effort intense. C'est elle qui oblige à ralentir."
+   ]
+  ]
+ },
+ {
+  "id": "M11-013",
+  "lecon": "bc6-circuit-training",
+  "notion": "Le lactate et la récupération",
+  "remediation": "Réponds à voix haute, sans le support, à : « Qu'est-ce qui te fait ralentir ? », « Que devient le lactate ? », « D'où viennent les courbatures ? ». Vérifie avec le support p. 2. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Tu as des courbatures le lendemain du circuit. Elles viennent :",
+  "choix": [
+   "Du lactate resté dans les muscles",
+   "De petites lésions des fibres",
+   "De l'acidose",
+   "D'un manque d'étirements"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les courbatures du lendemain viennent de petites lésions des fibres, pas du lactate.",
+  "definitions": []
+ },
+ {
+  "id": "M11-014",
+  "lecon": "bc6-circuit-training",
+  "notion": "Le lactate et la récupération",
+  "remediation": "Réponds à voix haute, sans le support, à : « Qu'est-ce qui te fait ralentir ? », « Que devient le lactate ? », « D'où viennent les courbatures ? ». Vérifie avec le support p. 2. Reprise de 5 minutes en début de séance suivante.",
+  "format": "qcm",
+  "etiquette": "Rappel",
+  "enonce": "Quand progresses-tu vraiment ?",
+  "choix": [
+   "Pendant le circuit",
+   "Pendant la récupération, si la séance suivante arrive au bon moment",
+   "Seulement si tu as des courbatures",
+   "Au dernier tour"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le circuit crée la fatigue, la récupération la transforme en progrès.",
+  "definitions": [
+   [
+    "Surcompensation",
+    "après la fatigue, le corps se reconstruit un peu au-dessus de son niveau de départ, si on lui en laisse le temps."
+   ]
+  ]
+ },
+ {
+  "id": "M11-015",
+  "lecon": "bc6-circuit-training",
+  "notion": "Chaînes, gainage et choix des exercices",
+  "remediation": "Place les 6 ateliers du circuit du jour sur les 4 chaînes musculaires et forme les paires agoniste / antagoniste. Support p. 11 à 13.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La rotation du crawl (bras et jambe opposés) sollicite surtout :",
+  "choix": [
+   "La chaîne antérieure",
+   "La chaîne postérieure",
+   "Les chaînes croisées",
+   "La chaîne latérale"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Les chaînes croisées relient une épaule à la hanche opposée, avec les obliques.",
+  "definitions": [
+   [
+    "Chaîne musculaire",
+    "ensemble de muscles qui travaillent ensemble pour produire ou stabiliser un mouvement."
+   ]
+  ]
+ },
+ {
+  "id": "M11-016",
+  "lecon": "bc6-circuit-training",
+  "notion": "Chaînes, gainage et choix des exercices",
+  "remediation": "Place les 6 ateliers du circuit du jour sur les 4 chaînes musculaires et forme les paires agoniste / antagoniste. Support p. 11 à 13.",
+  "format": "qcm",
+  "etiquette": "Remettre dans l'ordre",
+  "enonce": "Quelle est la bonne progression du gainage ?",
+  "choix": [
+   "Spécifique nageur → anti-rotation → global dynamique → global statique",
+   "Global statique → global dynamique → anti-rotation → spécifique nageur",
+   "Global dynamique → global statique → spécifique nageur → anti-rotation",
+   "Anti-rotation → global statique → spécifique nageur → global dynamique"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "On va du global au spécifique, et on ne passe à la marche suivante que si l'alignement est tenu.",
+  "definitions": [
+   [
+    "Gainage",
+    "travail qui apprend au tronc à rester solide et aligné pour transmettre la force des bras et des jambes."
+   ]
+  ]
+ },
+ {
+  "id": "M11-017",
+  "lecon": "bc6-circuit-training",
+  "notion": "Chaînes, gainage et choix des exercices",
+  "remediation": "Place les 6 ateliers du circuit du jour sur les 4 chaînes musculaires et forme les paires agoniste / antagoniste. Support p. 11 à 13.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Dans le circuit du jour, quel atelier équilibre les pompes (pousser / tirer) ?",
+  "choix": [
+   "La planche latérale",
+   "Le tirage élastique",
+   "Le squat",
+   "Le pont fessier"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'un travaille pendant que l'autre récupère, et l'épaule reste équilibrée.",
+  "definitions": [
+   [
+    "Agoniste",
+    "le muscle qui produit le mouvement."
+   ],
+   [
+    "Antagoniste",
+    "celui qui fait le mouvement inverse (biceps / triceps)."
+   ],
+   [
+    "Superset",
+    "deux exercices enchaînés sans pause, souvent un agoniste puis son antagoniste."
+   ]
+  ]
+ },
+ {
+  "id": "M11-018",
+  "lecon": "bc6-circuit-training",
+  "notion": "Chaînes, gainage et choix des exercices",
+  "remediation": "Place les 6 ateliers du circuit du jour sur les 4 chaînes musculaires et forme les paires agoniste / antagoniste. Support p. 11 à 13.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Lequel de ces exercices a été exclu de nos circuits ?",
+  "choix": [
+   "La pompe « plus »",
+   "Le Y-T-W",
+   "La rotation externe à l'élastique",
+   "Les dips sur banc"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Les dips poussent l'épaule vers l'avant, alors que l'épaule du nageur est déjà sollicitée vers l'avant.",
+  "definitions": []
+ },
+ {
+  "id": "M11-019",
+  "lecon": "bc6-circuit-training",
+  "notion": "Piloter l'effort",
+  "remediation": "Calcule la charge de 3 séances (ressenti × minutes) et explique ce que montrent 2 courbes de répétitions. Support p. 15.",
+  "format": "qcm",
+  "etiquette": "Exercice mental",
+  "enonce": "Ressenti de 7 sur 10, séance de 30 minutes. Quelle est la charge de la séance ?",
+  "choix": [
+   "37",
+   "210",
+   "300",
+   "21"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Charge = ressenti × minutes = 7 × 30 = 210.",
+  "definitions": [
+   [
+    "Charge de séance",
+    "ressenti (0 à 10) × durée de la séance en minutes. Sert à comparer deux séances."
+   ]
+  ]
+ },
+ {
+  "id": "M11-020",
+  "lecon": "bc6-circuit-training",
+  "notion": "Piloter l'effort",
+  "remediation": "Calcule la charge de 3 séances (ressenti × minutes) et explique ce que montrent 2 courbes de répétitions. Support p. 15.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "En circuit lactique, tes répétitions s'effondrent dès le 2e tour. Qu'est-ce que ça t'indique ?",
+  "choix": [
+   "L'intensité est trop basse",
+   "La récupération est trop courte pour ce que tu vises",
+   "Tout est normal",
+   "Il faut arrêter la séance"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Si les répétitions ne baissent pas du tout, c'est plutôt l'intensité qui est trop basse.",
+  "definitions": [
+   [
+    "Ressenti (échelle 0 à 10)",
+    "note que chacun donne à la difficulté de son effort, de 0 (repos) à 10 (maximal)."
+   ]
+  ]
+ },
+ {
+  "id": "M11-021",
+  "lecon": "bc6-circuit-training",
+  "notion": "Piloter l'effort",
+  "remediation": "Calcule la charge de 3 séances (ressenti × minutes) et explique ce que montrent 2 courbes de répétitions. Support p. 15.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Au 3e tour, tu n'arrives plus à faire des pompes complètes. Que fais-tu ?",
+  "choix": [
+   "Tu t'arrêtes et tu attends le tour suivant",
+   "Tu passes à la version allégée (sur les genoux) et tu continues",
+   "Tu fais des pompes rapides et incomplètes",
+   "Tu changes d'atelier"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Quand la fatigue arrive, on allège, on ne s'arrête pas.",
+  "definitions": [
+   [
+    "Version allégée",
+    "version plus facile du même atelier, pour continuer sans s'arrêter quand la fatigue arrive."
+   ]
+  ]
+ },
+ {
+  "id": "M11-022",
+  "lecon": "bc6-circuit-training",
+  "notion": "Piloter l'effort",
+  "remediation": "Calcule la charge de 3 séances (ressenti × minutes) et explique ce que montrent 2 courbes de répétitions. Support p. 15.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Après un atelier de pompes, tu étires :",
+  "choix": [
+   "Les quadriceps",
+   "Les pectoraux, les épaules et les triceps",
+   "Les mollets",
+   "Rien, l'étirement se fait avant le circuit"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Avant le circuit : mobilisation dynamique. Après : étirements doux et tenus sur ce qui a travaillé.",
+  "definitions": []
+ }
+]
