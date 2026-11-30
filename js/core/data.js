@@ -8,7 +8,8 @@ export async function getModules() {
   return modules;
 }
 export async function getFichier(nom) {
-  if (!cache[nom]) cache[nom] = fetch(new URL('questions/' + nom + '.json', base)).then(r => r.json());
+  // En cas d'échec (hors ligne), on n'enregistre pas l'erreur : le prochain essai refera la requête
+  if (!cache[nom]) cache[nom] = fetch(new URL('questions/' + nom + '.json', base)).then(r => r.json()).catch(e => { delete cache[nom]; throw e; });
   return cache[nom];
 }
 // Toutes les questions de toutes les leçons ouvertes (pour la révision des notions fragiles)
@@ -22,4 +23,10 @@ const syntheses = {};
 export async function getSyntheses(g) {
   if (!syntheses[g]) syntheses[g] = fetch(new URL('syntheses/' + g + '.json', base)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   return syntheses[g];
+}
+// Cours d'anatomie fonctionnelle construit autour de l'atlas 3D (séances, missions, vocabulaire)
+let anatomie = null;
+export async function getCoursAnatomie() {
+  if (!anatomie) anatomie = fetch(new URL('cours/anatomie-atlas.json', base)).then(r => r.json()).catch(e => { anatomie = null; throw e; });
+  return anatomie;
 }

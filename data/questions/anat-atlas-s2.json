@@ -1,0 +1,341 @@
+[
+ {
+  "id": "ANAT-S2-001",
+  "lecon": "anat-atlas-s2",
+  "notion": "Colonne vertébrale",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien de vertèbres lombales compte la colonne ?",
+  "choix": [
+   "7",
+   "5",
+   "12",
+   "4"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "7 cervicales, 12 thoraciques, 5 lombales.",
+  "definitions": [],
+  "remediation": "Refais la mission 1 « La colonne vertébrale » dans l'atlas, puis réponds sans regarder : Combien de vertèbres cervicales, thoraciques et lombales ? Quelles courbures vois-tu de profil ?",
+  "atlas": "#voir=FMA9915,FMA9139,FMA9921,FMA16202,FMA13895,FMA10455,FMA13894&vue=profil&sys=skeletal&titre=Colonne%20vert%C3%A9brale%20et%20disques&m=Compte%20les%20vert%C3%A8bres%20de%20chaque%20%C3%A9tage.%20De%20profil%2C%20quelles%20courbures%20vois-tu%20%3F"
+ },
+ {
+  "id": "ANAT-S2-002",
+  "lecon": "anat-atlas-s2",
+  "notion": "Colonne vertébrale",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien de vertèbres cervicales ?",
+  "choix": [
+   "5",
+   "12",
+   "7",
+   "3"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le cou compte 7 vertèbres cervicales.",
+  "definitions": [],
+  "remediation": "Refais la mission 1 « La colonne vertébrale » dans l'atlas, puis réponds sans regarder : Combien de vertèbres cervicales, thoraciques et lombales ? Quelles courbures vois-tu de profil ?",
+  "atlas": "#voir=FMA9915,FMA9139,FMA9921,FMA16202,FMA13895,FMA10455,FMA13894&vue=profil&sys=skeletal&titre=Colonne%20vert%C3%A9brale%20et%20disques&m=Compte%20les%20vert%C3%A8bres%20de%20chaque%20%C3%A9tage.%20De%20profil%2C%20quelles%20courbures%20vois-tu%20%3F"
+ },
+ {
+  "id": "ANAT-S2-003",
+  "lecon": "anat-atlas-s2",
+  "notion": "Colonne vertébrale",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Vue de profil, la colonne thoracique forme :",
+  "choix": [
+   "Une lordose (creux)",
+   "Une cyphose (bosse)",
+   "Une ligne droite",
+   "Une scoliose"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Cyphose thoracique ; lordose cervicale et lombale.",
+  "definitions": [
+   [
+    "Lordose, cyphose",
+    "courbures de la colonne de profil : lordose = creux, cyphose = bosse"
+   ]
+  ],
+  "remediation": "Refais la mission 1 « La colonne vertébrale » dans l'atlas, puis réponds sans regarder : Combien de vertèbres cervicales, thoraciques et lombales ? Quelles courbures vois-tu de profil ?",
+  "atlas": "#voir=FMA9915,FMA9139,FMA9921,FMA16202,FMA13895,FMA10455,FMA13894&vue=profil&sys=skeletal&titre=Colonne%20vert%C3%A9brale%20et%20disques&m=Compte%20les%20vert%C3%A8bres%20de%20chaque%20%C3%A9tage.%20De%20profil%2C%20quelles%20courbures%20vois-tu%20%3F"
+ },
+ {
+  "id": "ANAT-S2-004",
+  "lecon": "anat-atlas-s2",
+  "notion": "Colonne vertébrale",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le rôle principal du disque intervertébral est :",
+  "choix": [
+   "D'amortir et de permettre le mouvement entre deux vertèbres",
+   "De relier un muscle à une vertèbre",
+   "De produire le mouvement",
+   "De protéger le cœur"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "C'est un coussin fibreux entre deux vertèbres.",
+  "definitions": [],
+  "remediation": "Refais la mission 1 « La colonne vertébrale » dans l'atlas, puis réponds sans regarder : Combien de vertèbres cervicales, thoraciques et lombales ? Quelles courbures vois-tu de profil ?",
+  "atlas": "#voir=FMA9915,FMA9139,FMA9921,FMA16202,FMA13895,FMA10455,FMA13894&vue=profil&sys=skeletal&titre=Colonne%20vert%C3%A9brale%20et%20disques&m=Compte%20les%20vert%C3%A8bres%20de%20chaque%20%C3%A9tage.%20De%20profil%2C%20quelles%20courbures%20vois-tu%20%3F"
+ },
+ {
+  "id": "ANAT-S2-005",
+  "lecon": "anat-atlas-s2",
+  "notion": "Muscles du dos",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Les muscles érecteurs du rachis :",
+  "choix": [
+   "Fléchissent la colonne",
+   "Servent à respirer",
+   "Tournent la tête",
+   "Étendent la colonne et la tiennent droite"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Ilio-costal, longissimus et épineux longent la colonne et la redressent.",
+  "definitions": [
+   [
+    "Rachis",
+    "autre nom de la colonne vertébrale"
+   ]
+  ],
+  "remediation": "Refais la mission 2 « Les muscles qui tiennent le dos » dans l'atlas, puis réponds sans regarder : Quel est le rôle des muscles érecteurs du rachis pour un sauveteur ?",
+  "atlas": "#voir=FMA77177,FMA77178,FMA77179&vue=dos&sys=skeletal&titre=Muscles%20%C3%A9recteurs%20du%20rachis&m=Ces%20trois%20muscles%20longent%20la%20colonne.%20O%C3%B9%20commencent-ils%2C%20o%C3%B9%20finissent-ils%20%3F"
+ },
+ {
+  "id": "ANAT-S2-006",
+  "lecon": "anat-atlas-s2",
+  "notion": "Respiration",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "À l'inspiration, le diaphragme :",
+  "choix": [
+   "Se relâche et remonte",
+   "Se contracte et descend",
+   "Ne bouge pas",
+   "Pousse les côtes vers le bas"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Il se contracte, descend, le thorax s'agrandit et l'air entre.",
+  "definitions": [],
+  "remediation": "Refais la mission 3 « Les muscles de la respiration » dans l'atlas, puis réponds sans regarder : Que fait le diaphragme à l'inspiration ?",
+  "atlas": "#voir=FMA13295,FMA9756,FMA9757&vue=face&sys=skeletal,respiratory&titre=Diaphragme%20et%20muscles%20intercostaux&m=O%C3%B9%20se%20trouve%20le%20diaphragme%20par%20rapport%20aux%20poumons%20%3F%20O%C3%B9%20sont%20les%20intercostaux%20%3F"
+ },
+ {
+  "id": "ANAT-S2-007",
+  "lecon": "anat-atlas-s2",
+  "notion": "Respiration",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Où se trouve le diaphragme ?",
+  "choix": [
+   "Sous les poumons, en forme de dôme",
+   "Entre les côtes",
+   "Derrière la colonne",
+   "Au-dessus du cœur"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Il sépare le thorax de l'abdomen.",
+  "definitions": [],
+  "remediation": "Refais la mission 3 « Les muscles de la respiration » dans l'atlas, puis réponds sans regarder : Que fait le diaphragme à l'inspiration ?",
+  "atlas": "#voir=FMA13295,FMA9756,FMA9757&vue=face&sys=skeletal,respiratory&titre=Diaphragme%20et%20muscles%20intercostaux&m=O%C3%B9%20se%20trouve%20le%20diaphragme%20par%20rapport%20aux%20poumons%20%3F%20O%C3%B9%20sont%20les%20intercostaux%20%3F"
+ },
+ {
+  "id": "ANAT-S2-008",
+  "lecon": "anat-atlas-s2",
+  "notion": "Sangle abdominale",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Lequel de ces muscles est ABSENT de l'atlas ?",
+  "choix": [
+   "L'oblique externe",
+   "Le grand psoas",
+   "Le grand droit de l'abdomen",
+   "Le diaphragme"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Grand droit, oblique interne et transverse manquent : on les étudie sur la planche du livre.",
+  "definitions": [],
+  "remediation": "Refais la mission 4 « La sangle abdominale » dans l'atlas, puis réponds sans regarder : Quels muscles de la sangle abdominale manquent dans l'atlas ?",
+  "atlas": "#voir=FMA13335,FMA11336&vue=face&sys=skeletal&titre=Oblique%20externe%20et%20ligne%20blanche&m=Tu%20vois%20l%27oblique%20externe%20et%20la%20ligne%20blanche.%20Cherche%20ensuite%20%C2%AB%20grand%20droit%20de%20l%27abdomen%20%C2%BB%20et%20%C2%AB%20transverse%20de%20l%27abdomen%20%C2%BB%20%3A%20que%20constates-tu%20%3F"
+ },
+ {
+  "id": "ANAT-S2-009",
+  "lecon": "anat-atlas-s2",
+  "notion": "Chaînes musculaires",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "La « ligne superficielle postérieure » de Thomas Myers est :",
+  "choix": [
+   "Un muscle unique",
+   "Un os",
+   "Un ligament",
+   "Un modèle myofascial qui relie le talon à la nuque"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "C'est un modèle ; ses liaisons sont bien prouvées par la dissection (Wilke et coll., 2016).",
+  "definitions": [
+   [
+    "Modèle myofascial",
+    "représentation qui relie muscles et fascias en lignes continues"
+   ]
+  ],
+  "remediation": "Refais la mission 5 « La chaîne postérieure » dans l'atlas, puis réponds sans regarder : Quels muscles de l'atlas composent cette ligne, du talon vers le dos ?",
+  "atlas": "#voir=FMA51061,FMA45956,FMA45959,FMA45887,FMA22357,FMA22438,FMA77177,FMA77178&vue=dos&sys=skeletal&titre=Ligne%20superficielle%20post%C3%A9rieure%20%28mod%C3%A8le%20de%20Myers%29&m=Suis%20la%20ligne%20du%20talon%20%C3%A0%20la%20nuque.%20Quand%20tu%20te%20penches%20en%20avant%20jambes%20tendues%2C%20o%C3%B9%20%C3%A7a%20tire%20%3F"
+ },
+ {
+  "id": "ANAT-S2-010",
+  "lecon": "anat-atlas-s2",
+  "notion": "Chaînes musculaires",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Debout, jambes tendues, tu te penches en avant. Où ressens-tu la tension ?",
+  "choix": [
+   "À l'avant des cuisses",
+   "Derrière les mollets et les cuisses",
+   "Dans les bras",
+   "Dans le cou uniquement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Tu étires la chaîne postérieure : triceps sural, ischio-jambiers, érecteurs.",
+  "definitions": [],
+  "remediation": "Refais la mission 5 « La chaîne postérieure » dans l'atlas, puis réponds sans regarder : Quels muscles de l'atlas composent cette ligne, du talon vers le dos ?",
+  "atlas": "#voir=FMA51061,FMA45956,FMA45959,FMA45887,FMA22357,FMA22438,FMA77177,FMA77178&vue=dos&sys=skeletal&titre=Ligne%20superficielle%20post%C3%A9rieure%20%28mod%C3%A8le%20de%20Myers%29&m=Suis%20la%20ligne%20du%20talon%20%C3%A0%20la%20nuque.%20Quand%20tu%20te%20penches%20en%20avant%20jambes%20tendues%2C%20o%C3%B9%20%C3%A7a%20tire%20%3F"
+ },
+ {
+  "id": "ANAT-S2-011",
+  "lecon": "anat-atlas-s2",
+  "notion": "Chaînes musculaires",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Dans le crawl, la diagonale bras et jambe opposée relie le grand dorsal au :",
+  "choix": [
+   "Grand fessier du côté opposé",
+   "Diaphragme",
+   "Tibial antérieur",
+   "Sterno-cléido-mastoïdien"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Par le fascia thoraco-lombaire. Grand dorsal et fascia manquent dans l'atlas.",
+  "definitions": [
+   [
+    "Fascia thoraco-lombaire",
+    "grande nappe fibreuse du bas du dos"
+   ]
+  ],
+  "remediation": "Refais la mission 6 « La chaîne croisée du crawl » dans l'atlas, puis réponds sans regarder : Quel muscle manque pour relier le bras d'un côté à la jambe opposée ?",
+  "atlas": "#voir=FMA22314,FMA22431&vue=dos&sys=skeletal&titre=Ligne%20fonctionnelle%20post%C3%A9rieure%20%28mod%C3%A8le%20de%20Myers%29%2C%20incompl%C3%A8te&m=Grand%20fessier%20et%20vaste%20lat%C3%A9ral%20sont%20l%C3%A0.%20Quel%20muscle%20du%20dos%2C%20c%C3%B4t%C3%A9%20oppos%C3%A9%2C%20manque%20pour%20relier%20le%20bras%20%C3%A0%20la%20jambe%20%3F"
+ },
+ {
+  "id": "ANAT-S2-012",
+  "lecon": "anat-atlas-s2",
+  "notion": "Fléchisseurs de hanche",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel fléchisseur de hanche s'attache sur les vertèbres lombales ?",
+  "choix": [
+   "Le sartorius",
+   "Le droit fémoral",
+   "Le tenseur du fascia lata",
+   "Le grand psoas"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Il part des lombales et se termine sur le fémur.",
+  "definitions": [],
+  "remediation": "Refais la mission 7 « Les fléchisseurs de hanche » dans l'atlas, puis réponds sans regarder : Lequel des fléchisseurs de hanche s'attache sur les vertèbres lombales ?",
+  "atlas": "#voir=FMA18060,FMA22310,FMA22430,FMA22353,FMA22423&vue=face&sys=skeletal&titre=Fl%C3%A9chisseurs%20de%20hanche%20%28regroupement%20par%20fonction%29&m=Ces%20cinq%20muscles%20montent%20la%20cuisse%20vers%20l%27avant.%20Lequel%20s%27attache%20sur%20les%20vert%C3%A8bres%20lombales%20%3F"
+ },
+ {
+  "id": "ANAT-S2-013",
+  "lecon": "anat-atlas-s2",
+  "notion": "Types de savoir",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "« Les fléchisseurs de hanche » est :",
+  "choix": [
+   "Une chaîne prouvée par la dissection",
+   "Un regroupement pédagogique par fonction",
+   "Un seul muscle",
+   "Un ligament"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "On réunit des muscles qui ont la même action, sans continuité anatomique.",
+  "definitions": [
+   [
+    "Regroupement pédagogique",
+    "muscles réunis pour apprendre parce qu'ils ont la même action"
+   ]
+  ],
+  "remediation": "Refais la mission 7 « Les fléchisseurs de hanche » dans l'atlas, puis réponds sans regarder : Lequel des fléchisseurs de hanche s'attache sur les vertèbres lombales ?",
+  "atlas": "#voir=FMA18060,FMA22310,FMA22430,FMA22353,FMA22423&vue=face&sys=skeletal&titre=Fl%C3%A9chisseurs%20de%20hanche%20%28regroupement%20par%20fonction%29&m=Ces%20cinq%20muscles%20montent%20la%20cuisse%20vers%20l%27avant.%20Lequel%20s%27attache%20sur%20les%20vert%C3%A8bres%20lombales%20%3F"
+ },
+ {
+  "id": "ANAT-S2-014",
+  "lecon": "anat-atlas-s2",
+  "notion": "Types de savoir",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quand tu présentes une chaîne musculaire à un nageur, tu dois préciser :",
+  "choix": [
+   "Qu'elle est visible à l'œil nu",
+   "Qu'elle est la même chez tout le monde",
+   "Qu'il s'agit d'un modèle, et son niveau de preuve",
+   "Rien de plus"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "On dit toujours de quel type de savoir on parle.",
+  "definitions": [],
+  "remediation": "Refais la mission 5 « La chaîne postérieure » dans l'atlas, puis réponds sans regarder : Quels muscles de l'atlas composent cette ligne, du talon vers le dos ?",
+  "atlas": "#voir=FMA51061,FMA45956,FMA45959,FMA45887,FMA22357,FMA22438,FMA77177,FMA77178&vue=dos&sys=skeletal&titre=Ligne%20superficielle%20post%C3%A9rieure%20%28mod%C3%A8le%20de%20Myers%29&m=Suis%20la%20ligne%20du%20talon%20%C3%A0%20la%20nuque.%20Quand%20tu%20te%20penches%20en%20avant%20jambes%20tendues%2C%20o%C3%B9%20%C3%A7a%20tire%20%3F"
+ },
+ {
+  "id": "ANAT-S2-015",
+  "lecon": "anat-atlas-s2",
+  "notion": "Sécurité de l'espace de pratique",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Avant l'atelier en salle, que vérifies-tu ?",
+  "choix": [
+   "Rien, c'est un atelier sur écran",
+   "Que le sol est dégagé et que les sacs et câbles de recharge ne gênent pas le passage",
+   "Que tout le monde a le même téléphone",
+   "Que la lumière est éteinte"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Sacs et câbles au sol font trébucher : on dégage les passages avant de commencer.",
+  "definitions": [],
+  "remediation": "Relis la consigne de sécurité donnée en début de séance et redis-la à ton binôme."
+ }
+]

@@ -1,5 +1,5 @@
 {
-  "version": "0.11.0",
+  "version": "1.0.0",
   "themes": [
     {
       "id": "surveillance",
@@ -32,6 +32,19 @@
         "bc6-carburant",
         "outil-carburant",
         "bc6-prochaine"
+      ]
+    },
+    {
+      "id": "anatomie",
+      "titre": "Anatomie · atlas 3D",
+      "bloc": "BC6",
+      "lecons": [
+        "anat-cours-s1",
+        "anat-atlas-s1",
+        "anat-cours-s2",
+        "anat-atlas-s2",
+        "anat-cours-s3",
+        "anat-atlas-s3"
       ]
     },
     {
@@ -153,6 +166,42 @@
       "outil": "carburant",
       "desc": "BC6-M13 · guide pas à pas, calcul calorique, jauge, dépense en MET",
       "difficulte": 1
+    },
+    "anat-cours-s1": {
+      "titre": "Séance 1 · Os et muscles moteurs du sauveteur",
+      "format": "cours",
+      "cours": "s1",
+      "desc": "Le cours et ses missions dans l'atlas 3D"
+    },
+    "anat-atlas-s1": {
+      "titre": "Questionnaire séance 1 · Os et muscles moteurs du sauveteur",
+      "fichier": "anat-atlas-s1",
+      "difficulte": 1,
+      "nb": 20
+    },
+    "anat-cours-s2": {
+      "titre": "Séance 2 · Le tronc, la respiration et les chaînes musculaires",
+      "format": "cours",
+      "cours": "s2",
+      "desc": "Le cours et ses missions dans l'atlas 3D"
+    },
+    "anat-atlas-s2": {
+      "titre": "Questionnaire séance 2 · Le tronc, la respiration et les chaînes musculaires",
+      "fichier": "anat-atlas-s2",
+      "difficulte": 2,
+      "nb": 15
+    },
+    "anat-cours-s3": {
+      "titre": "Séance 3 · Les zones sensibles du sauveteur",
+      "format": "cours",
+      "cours": "s3",
+      "desc": "Le cours et ses missions dans l'atlas 3D"
+    },
+    "anat-atlas-s3": {
+      "titre": "Questionnaire séance 3 · Les zones sensibles du sauveteur",
+      "fichier": "anat-atlas-s3",
+      "difficulte": 2,
+      "nb": 15
     }
   },
   "examen": {
@@ -346,7 +395,12 @@
           "vu": [
             "Ton QCM de révision corrigé ensemble",
             "Écrire ta semaine d'entraînement",
-            "Le circuit training"
+            "Le circuit training",
+            "Un passage sur l'atlas anatomique 3D"
+          ],
+          "anatomie": "s1",
+          "plus": [
+            "anat-atlas-s1"
           ]
         }
       ]

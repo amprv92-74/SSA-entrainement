@@ -1,0 +1,599 @@
+{
+ "id": "anatomie-atlas",
+ "titre": "Anatomie fonctionnelle du sauveteur",
+ "bloc": "BC6 · 6.3",
+ "support": "Atlas anatomique 3D (application, dossier atlas/)",
+ "atlas": "atlas/index.html",
+ "liens": "Ajouter le fragment « lien » de chaque mission à l'adresse de l'atlas : atlas/index.html#voir=…",
+ "statuts": {
+  "anatomie": "Anatomie documentée",
+  "modele": "Modèle myofascial",
+  "regroupement": "Regroupement pédagogique",
+  "limite": "Limite du modèle 3D"
+ },
+ "vocabulaire": [
+  [
+   "Os",
+   "Pièce rigide du squelette ; il sert de levier aux muscles et protège les organes."
+  ],
+  [
+   "Articulation",
+   "Zone où deux os se rencontrent et peuvent bouger l'un par rapport à l'autre."
+  ],
+  [
+   "Muscle",
+   "Organe qui se contracte et raccourcit ; il tire sur l'os par ses tendons, il ne pousse jamais."
+  ],
+  [
+   "Tendon",
+   "Cordon fibreux, peu élastique, qui relie un muscle à un os et transmet sa force."
+  ],
+  [
+   "Ligament",
+   "Bande fibreuse qui relie deux os et stabilise une articulation."
+  ],
+  [
+   "Fascia",
+   "Enveloppe de tissu conjonctif qui entoure et relie muscles et organes."
+  ],
+  [
+   "Origine et terminaison",
+   "Les deux attaches d'un muscle : l'origine est l'attache la plus fixe, la terminaison (ou insertion) celle qui bouge le plus."
+  ],
+  [
+   "Muscle biarticulaire",
+   "Muscle qui croise deux articulations et agit sur les deux (exemple : le droit fémoral, sur la hanche et le genou)."
+  ],
+  [
+   "Flexion, extension",
+   "Flexion : plier une articulation (fermer l'angle). Extension : la déplier (ouvrir l'angle)."
+  ],
+  [
+   "Flexion plantaire",
+   "Tendre le pied, pointe vers le bas, comme pour monter sur la pointe des pieds."
+  ],
+  [
+   "Éversion",
+   "Tourner la plante du pied vers l'extérieur."
+  ],
+  [
+   "Lordose, cyphose",
+   "Courbures de la colonne vues de profil : lordose = creux (cou, bas du dos), cyphose = bosse (dos)."
+  ],
+  [
+   "Disque intervertébral",
+   "Coussin fibreux entre deux vertèbres, qui amortit et permet le mouvement."
+  ],
+  [
+   "Diaphragme",
+   "Muscle en dôme sous les poumons, principal muscle de l'inspiration."
+  ],
+  [
+   "Coiffe des rotateurs",
+   "Groupe de 4 muscles de l'épaule (supra-épineux, infra-épineux, petit rond, subscapulaire) qui centrent la tête de l'humérus."
+  ],
+  [
+   "Chaîne musculaire",
+   "Suite de muscles et de fascias qui travaillent ensemble d'un bout à l'autre du corps ; c'est un modèle d'explication."
+  ],
+  [
+   "Modèle myofascial",
+   "Représentation (comme les lignes de Thomas Myers) qui relie muscles et fascias en lignes continues ; certaines liaisons sont prouvées par la dissection, d'autres non."
+  ],
+  [
+   "Regroupement pédagogique",
+   "Muscles réunis pour apprendre parce qu'ils ont la même action, sans lien anatomique continu entre eux."
+  ],
+  [
+   "Gainage",
+   "Contraction maintenue des muscles du tronc pour le garder solide et aligné."
+  ],
+  [
+   "Tendinopathie",
+   "Douleur et lésion d'un tendon, souvent liée à une surcharge répétée."
+  ],
+  [
+   "Entorse",
+   "Lésion d'un ligament après un mouvement forcé de l'articulation."
+  ],
+  [
+   "Scapula, fibula, patella",
+   "Noms officiels de l'omoplate, du péroné et de la rotule."
+  ],
+  [
+   "BodyParts3D",
+   "Base de données japonaise de modèles 3D du corps humain (homme adulte), source de l'atlas, sous licence CC BY 4.0 (réutilisation libre avec citation de la source)."
+  ],
+  [
+   "FMA",
+   "Foundational Model of Anatomy : classification internationale qui donne un identifiant unique à chaque structure anatomique (exemple : FMA22314, le grand fessier)."
+  ]
+ ],
+ "seances": [
+  {
+   "id": "s1",
+   "titre": "Os et muscles moteurs du sauveteur",
+   "duree": 180,
+   "objectifs": [
+    "Se repérer dans l'atlas 3D : systèmes, vues, isoler, éclater.",
+    "Nommer et situer les os du membre inférieur et du bassin, et les muscles qui font le battement de jambes et la remontée hors de l'eau.",
+    "Distinguer un tendon d'un ligament à partir d'un exemple observé dans l'atlas et palpé sur soi.",
+    "Repérer une limite du modèle 3D et la compléter avec une autre source."
+   ],
+   "retenir": [
+    "L'os sert de levier, l'articulation de charnière, le muscle de moteur : un muscle tire, il ne pousse jamais.",
+    "Un tendon relie un muscle à un os et transmet sa force ; un ligament relie deux os et stabilise l'articulation.",
+    "Grand fessier, quadriceps, ischio-jambiers et triceps sural font le battement de jambes, la poussée au mur et la remontée sur la plage.",
+    "L'atlas est un modèle : il lui manque des structures (ligaments du genou, grand droit de l'abdomen). On vérifie dans une autre source."
+   ],
+   "entree": {
+    "75": "Rappel du circuit training du 18/11 : chaque binôme cite 3 ateliers et le muscle qu'il pense avoir travaillé. On le vérifie dans l'atlas pendant les missions.",
+    "93": "Rappel des étirements des membres inférieurs du 19/11 : chaque binôme refait un étirement et nomme le muscle étiré. On le retrouve dans l'atlas pendant les missions.",
+    "94": "Rappel de la séance du 23/11 sur la surcompensation : quels muscles ont été les plus sollicités, ou courbaturés, après l'entraînement ? On les localise dans l'atlas pendant les missions."
+   },
+   "missions": [
+    {
+     "titre": "Prendre en main l'atlas",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#vue=face&sys=skeletal&m=Fais%20tourner%20le%20squelette%2C%20zoome%20sur%20la%20jambe%2C%20puis%20glisse%20%C2%AB%20%C3%89clater%20le%20corps%20%C2%BB%20%C3%A0%2050%20%25.%20Combien%20d%27os%20entre%20le%20genou%20et%20la%20cheville%20%3F",
+     "sur_toi": "Pose une main sur ta jambe, sous le genou : tu sens l'os juste sous la peau, devant. C'est le tibia.",
+     "question": "Combien d'os trouves-tu dans la jambe, entre le genou et la cheville ?",
+     "reponse": "Deux : le tibia, côté intérieur, et la fibula (ancien nom : péroné), côté extérieur.",
+     "n": 1,
+     "structures": [],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Les os du membre inférieur et du bassin",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA16585,FMA16202,FMA9611,FMA24485,FMA24476,FMA24479,FMA24496&vue=face&sys=skeletal&titre=Os%20du%20membre%20inf%C3%A9rieur%20et%20du%20bassin&m=Touche%20chaque%20os%20en%20surbrillance%20pour%20lire%20son%20nom.%20Lequel%20est%20le%20plus%20long%20%3F%20Lequel%20est%20%C3%A0%20l%27ext%C3%A9rieur%20de%20la%20jambe%20%3F",
+     "sur_toi": "Palpe ta crête iliaque (le haut de l'os coxal, sous la main posée « sur les hanches »), ta patella et ton calcanéus (le talon).",
+     "question": "Quel est l'os le plus long du corps ? Quel os de la jambe est situé côté extérieur ?",
+     "reponse": "Le fémur est le plus long. La fibula est à l'extérieur de la jambe ; son extrémité forme la malléole externe.",
+     "n": 2,
+     "structures": [
+      "Os coxal",
+      "Sacrum",
+      "Fémur",
+      "Patella",
+      "Tibia",
+      "Fibula",
+      "Calcanéus"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Le grand fessier",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA22314&vue=dos&sys=skeletal&m=Fais%20tourner%20le%20grand%20fessier%20autour%20du%20squelette%20%3A%20sur%20quels%20os%20s%27attache-t-il%2C%20en%20haut%20et%20en%20bas%20%3F",
+     "sur_toi": "Debout, main sur la fesse, ramène la cuisse vers l'arrière : tu sens le muscle durcir.",
+     "question": "Entre quels os s'étend le grand fessier ? Quel mouvement produit-il ?",
+     "reponse": "Il part de l'os coxal et du sacrum, en arrière du bassin, et se termine sur le haut du fémur et sur le tractus ilio-tibial. Il étend la hanche : il ramène la cuisse vers l'arrière (battement de jambes, poussée au mur, remontée sur la plage).",
+     "n": 3,
+     "structures": [
+      "Grand fessier"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Le quadriceps",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA22430,FMA22431,FMA22432,FMA22433&vue=face&sys=skeletal&titre=Quadriceps%20f%C3%A9moral%20%3A%20les%204%20chefs&m=Touche%20chacun%20des%204%20chefs.%20Lequel%20part%20du%20bassin%20et%20croise%20donc%20la%20hanche%20ET%20le%20genou%20%3F",
+     "sur_toi": "Assis, jambe tendue, contracte la cuisse : la patella remonte. C'est le quadriceps qui la tire.",
+     "question": "Lequel des 4 chefs du quadriceps croise la hanche et le genou ?",
+     "reponse": "Le droit fémoral : il part de l'os coxal, il fléchit la hanche et étend le genou (muscle biarticulaire). Les trois vastes partent du fémur et n'agissent que sur le genou.",
+     "n": 4,
+     "structures": [
+      "Droit fémoral",
+      "Vaste latéral",
+      "Vaste médial",
+      "Vaste intermédiaire"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Les ischio-jambiers",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA45887,FMA45890,FMA22357,FMA22438&vue=dos&sys=skeletal&titre=Ischio-jambiers&m=Suis%20les%20ischio-jambiers%20de%20haut%20en%20bas%20%3A%20o%C3%B9%20s%27attachent-ils%20sur%20le%20bassin%20%3F%20Passent-ils%20derri%C3%A8re%20le%20genou%20%3F",
+     "sur_toi": "Assis, pousse ton talon contre le pied de la chaise : derrière la cuisse, les tendons durcissent de chaque côté du creux du genou.",
+     "question": "Les ischio-jambiers partent de l'ischion (bas de l'os coxal) et se terminent sous le genou. Quelles sont leurs deux actions ?",
+     "reponse": "Ils étendent la hanche et fléchissent le genou. Exception : le chef court du biceps fémoral part du fémur et n'agit que sur le genou.",
+     "n": 5,
+     "structures": [
+      "Chef long du biceps fémoral",
+      "Chef court du biceps fémoral",
+      "Semi-tendineux",
+      "Semi-membraneux"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Le triceps sural et le tendon calcanéen",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA45956,FMA45959,FMA22542,FMA51061,FMA24496&vue=dos&sys=skeletal&titre=Triceps%20sural%2C%20tendon%20calcan%C3%A9en%20et%20calcan%C3%A9us&m=Isole%20l%27ensemble%20puis%20fais-le%20tourner%20%3A%20quels%20muscles%20se%20terminent%20sur%20le%20tendon%20calcan%C3%A9en%2C%20et%20sur%20quel%20os%20%3F",
+     "sur_toi": "Pince doucement ton tendon d'Achille au-dessus du talon, puis monte sur la pointe des pieds : il se tend.",
+     "question": "Quels muscles forment le triceps sural et sur quel os tirent-ils ?",
+     "reponse": "Les deux chefs du gastrocnémien (les « jumeaux ») et le soléaire. Ils se rejoignent dans le tendon calcanéen, qui tire sur le calcanéus : c'est la flexion plantaire (pointe de pied), essentielle au battement et aux palmes.",
+     "n": 6,
+     "structures": [
+      "Chef médial du gastrocnémien",
+      "Chef latéral du gastrocnémien",
+      "Soléaire",
+      "Tendon calcanéen (tendon d’Achille)",
+      "Calcanéus"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Tendon ou ligament ?",
+     "duree": 20,
+     "statut": "anatomie",
+     "lien": "#voir=FMA51061,FMA44248&vue=profil&sys=skeletal,connective&titre=Tendon%20calcan%C3%A9en%20et%20long%20ligament%20plantaire&m=Zoome%20sur%20le%20pied.%20Lequel%20des%20deux%20relie%20un%20muscle%20%C3%A0%20un%20os%20%3F%20Lequel%20relie%20des%20os%20entre%20eux%20%3F",
+     "sur_toi": "Le tendon calcanéen se palpe ; le long ligament plantaire, sous le pied, ne se palpe presque pas. Compare.",
+     "question": "Lequel relie un muscle à un os ? Lequel relie des os entre eux ? À quoi sert chacun ?",
+     "reponse": "Le tendon calcanéen relie le triceps sural au calcanéus : il transmet la force du muscle. Le long ligament plantaire relie le calcanéus aux autres os du pied (cuboïde, métatarsiens) : il tient la voûte plantaire. Une blessure du tendon est une tendinopathie ; celle d'un ligament, une entorse.",
+     "n": 7,
+     "structures": [
+      "Tendon calcanéen (tendon d’Achille)",
+      "Long ligament plantaire"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Ce que l'atlas ne montre pas",
+     "duree": 10,
+     "statut": "limite",
+     "lien": "#vue=face&m=Ouvre%20%C2%AB%20Chercher%20une%20structure%20%C2%BB%20et%20tape%20%3A%20ligament%20crois%C3%A9%2C%20m%C3%A9nisque%2C%20grand%20droit%20de%20l%27abdomen.%20Que%20constates-tu%20%3F",
+     "sur_toi": null,
+     "question": "Que se passe-t-il quand tu cherches « ligament croisé », « ménisque » ou « grand droit de l'abdomen » ?",
+     "reponse": "Rien ne s'affiche : ces structures n'existent pas dans le modèle BodyParts3D. On les étudie sur la planche du livre de Blandine Calais-Germain ou dans un autre atlas. Tout modèle a des limites : on vérifie toujours la source.",
+     "n": 8,
+     "structures": [],
+     "statut_libelle": "Limite du modèle 3D"
+    }
+   ],
+   "fin": [
+    {
+     "titre": "Jeu « Trouve-le en 30 secondes »",
+     "duree": 20,
+     "texte": "En binôme : l'un nomme une structure vue pendant les missions, l'autre doit la trouver, l'isoler et la faire tourner en moins de 30 secondes. On inverse les rôles toutes les 5 structures. Le formateur arbitre et relève les confusions fréquentes (tibia et fibula, vaste latéral et droit fémoral)."
+    },
+    {
+     "titre": "Questionnaire",
+     "duree": 20,
+     "texte": "20 questions dans l'application, construites sur les missions de la séance."
+    },
+    {
+     "titre": "Bilan",
+     "duree": 10,
+     "texte": "Chacun dit une structure qu'il sait maintenant trouver seul, et une qu'il confond encore."
+    }
+   ],
+   "travail": "Choisis 3 gestes du sauvetage (battement de jambes, poussée au mur, remontée sur la plage, palmage). Pour chacun, ouvre l'atlas et note : le muscle principal, l'os sur lequel il tire, l'articulation qui bouge. Rapporte ta fiche à la séance suivante.",
+   "questionnaire": "questions/anat-atlas-s1.json"
+  },
+  {
+   "id": "s2",
+   "titre": "Le tronc, la respiration et les chaînes musculaires",
+   "duree": 180,
+   "objectifs": [
+    "Situer les étages de la colonne vertébrale et leurs courbures.",
+    "Nommer les muscles qui tiennent le tronc et ceux de la respiration.",
+    "Distinguer trois types de savoir : anatomie documentée, modèle myofascial, regroupement pédagogique.",
+    "Relier une chaîne musculaire à un geste de nage ou de sauvetage."
+   ],
+   "retenir": [
+    "La colonne compte 7 vertèbres cervicales, 12 thoraciques et 5 lombales, puis le sacrum ; les disques intervertébraux amortissent entre elles.",
+    "Les muscles érecteurs du rachis (ilio-costal, longissimus, épineux) redressent et tiennent le tronc.",
+    "Le diaphragme est le principal muscle de l'inspiration : il se contracte, descend, et l'air entre dans les poumons.",
+    "Une chaîne musculaire est un modèle : certaines continuités sont bien prouvées, d'autres non. On dit toujours de quel type de savoir on parle."
+   ],
+   "entree": {
+    "75": "Retour sur le travail à faire : chaque stagiaire montre dans l'atlas un des 3 gestes de sa fiche.",
+    "93": "Retour sur le travail à faire : chaque stagiaire montre dans l'atlas un des 3 gestes de sa fiche.",
+    "94": "Retour sur le travail à faire : chaque stagiaire montre dans l'atlas un des 3 gestes de sa fiche."
+   },
+   "missions": [
+    {
+     "titre": "La colonne vertébrale",
+     "duree": 20,
+     "statut": "anatomie",
+     "lien": "#voir=FMA9915,FMA9139,FMA9921,FMA16202,FMA13895,FMA10455,FMA13894&vue=profil&sys=skeletal&titre=Colonne%20vert%C3%A9brale%20et%20disques&m=Compte%20les%20vert%C3%A8bres%20de%20chaque%20%C3%A9tage.%20De%20profil%2C%20quelles%20courbures%20vois-tu%20%3F",
+     "sur_toi": "Penche la tête en avant : la bosse qui ressort en bas du cou est l'épineuse de la 7e vertèbre cervicale.",
+     "question": "Combien de vertèbres cervicales, thoraciques et lombales ? Quelles courbures vois-tu de profil ?",
+     "reponse": "7 cervicales, 12 thoraciques, 5 lombales. De profil : lordose cervicale (creux), cyphose thoracique (bosse), lordose lombale (creux).",
+     "n": 1,
+     "structures": [
+      "Vertèbres cervicales",
+      "Vertèbres thoraciques",
+      "Vertèbres lombales",
+      "Sacrum",
+      "Disques intervertébraux cervicaux",
+      "Disques intervertébraux thoraciques",
+      "Disques intervertébraux lombaux"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Les muscles qui tiennent le dos",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA77177,FMA77178,FMA77179&vue=dos&sys=skeletal&titre=Muscles%20%C3%A9recteurs%20du%20rachis&m=Ces%20trois%20muscles%20longent%20la%20colonne.%20O%C3%B9%20commencent-ils%2C%20o%C3%B9%20finissent-ils%20%3F",
+     "sur_toi": "Allongé sur le ventre, décolle légèrement la poitrine : de part et d'autre de la colonne, deux cordons durcissent.",
+     "question": "Quel est le rôle des muscles érecteurs du rachis pour un sauveteur ?",
+     "reponse": "Ils étendent la colonne et la tiennent droite. Ils travaillent quand on garde le tronc gainé pendant un remorquage ou quand on soulève une charge.",
+     "n": 2,
+     "structures": [
+      "Ilio-costal",
+      "Longissimus",
+      "Épineux"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Les muscles de la respiration",
+     "duree": 20,
+     "statut": "anatomie",
+     "lien": "#voir=FMA13295,FMA9756,FMA9757&vue=face&sys=skeletal,respiratory&titre=Diaphragme%20et%20muscles%20intercostaux&m=O%C3%B9%20se%20trouve%20le%20diaphragme%20par%20rapport%20aux%20poumons%20%3F%20O%C3%B9%20sont%20les%20intercostaux%20%3F",
+     "sur_toi": "Main sur le ventre, inspire lentement : le ventre se gonfle parce que le diaphragme descend et pousse les viscères.",
+     "question": "Que fait le diaphragme à l'inspiration ?",
+     "reponse": "Il forme un dôme sous les poumons. À l'inspiration il se contracte et descend : le thorax s'agrandit et l'air entre. Les intercostaux externes soulèvent les côtes à l'inspiration ; les internes aident l'expiration forcée.",
+     "n": 3,
+     "structures": [
+      "Diaphragme",
+      "Intercostal externe",
+      "Intercostal interne"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "La sangle abdominale",
+     "duree": 15,
+     "statut": "limite",
+     "lien": "#voir=FMA13335,FMA11336&vue=face&sys=skeletal&titre=Oblique%20externe%20et%20ligne%20blanche&m=Tu%20vois%20l%27oblique%20externe%20et%20la%20ligne%20blanche.%20Cherche%20ensuite%20%C2%AB%20grand%20droit%20de%20l%27abdomen%20%C2%BB%20et%20%C2%AB%20transverse%20de%20l%27abdomen%20%C2%BB%20%3A%20que%20constates-tu%20%3F",
+     "sur_toi": "Tousse, main sur le côté du ventre : tu sens l'oblique se contracter.",
+     "question": "Quels muscles de la sangle abdominale manquent dans l'atlas ?",
+     "reponse": "Le grand droit de l'abdomen, l'oblique interne et le transverse de l'abdomen sont absents du modèle. On les étudie sur la planche du livre. L'oblique externe tourne et fléchit le tronc et participe au gainage.",
+     "n": 4,
+     "structures": [
+      "Oblique externe de l'abdomen",
+      "Ligne blanche"
+     ],
+     "statut_libelle": "Limite du modèle 3D"
+    },
+    {
+     "titre": "La chaîne postérieure",
+     "duree": 20,
+     "statut": "modele",
+     "lien": "#voir=FMA51061,FMA45956,FMA45959,FMA45887,FMA22357,FMA22438,FMA77177,FMA77178&vue=dos&sys=skeletal&titre=Ligne%20superficielle%20post%C3%A9rieure%20%28mod%C3%A8le%20de%20Myers%29&m=Suis%20la%20ligne%20du%20talon%20%C3%A0%20la%20nuque.%20Quand%20tu%20te%20penches%20en%20avant%20jambes%20tendues%2C%20o%C3%B9%20%C3%A7a%20tire%20%3F",
+     "sur_toi": "Debout, jambes tendues, penche-toi en avant : tu sens la tension derrière les mollets et les cuisses.",
+     "question": "Quels muscles de l'atlas composent cette ligne, du talon vers le dos ?",
+     "reponse": "Tendon calcanéen, gastrocnémien, ischio-jambiers, puis érecteurs du rachis. Le passage entre ischio-jambiers et dos se fait par le ligament sacro-tubéral et le fascia thoraco-lombaire, absents de l'atlas. Statut : modèle myofascial de Thomas Myers ; ces continuités sont bien prouvées par la dissection (Wilke et coll., 2016).",
+     "n": 5,
+     "structures": [
+      "Tendon calcanéen (tendon d’Achille)",
+      "Chef médial du gastrocnémien",
+      "Chef latéral du gastrocnémien",
+      "Chef long du biceps fémoral",
+      "Semi-tendineux",
+      "Semi-membraneux",
+      "Ilio-costal",
+      "Longissimus"
+     ],
+     "statut_libelle": "Modèle myofascial"
+    },
+    {
+     "titre": "La chaîne croisée du crawl",
+     "duree": 15,
+     "statut": "modele",
+     "lien": "#voir=FMA22314,FMA22431&vue=dos&sys=skeletal&titre=Ligne%20fonctionnelle%20post%C3%A9rieure%20%28mod%C3%A8le%20de%20Myers%29%2C%20incompl%C3%A8te&m=Grand%20fessier%20et%20vaste%20lat%C3%A9ral%20sont%20l%C3%A0.%20Quel%20muscle%20du%20dos%2C%20c%C3%B4t%C3%A9%20oppos%C3%A9%2C%20manque%20pour%20relier%20le%20bras%20%C3%A0%20la%20jambe%20%3F",
+     "sur_toi": "En marchant, observe : le bras droit avance avec la jambe gauche. Cette diagonale existe aussi en crawl.",
+     "question": "Quel muscle manque pour relier le bras d'un côté à la jambe opposée ?",
+     "reponse": "Le grand dorsal, absent de l'atlas, relié au grand fessier opposé par le fascia thoraco-lombaire (absent lui aussi). Statut : modèle myofascial, continuité bien prouvée (Wilke et coll., 2016).",
+     "n": 6,
+     "structures": [
+      "Grand fessier",
+      "Vaste latéral"
+     ],
+     "statut_libelle": "Modèle myofascial"
+    },
+    {
+     "titre": "Les fléchisseurs de hanche",
+     "duree": 15,
+     "statut": "regroupement",
+     "lien": "#voir=FMA18060,FMA22310,FMA22430,FMA22353,FMA22423&vue=face&sys=skeletal&titre=Fl%C3%A9chisseurs%20de%20hanche%20%28regroupement%20par%20fonction%29&m=Ces%20cinq%20muscles%20montent%20la%20cuisse%20vers%20l%27avant.%20Lequel%20s%27attache%20sur%20les%20vert%C3%A8bres%20lombales%20%3F",
+     "sur_toi": "Debout, monte un genou vers la poitrine : tu sens le pli de l'aine se contracter.",
+     "question": "Lequel des fléchisseurs de hanche s'attache sur les vertèbres lombales ?",
+     "reponse": "Le grand psoas : il part des vertèbres lombales et se termine sur le fémur (petit trochanter). Trop raide, il tire le bas du dos en avant. Statut : regroupement pédagogique par fonction, pas une chaîne.",
+     "n": 7,
+     "structures": [
+      "Grand psoas",
+      "Iliaque",
+      "Droit fémoral",
+      "Sartorius",
+      "Tenseur du fascia lata"
+     ],
+     "statut_libelle": "Regroupement pédagogique"
+    }
+   ],
+   "fin": [
+    {
+     "titre": "Atelier « Quel savoir ? »",
+     "duree": 20,
+     "texte": "Par trois : on classe 9 cartes (une par mission et 2 pièges) en trois colonnes : anatomie documentée, modèle myofascial, regroupement pédagogique. Chaque classement est justifié en montrant la structure dans l'atlas."
+    },
+    {
+     "titre": "Questionnaire",
+     "duree": 20,
+     "texte": "15 questions dans l'application, construites sur les missions de la séance."
+    },
+    {
+     "titre": "Bilan",
+     "duree": 10,
+     "texte": "Chacun cite une chaîne et le geste de nage où elle travaille."
+    }
+   ],
+   "travail": "Observe un camarade en crawl, ou toi-même en marchant : décris la diagonale bras et jambe opposée. Retrouve dans l'atlas les muscles de cette diagonale, et note ceux qui manquent.",
+   "questionnaire": "questions/anat-atlas-s2.json"
+  },
+  {
+   "id": "s3",
+   "titre": "Préparer et protéger son corps : les zones sensibles du sauveteur",
+   "duree": 180,
+   "objectifs": [
+    "Situer les structures de 5 zones sensibles : épaule, nuque, bas du dos, genou, cheville.",
+    "Expliquer pourquoi chacune est sollicitée en nage et en sauvetage.",
+    "Construire une routine de préparation argumentée en montrant les structures dans l'atlas."
+   ],
+   "retenir": [
+    "La coiffe des rotateurs compte 4 muscles (supra-épineux, infra-épineux, petit rond, subscapulaire) qui plaquent la tête de l'humérus contre la scapula.",
+    "Le dentelé antérieur, les rhomboïdes et le trapèze placent la scapula : une scapula bien tenue protège l'épaule du nageur.",
+    "Le bas du dos se protège par le gainage du tronc et la souplesse des hanches.",
+    "Se préparer, c'est renforcer, assouplir et récupérer ; une douleur qui dure se signale."
+   ],
+   "entree": {
+    "75": "Retour sur le travail à faire : la diagonale bras et jambe opposée, montrée dans l'atlas.",
+    "93": "Retour sur le travail à faire : la diagonale bras et jambe opposée, montrée dans l'atlas.",
+    "94": "Retour sur le travail à faire : la diagonale bras et jambe opposée, montrée dans l'atlas."
+   },
+   "missions": [
+    {
+     "titre": "La coiffe des rotateurs",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA9629,FMA32546,FMA32550,FMA13413,FMA13394,FMA13303&vue=dos&sys=skeletal&titre=Coiffe%20des%20rotateurs%2C%20scapula%20et%20hum%C3%A9rus&m=Retrouve%20les%204%20muscles%20de%20la%20coiffe.%20Lequel%20est%20cach%C3%A9%20sur%20la%20face%20avant%20de%20la%20scapula%20%3F",
+     "sur_toi": "Bras le long du corps, coude plié à 90°, tourne l'avant-bras vers l'extérieur contre la résistance de ta main : l'infra-épineux travaille.",
+     "question": "Quels sont les 4 muscles de la coiffe des rotateurs ? Lequel est sur la face avant de la scapula ?",
+     "reponse": "Supra-épineux, infra-épineux, petit rond et subscapulaire. Le subscapulaire est sur la face avant, collé aux côtes. Ensemble, ils centrent la tête de l'humérus pendant les milliers de mouvements de bras du nageur.",
+     "n": 1,
+     "structures": [
+      "Supra-épineux",
+      "Infra-épineux",
+      "Petit rond",
+      "Subscapulaire",
+      "Scapula",
+      "Humérus"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Les muscles qui placent la scapula",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA32555,FMA32556,FMA32557,FMA13379,FMA13380,FMA13397&vue=34&sys=skeletal&titre=Trap%C3%A8ze%2C%20rhombo%C3%AFdes%20et%20dentel%C3%A9%20ant%C3%A9rieur&m=Lequel%20de%20ces%20muscles%20plaque%20la%20scapula%20contre%20les%20c%C3%B4tes%2C%20sur%20le%20c%C3%B4t%C3%A9%20du%20thorax%20%3F",
+     "sur_toi": "En appui contre un mur, bras tendus, pousse pour écarter le haut du dos du mur : c'est le dentelé antérieur.",
+     "question": "Quel muscle plaque la scapula contre les côtes ?",
+     "reponse": "Le dentelé antérieur. Les rhomboïdes et la partie transverse du trapèze rapprochent la scapula de la colonne ; les parties descendante et ascendante la montent et la descendent.",
+     "n": 2,
+     "structures": [
+      "Partie ascendante du trapèze",
+      "Partie transverse du trapèze",
+      "Partie descendante du trapèze",
+      "Grand rhomboïde",
+      "Petit rhomboïde",
+      "Dentelé antérieur"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "La nuque : tête hors de l'eau",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA13407,FMA22653,FMA22830,FMA32557,FMA9915&vue=profil&sys=skeletal&titre=Muscles%20du%20cou%20et%20vert%C3%A8bres%20cervicales&m=Lesquels%20de%20ces%20muscles%2C%20%C3%A0%20l%27arri%C3%A8re%20du%20cou%2C%20tiennent%20la%20t%C3%AAte%20relev%C3%A9e%20quand%20on%20nage%20sur%20le%20ventre%20%3F",
+     "sur_toi": "Allongé sur le ventre, relève la tête : la nuque se contracte. Tourne la tête : le sterno-cléido-mastoïdien ressort sur le côté du cou.",
+     "question": "Quels muscles travaillent quand on garde la tête hors de l'eau en nageant sur le ventre ?",
+     "reponse": "Les muscles de l'arrière du cou : splénius de la tête, semi-épineux de la tête et partie descendante du trapèze. Le sterno-cléido-mastoïdien tourne et fléchit la tête. Nage tête haute et remorquage les sollicitent longtemps.",
+     "n": 3,
+     "structures": [
+      "Sterno-cléido-mastoïdien",
+      "Splénius de la tête",
+      "Semi-épineux de la tête",
+      "Partie descendante du trapèze",
+      "Vertèbres cervicales"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    },
+    {
+     "titre": "Le bas du dos",
+     "duree": 15,
+     "statut": "limite",
+     "lien": "#voir=FMA9921,FMA13894,FMA18060,FMA22702&vue=profil&sys=skeletal&titre=Vert%C3%A8bres%20lombales%2C%20disques%2C%20grand%20psoas%2C%20ilio-costal%20des%20lombes&m=Sur%20quelles%20vert%C3%A8bres%20s%27attache%20le%20grand%20psoas%20%3F%20Cherche%20ensuite%20%C2%AB%20carr%C3%A9%20des%20lombes%20%C2%BB%20%3A%20est-il%20dans%20l%27atlas%20%3F",
+     "sur_toi": "Pour ramasser un objet au sol : plie les hanches et les genoux, dos gainé, plutôt que d'enrouler le dos.",
+     "question": "Sur quelles vertèbres s'attache le grand psoas ? Quels muscles du bas du dos manquent dans l'atlas ?",
+     "reponse": "Sur les vertèbres lombales (et la 12e thoracique). Le carré des lombes et les multifides sont absents de l'atlas. Porter une victime ou sortir de l'eau charge les lombales : hanches fléchies, tronc gainé.",
+     "n": 4,
+     "structures": [
+      "Vertèbres lombales",
+      "Disques intervertébraux lombaux",
+      "Grand psoas",
+      "Ilio-costal des lombes"
+     ],
+     "statut_libelle": "Limite du modèle 3D"
+    },
+    {
+     "titre": "Le genou",
+     "duree": 15,
+     "statut": "limite",
+     "lien": "#voir=FMA9611,FMA24476,FMA24485,FMA51048,FMA22431,FMA22432&vue=face&sys=skeletal,connective&titre=Genou%20%3A%20os%2C%20vastes%20et%20tractus%20ilio-tibial&m=Quelles%20structures%20stabilisent%20le%20genou%20dans%20l%27atlas%20%3F%20Lesquelles%20manquent%20%3F",
+     "sur_toi": "Genou tendu et relâché, déplace doucement ta patella de droite à gauche : elle glisse sur le fémur.",
+     "question": "Quelles structures stabilisent le genou dans l'atlas, et lesquelles manquent ?",
+     "reponse": "Visibles : les vastes du quadriceps, la patella, le tractus ilio-tibial sur le côté externe. Absents : ligaments croisés, ligaments collatéraux, ligament patellaire et ménisques. Le coup de pied de brasse tourne le genou et sollicite son côté interne.",
+     "n": 5,
+     "structures": [
+      "Fémur",
+      "Tibia",
+      "Patella",
+      "Tractus ilio-tibial",
+      "Vaste latéral",
+      "Vaste médial"
+     ],
+     "statut_libelle": "Limite du modèle 3D"
+    },
+    {
+     "titre": "La cheville et le pied",
+     "duree": 15,
+     "statut": "anatomie",
+     "lien": "#voir=FMA51061,FMA22532,FMA22539,FMA22540,FMA44248,FMA24496&vue=profil&sys=skeletal,connective&titre=Cheville%20%3A%20tendon%20calcan%C3%A9en%2C%20tibial%20ant%C3%A9rieur%2C%20fibulaires&m=Lesquels%20de%20ces%20muscles%20longent%20l%27ext%C3%A9rieur%20de%20la%20jambe%20et%20passent%20derri%C3%A8re%20la%20mall%C3%A9ole%20externe%20%3F",
+     "sur_toi": "Debout sur un pied, observe : les muscles de l'extérieur de la jambe travaillent sans arrêt pour t'équilibrer.",
+     "question": "À quoi servent les fibulaires (long et court) ?",
+     "reponse": "Ils tournent la plante du pied vers l'extérieur (éversion) et protègent la cheville de l'entorse en dedans, fréquente sur une plage mouillée. Le tibial antérieur relève le pied ; le triceps sural, par le tendon calcanéen, le tend (palmes).",
+     "n": 6,
+     "structures": [
+      "Tendon calcanéen (tendon d’Achille)",
+      "Tibial antérieur",
+      "Long fibulaire",
+      "Court fibulaire",
+      "Long ligament plantaire",
+      "Calcanéus"
+     ],
+     "statut_libelle": "Anatomie documentée"
+    }
+   ],
+   "fin": [
+    {
+     "titre": "Atelier « Ma routine de préparation »",
+     "duree": 40,
+     "texte": "Chaque binôme prend une zone. Il montre 3 structures dans l'atlas, propose 1 exercice de renforcement, 1 étirement et 1 signe d'alerte qui doit faire consulter, puis présente en 3 minutes. Le groupe valide avec la grille."
+    },
+    {
+     "titre": "Questionnaire",
+     "duree": 20,
+     "texte": "15 questions dans l'application, construites sur les missions de la séance."
+    },
+    {
+     "titre": "Bilan",
+     "duree": 20,
+     "texte": "Mise en commun des 5 routines : on retient un exercice par zone pour l'échauffement collectif des prochaines séances."
+    }
+   ],
+   "travail": "Pendant une semaine, fais ta routine de préparation avant chaque séance de nage et note ce que tu ressens. Une douleur qui dure plus de quelques jours se signale au formateur.",
+   "questionnaire": "questions/anat-atlas-s3.json"
+  }
+ ]
+}

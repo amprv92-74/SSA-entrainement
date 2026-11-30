@@ -1,0 +1,466 @@
+[
+ {
+  "id": "ANAT-S1-001",
+  "lecon": "anat-atlas-s1",
+  "notion": "Se repérer dans l'atlas",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Dans l'atlas, quel bouton permet de voir une structure seule, sans le reste du corps ?",
+  "choix": [
+   "« Éclater le corps »",
+   "« Isoler la structure »",
+   "« Réinitialiser »",
+   "La vue D"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "« Isoler la structure » cache tout le reste ; « Éclater le corps » écarte toutes les pièces les unes des autres.",
+  "definitions": [],
+  "remediation": "Refais la mission 1 « Prendre en main l'atlas » dans l'atlas, puis réponds sans regarder : Combien d'os trouves-tu dans la jambe, entre le genou et la cheville ?",
+  "atlas": "#vue=face&sys=skeletal&m=Fais%20tourner%20le%20squelette%2C%20zoome%20sur%20la%20jambe%2C%20puis%20glisse%20%C2%AB%20%C3%89clater%20le%20corps%20%C2%BB%20%C3%A0%2050%20%25.%20Combien%20d%27os%20entre%20le%20genou%20et%20la%20cheville%20%3F"
+ },
+ {
+  "id": "ANAT-S1-002",
+  "lecon": "anat-atlas-s1",
+  "notion": "Os de la jambe",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien d'os y a-t-il dans la jambe, entre le genou et la cheville ?",
+  "choix": [
+   "Un",
+   "Trois",
+   "Deux",
+   "Quatre"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le tibia, côté intérieur, et la fibula, côté extérieur.",
+  "definitions": [
+   [
+    "Fibula",
+    "nom officiel du péroné"
+   ]
+  ],
+  "remediation": "Refais la mission 1 « Prendre en main l'atlas » dans l'atlas, puis réponds sans regarder : Combien d'os trouves-tu dans la jambe, entre le genou et la cheville ?",
+  "atlas": "#vue=face&sys=skeletal&m=Fais%20tourner%20le%20squelette%2C%20zoome%20sur%20la%20jambe%2C%20puis%20glisse%20%C2%AB%20%C3%89clater%20le%20corps%20%C2%BB%20%C3%A0%2050%20%25.%20Combien%20d%27os%20entre%20le%20genou%20et%20la%20cheville%20%3F"
+ },
+ {
+  "id": "ANAT-S1-003",
+  "lecon": "anat-atlas-s1",
+  "notion": "Os du membre inférieur",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel est l'os le plus long du corps ?",
+  "choix": [
+   "Le fémur",
+   "Le tibia",
+   "L'humérus",
+   "La fibula"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Le fémur, os de la cuisse, est le plus long et le plus solide du corps.",
+  "definitions": [],
+  "remediation": "Refais la mission 2 « Les os du membre inférieur et du bassin » dans l'atlas, puis réponds sans regarder : Quel est l'os le plus long du corps ? Quel os de la jambe est situé côté extérieur ?",
+  "atlas": "#voir=FMA16585,FMA16202,FMA9611,FMA24485,FMA24476,FMA24479,FMA24496&vue=face&sys=skeletal&titre=Os%20du%20membre%20inf%C3%A9rieur%20et%20du%20bassin&m=Touche%20chaque%20os%20en%20surbrillance%20pour%20lire%20son%20nom.%20Lequel%20est%20le%20plus%20long%20%3F%20Lequel%20est%20%C3%A0%20l%27ext%C3%A9rieur%20de%20la%20jambe%20%3F"
+ },
+ {
+  "id": "ANAT-S1-004",
+  "lecon": "anat-atlas-s1",
+  "notion": "Os du membre inférieur",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel os forme le talon ?",
+  "choix": [
+   "Le tibia",
+   "La patella",
+   "Le sacrum",
+   "Le calcanéus"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Le calcanéus forme le talon ; le tendon calcanéen s'y termine.",
+  "definitions": [],
+  "remediation": "Refais la mission 2 « Les os du membre inférieur et du bassin » dans l'atlas, puis réponds sans regarder : Quel est l'os le plus long du corps ? Quel os de la jambe est situé côté extérieur ?",
+  "atlas": "#voir=FMA16585,FMA16202,FMA9611,FMA24485,FMA24476,FMA24479,FMA24496&vue=face&sys=skeletal&titre=Os%20du%20membre%20inf%C3%A9rieur%20et%20du%20bassin&m=Touche%20chaque%20os%20en%20surbrillance%20pour%20lire%20son%20nom.%20Lequel%20est%20le%20plus%20long%20%3F%20Lequel%20est%20%C3%A0%20l%27ext%C3%A9rieur%20de%20la%20jambe%20%3F"
+ },
+ {
+  "id": "ANAT-S1-005",
+  "lecon": "anat-atlas-s1",
+  "notion": "Os du membre inférieur",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le bassin osseux est formé par :",
+  "choix": [
+   "Les deux fémurs et le sacrum",
+   "Les deux os coxaux et le sacrum",
+   "Les vertèbres lombales seules",
+   "Les deux os coxaux et les fémurs"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les deux os coxaux et le sacrum forment le bassin, qui transmet le poids du tronc aux jambes.",
+  "definitions": [],
+  "remediation": "Refais la mission 2 « Les os du membre inférieur et du bassin » dans l'atlas, puis réponds sans regarder : Quel est l'os le plus long du corps ? Quel os de la jambe est situé côté extérieur ?",
+  "atlas": "#voir=FMA16585,FMA16202,FMA9611,FMA24485,FMA24476,FMA24479,FMA24496&vue=face&sys=skeletal&titre=Os%20du%20membre%20inf%C3%A9rieur%20et%20du%20bassin&m=Touche%20chaque%20os%20en%20surbrillance%20pour%20lire%20son%20nom.%20Lequel%20est%20le%20plus%20long%20%3F%20Lequel%20est%20%C3%A0%20l%27ext%C3%A9rieur%20de%20la%20jambe%20%3F"
+ },
+ {
+  "id": "ANAT-S1-006",
+  "lecon": "anat-atlas-s1",
+  "notion": "Grand fessier",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel mouvement produit le grand fessier ?",
+  "choix": [
+   "La flexion du genou",
+   "La flexion de la hanche",
+   "L'extension de la hanche",
+   "La flexion plantaire"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Il ramène la cuisse vers l'arrière : battement, poussée au mur, remontée sur la plage.",
+  "definitions": [
+   [
+    "Extension",
+    "déplier une articulation, ouvrir l'angle"
+   ]
+  ],
+  "remediation": "Refais la mission 3 « Le grand fessier » dans l'atlas, puis réponds sans regarder : Entre quels os s'étend le grand fessier ? Quel mouvement produit-il ?",
+  "atlas": "#voir=FMA22314&vue=dos&sys=skeletal&m=Fais%20tourner%20le%20grand%20fessier%20autour%20du%20squelette%20%3A%20sur%20quels%20os%20s%27attache-t-il%2C%20en%20haut%20et%20en%20bas%20%3F"
+ },
+ {
+  "id": "ANAT-S1-007",
+  "lecon": "anat-atlas-s1",
+  "notion": "Grand fessier",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "En bas, le grand fessier se termine sur :",
+  "choix": [
+   "Le haut du fémur et le tractus ilio-tibial",
+   "La patella",
+   "Le tibia",
+   "Le calcanéus"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Il part de l'os coxal et du sacrum et se termine sur le haut du fémur et le tractus ilio-tibial.",
+  "definitions": [
+   [
+    "Tractus ilio-tibial",
+    "bande fibreuse épaisse sur la face externe de la cuisse"
+   ]
+  ],
+  "remediation": "Refais la mission 3 « Le grand fessier » dans l'atlas, puis réponds sans regarder : Entre quels os s'étend le grand fessier ? Quel mouvement produit-il ?",
+  "atlas": "#voir=FMA22314&vue=dos&sys=skeletal&m=Fais%20tourner%20le%20grand%20fessier%20autour%20du%20squelette%20%3A%20sur%20quels%20os%20s%27attache-t-il%2C%20en%20haut%20et%20en%20bas%20%3F"
+ },
+ {
+  "id": "ANAT-S1-008",
+  "lecon": "anat-atlas-s1",
+  "notion": "Quadriceps",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien de chefs compte le quadriceps fémoral ?",
+  "choix": [
+   "Deux",
+   "Trois",
+   "Cinq",
+   "Quatre"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Droit fémoral, vaste latéral, vaste médial et vaste intermédiaire.",
+  "definitions": [
+   [
+    "Chef",
+    "partie d'un muscle qui a sa propre attache"
+   ]
+  ],
+  "remediation": "Refais la mission 4 « Le quadriceps » dans l'atlas, puis réponds sans regarder : Lequel des 4 chefs du quadriceps croise la hanche et le genou ?",
+  "atlas": "#voir=FMA22430,FMA22431,FMA22432,FMA22433&vue=face&sys=skeletal&titre=Quadriceps%20f%C3%A9moral%20%3A%20les%204%20chefs&m=Touche%20chacun%20des%204%20chefs.%20Lequel%20part%20du%20bassin%20et%20croise%20donc%20la%20hanche%20ET%20le%20genou%20%3F"
+ },
+ {
+  "id": "ANAT-S1-009",
+  "lecon": "anat-atlas-s1",
+  "notion": "Quadriceps",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel chef du quadriceps agit à la fois sur la hanche et sur le genou ?",
+  "choix": [
+   "Le droit fémoral",
+   "Le vaste latéral",
+   "Le vaste médial",
+   "Le vaste intermédiaire"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Il part de l'os coxal : il fléchit la hanche et étend le genou. Les vastes partent du fémur.",
+  "definitions": [
+   [
+    "Muscle biarticulaire",
+    "muscle qui croise deux articulations et agit sur les deux"
+   ]
+  ],
+  "remediation": "Refais la mission 4 « Le quadriceps » dans l'atlas, puis réponds sans regarder : Lequel des 4 chefs du quadriceps croise la hanche et le genou ?",
+  "atlas": "#voir=FMA22430,FMA22431,FMA22432,FMA22433&vue=face&sys=skeletal&titre=Quadriceps%20f%C3%A9moral%20%3A%20les%204%20chefs&m=Touche%20chacun%20des%204%20chefs.%20Lequel%20part%20du%20bassin%20et%20croise%20donc%20la%20hanche%20ET%20le%20genou%20%3F"
+ },
+ {
+  "id": "ANAT-S1-010",
+  "lecon": "anat-atlas-s1",
+  "notion": "Ischio-jambiers",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Les ischio-jambiers :",
+  "choix": [
+   "Fléchissent la hanche et étendent le genou",
+   "Étendent la hanche et fléchissent le genou",
+   "Tendent le pied",
+   "Relèvent le pied"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Ils partent de l'ischion et passent derrière le genou. Le chef court du biceps fémoral n'agit que sur le genou.",
+  "definitions": [],
+  "remediation": "Refais la mission 5 « Les ischio-jambiers » dans l'atlas, puis réponds sans regarder : Les ischio-jambiers partent de l'ischion (bas de l'os coxal) et se terminent sous le genou. Quelles sont leurs deux actions ?",
+  "atlas": "#voir=FMA45887,FMA45890,FMA22357,FMA22438&vue=dos&sys=skeletal&titre=Ischio-jambiers&m=Suis%20les%20ischio-jambiers%20de%20haut%20en%20bas%20%3A%20o%C3%B9%20s%27attachent-ils%20sur%20le%20bassin%20%3F%20Passent-ils%20derri%C3%A8re%20le%20genou%20%3F"
+ },
+ {
+  "id": "ANAT-S1-011",
+  "lecon": "anat-atlas-s1",
+  "notion": "Ischio-jambiers",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Lequel de ces muscles n'est PAS un ischio-jambier ?",
+  "choix": [
+   "Semi-tendineux",
+   "Semi-membraneux",
+   "Biceps fémoral",
+   "Droit fémoral"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Le droit fémoral appartient au quadriceps, à l'avant de la cuisse.",
+  "definitions": [],
+  "remediation": "Refais la mission 5 « Les ischio-jambiers » dans l'atlas, puis réponds sans regarder : Les ischio-jambiers partent de l'ischion (bas de l'os coxal) et se terminent sous le genou. Quelles sont leurs deux actions ?",
+  "atlas": "#voir=FMA45887,FMA45890,FMA22357,FMA22438&vue=dos&sys=skeletal&titre=Ischio-jambiers&m=Suis%20les%20ischio-jambiers%20de%20haut%20en%20bas%20%3A%20o%C3%B9%20s%27attachent-ils%20sur%20le%20bassin%20%3F%20Passent-ils%20derri%C3%A8re%20le%20genou%20%3F"
+ },
+ {
+  "id": "ANAT-S1-012",
+  "lecon": "anat-atlas-s1",
+  "notion": "Triceps sural",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le triceps sural est formé par :",
+  "choix": [
+   "Le gastrocnémien (2 chefs) et le soléaire",
+   "Le tibial antérieur et les fibulaires",
+   "Les trois vastes",
+   "Le biceps fémoral et le semi-tendineux"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Les deux chefs du gastrocnémien et le soléaire se rejoignent dans le tendon calcanéen.",
+  "definitions": [],
+  "remediation": "Refais la mission 6 « Le triceps sural et le tendon calcanéen » dans l'atlas, puis réponds sans regarder : Quels muscles forment le triceps sural et sur quel os tirent-ils ?",
+  "atlas": "#voir=FMA45956,FMA45959,FMA22542,FMA51061,FMA24496&vue=dos&sys=skeletal&titre=Triceps%20sural%2C%20tendon%20calcan%C3%A9en%20et%20calcan%C3%A9us&m=Isole%20l%27ensemble%20puis%20fais-le%20tourner%20%3A%20quels%20muscles%20se%20terminent%20sur%20le%20tendon%20calcan%C3%A9en%2C%20et%20sur%20quel%20os%20%3F"
+ },
+ {
+  "id": "ANAT-S1-013",
+  "lecon": "anat-atlas-s1",
+  "notion": "Triceps sural",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel geste du sauveteur dépend le plus du triceps sural ?",
+  "choix": [
+   "Relever la tête",
+   "Ramener le bras",
+   "Le battement de jambes, pointe de pied tendue",
+   "Tourner le tronc"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Il produit la flexion plantaire, essentielle au battement et aux palmes.",
+  "definitions": [
+   [
+    "Flexion plantaire",
+    "tendre le pied, pointe vers le bas"
+   ]
+  ],
+  "remediation": "Refais la mission 6 « Le triceps sural et le tendon calcanéen » dans l'atlas, puis réponds sans regarder : Quels muscles forment le triceps sural et sur quel os tirent-ils ?",
+  "atlas": "#voir=FMA45956,FMA45959,FMA22542,FMA51061,FMA24496&vue=dos&sys=skeletal&titre=Triceps%20sural%2C%20tendon%20calcan%C3%A9en%20et%20calcan%C3%A9us&m=Isole%20l%27ensemble%20puis%20fais-le%20tourner%20%3A%20quels%20muscles%20se%20terminent%20sur%20le%20tendon%20calcan%C3%A9en%2C%20et%20sur%20quel%20os%20%3F"
+ },
+ {
+  "id": "ANAT-S1-014",
+  "lecon": "anat-atlas-s1",
+  "notion": "Tendon et ligament",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Un tendon relie :",
+  "choix": [
+   "Deux os entre eux",
+   "Un muscle à un os",
+   "Deux muscles entre eux",
+   "Un os à la peau"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le tendon transmet la force du muscle à l'os.",
+  "definitions": [],
+  "remediation": "Refais la mission 7 « Tendon ou ligament ? » dans l'atlas, puis réponds sans regarder : Lequel relie un muscle à un os ? Lequel relie des os entre eux ? À quoi sert chacun ?",
+  "atlas": "#voir=FMA51061,FMA44248&vue=profil&sys=skeletal,connective&titre=Tendon%20calcan%C3%A9en%20et%20long%20ligament%20plantaire&m=Zoome%20sur%20le%20pied.%20Lequel%20des%20deux%20relie%20un%20muscle%20%C3%A0%20un%20os%20%3F%20Lequel%20relie%20des%20os%20entre%20eux%20%3F"
+ },
+ {
+  "id": "ANAT-S1-015",
+  "lecon": "anat-atlas-s1",
+  "notion": "Tendon et ligament",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Un ligament relie :",
+  "choix": [
+   "Un muscle à un os",
+   "Deux muscles",
+   "Deux os",
+   "Un muscle à la peau"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le ligament stabilise l'articulation entre deux os.",
+  "definitions": [],
+  "remediation": "Refais la mission 7 « Tendon ou ligament ? » dans l'atlas, puis réponds sans regarder : Lequel relie un muscle à un os ? Lequel relie des os entre eux ? À quoi sert chacun ?",
+  "atlas": "#voir=FMA51061,FMA44248&vue=profil&sys=skeletal,connective&titre=Tendon%20calcan%C3%A9en%20et%20long%20ligament%20plantaire&m=Zoome%20sur%20le%20pied.%20Lequel%20des%20deux%20relie%20un%20muscle%20%C3%A0%20un%20os%20%3F%20Lequel%20relie%20des%20os%20entre%20eux%20%3F"
+ },
+ {
+  "id": "ANAT-S1-016",
+  "lecon": "anat-atlas-s1",
+  "notion": "Tendon et ligament",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Dans l'atlas, le long ligament plantaire relie :",
+  "choix": [
+   "Le triceps sural au calcanéus",
+   "Le tibia à la fibula",
+   "La patella au tibia",
+   "Le calcanéus aux autres os du pied"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Il relie le calcanéus au cuboïde et aux métatarsiens : il tient la voûte plantaire.",
+  "definitions": [
+   [
+    "Voûte plantaire",
+    "arche formée par les os du pied, sous la plante"
+   ]
+  ],
+  "remediation": "Refais la mission 7 « Tendon ou ligament ? » dans l'atlas, puis réponds sans regarder : Lequel relie un muscle à un os ? Lequel relie des os entre eux ? À quoi sert chacun ?",
+  "atlas": "#voir=FMA51061,FMA44248&vue=profil&sys=skeletal,connective&titre=Tendon%20calcan%C3%A9en%20et%20long%20ligament%20plantaire&m=Zoome%20sur%20le%20pied.%20Lequel%20des%20deux%20relie%20un%20muscle%20%C3%A0%20un%20os%20%3F%20Lequel%20relie%20des%20os%20entre%20eux%20%3F"
+ },
+ {
+  "id": "ANAT-S1-017",
+  "lecon": "anat-atlas-s1",
+  "notion": "Tendon et ligament",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Une entorse est une lésion :",
+  "choix": [
+   "D'un ligament",
+   "D'un tendon",
+   "D'un muscle",
+   "D'un os"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "L'entorse touche le ligament après un mouvement forcé ; la tendinopathie touche le tendon.",
+  "definitions": [
+   [
+    "Tendinopathie",
+    "douleur et lésion d'un tendon, souvent par surcharge répétée"
+   ]
+  ],
+  "remediation": "Refais la mission 7 « Tendon ou ligament ? » dans l'atlas, puis réponds sans regarder : Lequel relie un muscle à un os ? Lequel relie des os entre eux ? À quoi sert chacun ?",
+  "atlas": "#voir=FMA51061,FMA44248&vue=profil&sys=skeletal,connective&titre=Tendon%20calcan%C3%A9en%20et%20long%20ligament%20plantaire&m=Zoome%20sur%20le%20pied.%20Lequel%20des%20deux%20relie%20un%20muscle%20%C3%A0%20un%20os%20%3F%20Lequel%20relie%20des%20os%20entre%20eux%20%3F"
+ },
+ {
+  "id": "ANAT-S1-018",
+  "lecon": "anat-atlas-s1",
+  "notion": "Limites du modèle",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Tu cherches « ligament croisé » dans l'atlas et rien ne s'affiche. Pourquoi ?",
+  "choix": [
+   "Il faut l'écrire en anglais",
+   "Il est caché dans le système Muscles",
+   "Il est trop petit pour être affiché",
+   "Il n'existe pas dans le modèle BodyParts3D"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Le modèle n'a pas les ligaments du genou ni les ménisques : on les étudie sur une autre source.",
+  "definitions": [
+   [
+    "BodyParts3D",
+    "base de données japonaise de modèles 3D du corps, source de l'atlas"
+   ]
+  ],
+  "remediation": "Refais la mission 8 « Ce que l'atlas ne montre pas » dans l'atlas, puis réponds sans regarder : Que se passe-t-il quand tu cherches « ligament croisé », « ménisque » ou « grand droit de l'abdomen » ?",
+  "atlas": "#vue=face&m=Ouvre%20%C2%AB%20Chercher%20une%20structure%20%C2%BB%20et%20tape%20%3A%20ligament%20crois%C3%A9%2C%20m%C3%A9nisque%2C%20grand%20droit%20de%20l%27abdomen.%20Que%20constates-tu%20%3F"
+ },
+ {
+  "id": "ANAT-S1-019",
+  "lecon": "anat-atlas-s1",
+  "notion": "Limites du modèle",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le modèle de l'atlas est celui :",
+  "choix": [
+   "D'un homme adulte, qui ne représente pas tous les corps",
+   "D'une femme adulte",
+   "D'un enfant",
+   "D'une moyenne de 100 personnes"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Un seul modèle, masculin et adulte : les proportions varient d'une personne à l'autre.",
+  "definitions": [],
+  "remediation": "Refais la mission 8 « Ce que l'atlas ne montre pas » dans l'atlas, puis réponds sans regarder : Que se passe-t-il quand tu cherches « ligament croisé », « ménisque » ou « grand droit de l'abdomen » ?",
+  "atlas": "#vue=face&m=Ouvre%20%C2%AB%20Chercher%20une%20structure%20%C2%BB%20et%20tape%20%3A%20ligament%20crois%C3%A9%2C%20m%C3%A9nisque%2C%20grand%20droit%20de%20l%27abdomen.%20Que%20constates-tu%20%3F"
+ },
+ {
+  "id": "ANAT-S1-020",
+  "lecon": "anat-atlas-s1",
+  "notion": "Sécurité de l'espace de pratique",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pendant la séance au bord du bassin, tu consultes l'atlas sur ton téléphone. Que fais-tu ?",
+  "choix": [
+   "Je m'assois au bord, pieds dans l'eau",
+   "Je marche en lisant",
+   "Je reste en zone sèche, loin du bord, et je range le téléphone avant tout exercice",
+   "Je le pose sur la plage mouillée"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Un écran capte l'attention : on se tient loin du bord, sur une zone sèche, et on range le téléphone avant de bouger.",
+  "definitions": [],
+  "remediation": "Relis la consigne de sécurité donnée en début de séance et redis-la à ton binôme."
+ }
+]

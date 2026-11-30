@@ -535,3 +535,22 @@ html[data-dys="oui"] .syn-ret{background:#14294F}
 .sch-bul em{font-style:normal;font-size:.72rem;color:var(--text-muted);text-align:right}.sch-bul .pied em{color:rgba(255,255,255,.75)}
 .sch-bul button{cursor:pointer;min-height:40px}
 .sch-bul button.on{background:rgba(45,196,178,.18);box-shadow:inset 4px 0 0 var(--accent-teal);font-weight:700}
+/* Lien vers l'atlas 3D (v0.12) */
+.atlas-lien{text-decoration:none;color:var(--text);border-left:4px solid var(--accent-teal)}
+/* Cours d'anatomie avec l'atlas 3D (v1.0) */
+.voir-atlas{display:inline-block;margin-top:8px;font-weight:700;color:var(--teal-ink);text-decoration:none}
+.anat .pills a.pill{text-decoration:none}
+.missions{display:flex;flex-direction:column;gap:12px}
+.mission{padding:14px 16px;border:1.5px solid var(--border);border-left:4px solid var(--accent-teal);border-radius:14px;background:var(--bg-elevated);display:flex;flex-direction:column;gap:8px}
+.mission.st-limite{border-left-color:var(--accent-warm)}.mission.st-modele,.mission.st-regroupement{border-left-color:var(--accent-light)}
+.mission header{display:flex;gap:10px;align-items:flex-start}
+.mission .mn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700}
+.mission h3{margin:0;font-size:1rem}
+.mission small{color:var(--text-muted)}.mission small i{font-style:normal;font-weight:700;color:var(--teal-ink)}
+.mission.st-limite small i{color:var(--warn)}
+.mission p{margin:0}
+.mission .mstr{font-size:.85rem;color:var(--text-muted)}
+.mission details summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.mission details p{padding:10px 12px;border-radius:10px;background:var(--ok-bg)}
+.mission .btn{align-self:flex-start;text-decoration:none}
+a.lesson{text-decoration:none;color:inherit}

@@ -1,5 +1,15 @@
 // Moteur 3D : rendu voxel pixelisé, caméra orthographique isométrique, rendu à la demande, libération des ressources.
-// Three.js est chargé en global (vendor/three.min.js) pour fonctionner hors ligne.
+// Three.js (vendor/three.min.js, 590 Ko) n'est chargé qu'à la première scène 3D : l'accueil reste léger.
+// Le fichier est préchargé par le service worker, donc disponible hors ligne.
+let chargement = null;
+export function chargerThree() {
+  if (window.THREE) return Promise.resolve();
+  return chargement || (chargement = new Promise(ok => {
+    const sc = document.createElement('script'); sc.src = 'vendor/three.min.js';
+    sc.onload = ok; sc.onerror = () => { chargement = null; ok(); }; // en cas d'échec : alternative en liste
+    document.head.appendChild(sc);
+  }));
+}
 export function webglDispo() {
   try { const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; }
 }

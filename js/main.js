@@ -1,12 +1,10 @@
 // Application SSA : navigation, écrans, sessions. Contenus dans data/, moteur dans pedagogy/, rendus dans questions/ et 3d/.
-import { getModules, getFichier, toutesQuestions, getSyntheses } from './core/data.js';
-import { monterSchemas } from './ui/schemas.js';
+import { getModules, getFichier, toutesQuestions, getSyntheses, getCoursAnatomie } from './core/data.js';
 import { plonger } from './ui/plongee.js';
 import { store } from './core/store.js';
 import { tirageLecon, tirageExamen, bilan, statut, STATUTS, melange, estJuste } from './pedagogy/engine.js';
 import { renderTexte, esc, defsHTML } from './questions/qcm.js';
-import { renderReperage } from './questions/reperage3d.js';
-import { renderOutilCarburant } from './questions/outil-carburant.js';
+import { renderReperage, chargerThree } from './questions/reperage3d.js';
 import { voxelSVG, ICO } from './ui/icons.js';
 import { suivi, suivreTemps } from './core/suivi.js';
 
@@ -35,6 +33,8 @@ async function router() {
   if (session && session.timer) clearInterval(session.timer);
   session = null;
   const r = (location.hash || '#accueil').slice(1);
+  const ma = r.match(/^anatomie\/(s\d)$/);
+  if (ma) { nav('modules'); app.dataset.terr = (suivi.identite() || {}).groupe || ''; app.classList.remove('en-activite'); await ecranAnatomie(ma[1]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const mg = r.match(/^groupe-(\w+)(?:\/(\d{4}-\d{2}-\d{2}))?$/);
   app.dataset.terr = mg ? mg[1] : '';
   if (mg && M.parcours && M.parcours[mg[1]]) { nav('accueil'); app.classList.remove('en-activite'); await (mg[2] ? ecranSeance(mg[1], mg[2]) : ecranGroupe(mg[1])); main.scrollTop = 0; window.scrollTo(0, 0); return; }
@@ -68,13 +68,16 @@ async function ecranAccueil() {
     <div class="grp-btns">${grp.map(([g, p]) => `<button type="button" class="grp ${moi === g ? 'moi' : ''}" data-g="${g}"><b>${g}</b><small>${esc(p.lieu)}</small>${moi === g ? '<i>moi</i>' : ''}</button>`).join('')}</div>
     ${der ? `<button type="button" class="reprendre" data-lecon="${der.lecon}"><span><small>Dernière activité</small><b>${esc(der.titre)}</b></span><span>${Math.round(100 * der.pts / der.total)} % ›</span></button>` : ''}
     <button type="button" class="ligne-exam" data-a="examen"><span><small>Entraînement à l'épreuve</small><b>Examen blanc chronométré</b></span><span>›</span></button>
+    <a class="ligne-exam atlas-lien" href="atlas/index.html" target="_blank" rel="noopener" data-atlas><span><small>Anatomie · os, muscles, tendons</small><b>Atlas anatomique 3D</b></span><span>›</span></a>
     <div class="links"><a href="#modules">‹ Toutes les leçons</a><a href="#progression">Ma progression ›</a></div>
     <p class="version">Version ${esc(M.version)}</p>
   </div>`;
   const logo = main.querySelector('.logo'); logo.addEventListener('error', () => logo.remove());
   main.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => plongerVers(b.dataset.g)));
   main.querySelector('[data-a=examen]').addEventListener('click', lancerExamen);
-  const rep = main.querySelector('.reprendre'); if (rep) rep.addEventListener('click', () => lancerLecon(rep.dataset.lecon));
+  // « Reprendre » : l'examen blanc et la révision ciblée ne sont pas des leçons du catalogue
+  const rep = main.querySelector('.reprendre');
+  if (rep) rep.addEventListener('click', () => rep.dataset.lecon === 'examen-blanc' ? lancerExamen() : M.lecons[rep.dataset.lecon] ? lancerLecon(rep.dataset.lecon) : aller('progression'));
 }
 
 // ---------- Territoire : où on en est, puis un dossier par date d'intervention (un seul groupe affiché) ----------
@@ -121,6 +124,7 @@ async function ecranSeance(g, d) {
     <div class="seance-tete"><span class="sic">${voxelSVG(ICONE_BLOC(s.bloc))}</span>
       <div><small>${esc(s.bloc)}${bloc.nom ? ' · ' + esc(bloc.nom) : ''}</small><h1>${esc(s.titre)}</h1><p>${dateFR(s.date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${ETAT[s.etat]}</p></div></div>
     ${(s.vu || []).length ? `<div class="bloc-s"><span class="eyebrow">${s.etat === 'fait' ? "Ce qu'on a vu" : 'Ce que tu vas voir'}</span><ul class="vu">${s.vu.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>` : ''}
+    ${s.anatomie ? `<div class="bloc-s"><span class="eyebrow">Anatomie · atlas 3D</span><a class="ligne-exam atlas-lien" href="#anatomie/${s.anatomie}"><span><small>Les missions de la séance, à faire dans l'atlas</small><b>Le cours d'anatomie avec l'atlas 3D</b></span><span>›</span></a></div>` : ''}
     ${syn ? syntheseHTML(syn) : ''}
     <div class="bloc-s"><span class="eyebrow">À faire dans l'app</span>
       ${(s.lecons || []).length ? `<div class="lecons">${s.lecons.map(act).join('')}</div>` : `<p class="small">Pas d'activité dans l'application pour cette séance.</p>`}</div>
@@ -129,7 +133,9 @@ async function ecranSeance(g, d) {
   main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => lancerLecon(b.dataset.l, ici)));
   main.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => lancerOutil(b.dataset.o, ici)));
   if (syn) {
-    // Synthèse ouverte : schémas montés, temps de lecture envoyé au formateur en quittant l'écran
+    // Synthèse ouverte : schémas montés (code chargé à la demande), temps de lecture envoyé au formateur en quittant l'écran
+    const ecran = main.firstElementChild, { monterSchemas } = await import('./ui/schemas.js');
+    if (main.firstElementChild !== ecran) return; // l'élève a déjà changé d'écran pendant le chargement
     const fin = monterSchemas(main, reduire());
     lecture = { lecon: `synthese-${g}-${d}`, titre: 'Synthèse · ' + s.titre, debut: Date.now() };
     nettoyer = () => { fin(); finLecture(); };
@@ -151,7 +157,7 @@ function syntheseHTML(y) {
   // Un tableau devient une liste de fiches : la 1re colonne en titre, les autres avec leur intitulé (lisible sur téléphone)
   const tableau = ([tete, ...lignes]) => `<div class="syn-tb">${lignes.map(l => `<div><b>${esc(l[0])}</b>${l.slice(1).map((c, i) => c ? `<p><i>${esc(tete[i + 1])}</i>${esc(c)}</p>` : '').join('')}</div>`).join('')}</div>`;
   // Chaque partie se replie : la première est ouverte, les autres s'ouvrent d'un toucher
-  const theorie = (y.t || []).map((b, i) => `<details ${i ? '' : 'open'}><summary><h3>${esc(b.h)}</h3></summary>${b.x ? `<p>${esc(b.x)}</p>` : ''}${b.l ? `<ul>${b.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.tb ? tableau(b.tb) : ''}</details>`).join('');
+  const theorie = (y.t || []).map((b, i) => `<details ${i ? '' : 'open'}><summary><h3>${esc(b.h)}</h3></summary>${b.x ? `<p>${esc(b.x)}</p>` : ''}${b.l ? `<ul>${b.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.tb ? tableau(b.tb) : ''}${b.c ? `<a class="voir-atlas" href="#anatomie/${b.c}">Voir dans l'atlas 3D : séance ${b.c.slice(1)} du cours d'anatomie ›</a>` : ''}</details>`).join('');
   return `<div class="bloc-s syn"><span class="eyebrow">La synthèse du cours${fa ? ' · facile à lire' : ''}</span>
     ${y.r ? `<div class="syn-ret"><b>Ce qu'il faut retenir</b><ul>${y.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <div class="syn-ess"><b>L'essentiel</b><p>${esc(fa ? y.fe : y.e)}</p></div>
@@ -160,6 +166,43 @@ function syntheseHTML(y) {
     ${theorie ? `<div class="syn-th"><b>Pour comprendre</b><small>La partie théorique du module · touche un titre pour l'ouvrir</small>${theorie}</div>` : ''}
     <div class="syn-voc"><b>Le vocabulaire du jour</b><dl>${y.v.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>
   </div>`;
+}
+
+// ---------- Cours d'anatomie fonctionnelle : une séance construite autour de l'atlas 3D ----------
+// Chaque mission ouvre l'atlas sur la bonne structure (lien direct), la réponse est repliée.
+async function ecranAnatomie(id) {
+  let C; try { C = await getCoursAnatomie(); } catch (e) { main.innerHTML = '<div class="scr"><p>Cours indisponible hors ligne pour l\'instant. Reconnecte-toi puis réessaie.</p></div>'; return; }
+  const s = C.seances.find(x => x.id === id); if (!s) return aller('modules');
+  const g = (suivi.identite() || {}).groupe, lecon = 'anat-atlas-' + id, best = store.meilleur(lecon);
+  const atlas = f => `atlas/index.html${f || ''}`;
+  const n = C.seances.indexOf(s) + 1;
+  main.innerHTML = `<div class="scr anat">
+    <div class="topbar"><a class="round" href="#modules" aria-label="Retour aux modules">‹</a><span class="eyebrow">${esc(C.bloc)} · Anatomie fonctionnelle</span><span></span></div>
+    <div class="seance-tete"><span class="sic">${voxelSVG('cube3d')}</span><div><small>Séance ${n} sur ${C.seances.length} · ${s.duree} min · avec l'atlas 3D</small><h1>${esc(s.titre)}</h1></div></div>
+    <div class="pills">${C.seances.map((x, i) => `<a class="pill ${x.id === id ? 'on' : ''}" href="#anatomie/${x.id}">Séance ${i + 1}</a>`).join('')}</div>
+    <div class="syn-ret"><b>Ce qu'il faut retenir</b><ul>${s.retenir.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="bloc-s"><span class="eyebrow">Objectifs</span><ul class="vu">${s.objectifs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    ${s.entree && s.entree[g] ? `<div class="syn-ess"><b>Pour commencer</b><p>${esc(s.entree[g])}</p></div>` : ''}
+    <a class="ligne-exam atlas-lien" href="${atlas()}" target="_blank" rel="noopener" data-atlas><span><small>Ouvre-le à côté et garde cette page pour les consignes</small><b>Ouvrir l'atlas anatomique 3D</b></span><span>›</span></a>
+    <span class="eyebrow">Les missions</span>
+    <div class="missions">${s.missions.map(mi => `<article class="mission st-${esc(mi.statut)}">
+      <header><span class="mn">${mi.n}</span><div><h3>${esc(mi.titre)}</h3><small>${mi.duree} min · <i>${esc(mi.statut_libelle)}</i></small></div></header>
+      ${mi.structures.length ? `<p class="mstr">${mi.structures.map(esc).join(' · ')}</p>` : ''}
+      ${mi.sur_toi ? `<p><b>Sur toi :</b> ${esc(mi.sur_toi)}</p>` : ''}
+      <p><b>La question :</b> ${esc(mi.question)}</p>
+      <details><summary>Voir la réponse</summary><p>${esc(mi.reponse)}</p></details>
+      <a class="btn pri" href="${esc(atlas(mi.lien))}" target="_blank" rel="noopener" data-atlas>Ouvrir dans l'atlas</a>
+    </article>`).join('')}</div>
+    <div class="bloc-s"><span class="eyebrow">Pour finir</span><div class="syn-pts"><ul>${s.fin.map(f => `<li><b>${esc(f.titre)}</b> (${f.duree} min) : ${esc(f.texte)}</li>`).join('')}</ul></div></div>
+    <button type="button" class="lesson" data-l="${lecon}"><div class="grow"><h3>Le questionnaire de la séance</h3><p>Questions sur les missions · chaque erreur renvoie vers l'atlas</p>
+      ${best !== null ? `<div class="bar"><i style="width:${best}%"></i></div><p class="small">Meilleur score : ${best} % · ${STATUTS[statut(best)].lib}</p>` : '<p class="small">Pas encore fait</p>'}</div><span class="go">›</span></button>
+    <div class="syn-ess"><b>Le travail à faire</b><p>${esc(s.travail)}</p></div>
+    <div class="syn-voc"><b>Le vocabulaire</b><dl>${C.vocabulaire.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>
+    <p class="note">${esc(C.statuts ? 'Repères : ' + Object.values(C.statuts).join(' · ') + '.' : '')} L'atlas représente un homme adulte de référence ; certaines structures n'y figurent pas.</p>
+  </div>`;
+  main.querySelector('[data-l]').addEventListener('click', () => lancerLecon(lecon, 'anatomie/' + id));
+  lecture = { lecon: 'anatomie-' + id, titre: 'Anatomie · ' + s.titre, debut: Date.now() };
+  nettoyer = finLecture;
 }
 
 // ---------- Modules (leçons d'un thème) ----------
@@ -176,6 +219,7 @@ async function ecranModules() {
       const l = M.lecons[id];
       if (l.verrou) return `<div class="lesson locked"><div><h3>${esc(l.titre)}</h3><p>Se débloque après la séance</p></div><span aria-label="verrouillé">🔒</span></div>`;
       if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
+      if (l.format === 'cours') return `<a class="lesson" href="#anatomie/${l.cours}"><div class="grow"><h3><span class="b3d">ATLAS 3D</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Cours et missions dans l\'atlas')}</p></div><span class="go">›</span></a>`;
       const best = store.meilleur(id), n = nbQ(id);
       const info = `${l.format === '3d' ? 'Scène 3D' : n + ' questions'}${l.desc && l.format !== '3d' ? ' · ' + esc(l.desc) : ''}`;
       if (l.recent) return `<button type="button" class="lesson recent" data-l="${id}"><div><span class="tag">RÉCENT</span><h3>${esc(l.titre)}</h3><p>${info} · ${diff(l.difficulte)}</p>${best !== null ? `<p>Meilleur score : ${best} %</p>` : ''}</div><span class="go">›</span><span class="blob"></span></button>`;
@@ -188,8 +232,10 @@ async function ecranModules() {
 }
 
 // ---------- Sessions ----------
-function lancerOutil(id, retour = 'modules') {
-  // Outil interactif hors questionnaire : pas de score, on note seulement l'ouverture pour le suivi
+async function lancerOutil(id, retour = 'modules') {
+  // Outil interactif hors questionnaire : pas de score, on note seulement l'ouverture pour le suivi.
+  // Son code n'est chargé qu'à la première ouverture (accueil plus léger).
+  const { renderOutilCarburant } = await import('./questions/outil-carburant.js');
   if (nettoyer) { nettoyer(); nettoyer = null; }
   nav(''); app.classList.add('en-activite');
   suivi.noter('outil', { outil: M.lecons[id].outil, titre: M.lecons[id].titre });
@@ -218,10 +264,11 @@ function enTete(s) {
 }
 const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
-function afficherQuestion() {
+async function afficherQuestion() {
   if (nettoyer) { nettoyer(); nettoyer = null; }
   const s = session, q = s.questions[s.i];
   if (q.format === 'reperage_3d') {
+    if (!window.THREE) { main.innerHTML = '<div class="act"><p class="small" style="padding:24px">Chargement de la scène 3D…</p></div>'; await chargerThree(); if (session !== s) return; }
     main.innerHTML = `<div class="act act-3d">${enTete(s)}<div class="stage"></div><div class="sheet"></div></div>`;
     nettoyer = renderReperage(q, main.querySelector('.stage'), main.querySelector('.sheet'), { reduire: reduire(), onFin: r => { s.resultats.push(r); suivante(); } });
   } else {
@@ -276,10 +323,10 @@ function finLecon() {
   const rates = s.resultats.filter(r => r.q.format !== 'reperage_3d' && !(r.ok && r.essai === 1));
   const hasard = s.resultats.filter(r => r.ok && r.cert === 2).length;
   const r3d = s.resultats.find(r => r.q.format === 'reperage_3d');
-  const facettes = Array.from({ length: 9 }, (_, i) => `<rect x="${8 + (i % 3) * 16}" y="${40 - Math.floor(i / 3) * 16}" width="16" height="16" fill="${i < Math.round(pct / 100 * 9) ? (i % 4 === 3 ? '#4F86C9' : '#C9A84C') : '#1E2A45'}"/>`).join('');
+  const facettes = Array.from({ length: 9 }, (_, i) => `<rect x="${8 + (i % 3) * 16}" y="${40 - Math.floor(i / 3) * 16}" width="16" height="16" fill="${i < Math.round(pct / 100 * 9) ? (i % 4 === 3 ? '#E8941A' : '#2DC4B2') : '#1B57D4'}"/>`).join('');
   main.innerHTML = `<div class="scr">
     <div class="topbar"><span class="eyebrow">Correction · ${esc(s.titre)}</span></div>
-    <div class="res"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="10" fill="#151F36"/>${facettes}</svg>
+    <div class="res"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="10" fill="#040F26"/>${facettes}</svg>
       <div><b>${r3d && s.questions.length === 1 ? `${r3d.total} / ${r3d.total} trouvées` : `${fmtPts(b.pts)} / ${b.total}`}</b>
       <span>${pct} % · ${STATUTS[statut(pct)].lib}${r3d ? ` · ${r3d.erreurs} erreur${r3d.erreurs > 1 ? 's' : ''}` : ''}${hasard ? ` · ${hasard} bonne${hasard > 1 ? 's' : ''} réponse${hasard > 1 ? 's' : ''} au hasard` : ''}</span></div></div>
     <p class="lbl">Par notion</p>
@@ -287,7 +334,7 @@ function finLecon() {
       ${(n.statut === 'P' || n.statut === 'N') && n.remediation ? `<details><summary>Comment progresser</summary><p>${esc(n.remediation)}</p></details>` : ''}</div>`).join('')}</div>
     ${r3d ? `<div class="expl-card">${r3d.detail.map(d => `<p><b>${d.indice ? '◐' : '✓'} ${esc(d.label)}</b>${d.indice ? ' (avec indice)' : ''} : ${esc(d.pourquoi)}</p>`).join('')}${r3d.extra}</div>` : ''}
     ${rates.length ? `<p class="lbl">À revoir (${rates.length})</p><div class="revoir">${rates.map(r => `<details class="expl-card"><summary>${esc(r.q.enonce)}</summary>
-      <p class="bonne">Réponse : ${r.q.reponse.map(i => esc(r.q.choix[i])).join(' · ')}</p>${r.q.explication ? `<p>${esc(r.q.explication)}</p>` : ''}${defsHTML(r.q.definitions)}</details>`).join('')}</div>` : ''}
+      <p class="bonne">Réponse : ${r.q.reponse.map(i => esc(r.q.choix[i])).join(' · ')}</p>${r.q.explication ? `<p>${esc(r.q.explication)}</p>` : ''}${defsHTML(r.q.definitions)}${r.q.atlas ? `<a class="voir-atlas" href="atlas/index.html${esc(r.q.atlas)}" target="_blank" rel="noopener" data-atlas>Revoir dans l'atlas 3D ›</a>` : ''}</details>`).join('')}</div>` : ''}
     <div class="cta">${rates.length ? '<button type="button" class="btn sec" data-a="refaire">Refaire les questions manquées</button>' : ''}
       <button type="button" class="btn gold" data-a="retour">Continuer</button></div></div>`;
   const ref = main.querySelector('[data-a=refaire]');
@@ -356,7 +403,7 @@ function ecranBienvenue(fin) {
       <label for="i-groupe">Ton groupe</label><select id="i-groupe" name="groupe" required><option value="">Choisir</option>${S.groupes.map(([v, l]) => `<option value="${v}" ${id.groupe === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <div class="info">
         <b>Ce que l'application transmet à ton formateur</b>
-        <p>Ton prénom, ton nom, ton mail et ton groupe ; pour chaque activité : la date, le temps passé, tes réponses et tes scores par notion ; les synthèses de cours que tu ouvres et le temps passé à les lire.</p>
+        <p>Ton prénom, ton nom, ton mail et ton groupe ; pour chaque activité : la date, le temps passé, tes réponses et tes scores par notion ; les synthèses et cours que tu ouvres (dont l'atlas 3D) et le temps passé à les lire.</p>
         <p><b>Pourquoi :</b> suivre ta progression et adapter les séances. <b>Qui les voit :</b> ton formateur et l'équipe pédagogique de ${esc(S.responsable)}. <b>Combien de temps :</b> ${esc(S.conservation)}.</p>
         <p>Tu peux demander à consulter, corriger ou supprimer tes données ${S.contact ? `en écrivant à <b>${esc(S.contact)}</b>` : 'auprès de ton formateur'}.</p>
       </div>
@@ -412,22 +459,25 @@ async function ecranReglages() {
   suivi.init(M.suivi, M.version);
   const lancer = () => { suivreTemps(); router(); };
   window.addEventListener('hashchange', () => { if (suivi.identite()) router(); });
+  // Ouverture de l'atlas 3D : notée dans le suivi du formateur (colonne des fiches de cours ouvertes)
+  document.addEventListener('click', e => { if (e.target.closest('[data-atlas]')) suivi.noter('cours', { lecon: 'atlas-3d', titre: 'Atlas anatomique 3D', mode: 'atlas', secondes: 0 }); });
   // Un clic sur l'onglet déjà actif (ex. depuis une correction) recharge quand même l'écran
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); router(); } });
   if (suivi.identite()) { suivi.noter('ouverture', {}); lancer(); } else ecranBienvenue(lancer);
-  if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai')) {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !location.hostname.endsWith('claude.ai')) {
+    // Nouvelle version activée : le service worker prévient la page. Hors activité, on recharge tout de suite ;
+    // pendant une leçon ou un examen, on propose de recharger pour ne rien perdre.
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (!e.data || e.data.type !== 'maj') return;
+      if (e.ports[0]) e.ports[0].postMessage('ok');
+      if (!app.classList.contains('en-activite')) return location.reload();
+      if (document.querySelector('.maj')) return;
+      const b = document.createElement('div'); b.className = 'maj'; b.setAttribute('role', 'status');
+      b.innerHTML = '<span>Nouvelle version disponible</span><button type="button" class="btn gold">Mettre à jour</button>';
+      b.querySelector('button').addEventListener('click', () => location.reload());
+      document.body.appendChild(b);
+    });
     navigator.serviceWorker.register('sw.js').then(reg => {
-      // Nouvelle version installée : on propose de recharger (pas pendant une activité en cours)
-      const deja = !!navigator.serviceWorker.controller;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!deja || document.querySelector('.maj')) return;
-        // Hors activité en cours, on recharge tout de suite sur la nouvelle version
-        if (!app.classList.contains('en-activite')) return;  // le service worker recharge déjà la page
-        const b = document.createElement('div'); b.className = 'maj'; b.setAttribute('role', 'status');
-        b.innerHTML = '<span>Nouvelle version disponible</span><button type="button" class="btn gold">Mettre à jour</button>';
-        b.querySelector('button').addEventListener('click', () => location.reload());
-        document.body.appendChild(b);
-      });
       reg.update().catch(() => {});
       setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
     }).catch(() => {});

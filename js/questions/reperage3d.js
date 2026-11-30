@@ -1,5 +1,6 @@
 // Format « reperage_3d » : trouver les éléments à risque dans une scène. Alternative accessible : liste des éléments.
-import { creerMonde, webglDispo } from '../3d/engine.js';
+import { creerMonde, webglDispo, chargerThree } from '../3d/engine.js';
+export { chargerThree };
 import { SCENES } from '../3d/scenes/bassin.js';
 import { esc, defsHTML } from './qcm.js';
 

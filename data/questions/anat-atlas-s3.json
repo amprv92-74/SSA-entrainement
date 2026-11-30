@@ -1,0 +1,340 @@
+[
+ {
+  "id": "ANAT-S3-001",
+  "lecon": "anat-atlas-s3",
+  "notion": "Coiffe des rotateurs",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Combien de muscles forment la coiffe des rotateurs ?",
+  "choix": [
+   "2",
+   "3",
+   "4",
+   "6"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Supra-épineux, infra-épineux, petit rond, subscapulaire.",
+  "definitions": [
+   [
+    "Coiffe des rotateurs",
+    "4 muscles qui centrent la tête de l'humérus"
+   ]
+  ],
+  "remediation": "Refais la mission 1 « La coiffe des rotateurs » dans l'atlas, puis réponds sans regarder : Quels sont les 4 muscles de la coiffe des rotateurs ? Lequel est sur la face avant de la scapula ?",
+  "atlas": "#voir=FMA9629,FMA32546,FMA32550,FMA13413,FMA13394,FMA13303&vue=dos&sys=skeletal&titre=Coiffe%20des%20rotateurs%2C%20scapula%20et%20hum%C3%A9rus&m=Retrouve%20les%204%20muscles%20de%20la%20coiffe.%20Lequel%20est%20cach%C3%A9%20sur%20la%20face%20avant%20de%20la%20scapula%20%3F"
+ },
+ {
+  "id": "ANAT-S3-002",
+  "lecon": "anat-atlas-s3",
+  "notion": "Coiffe des rotateurs",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel muscle de la coiffe se trouve sur la face avant de la scapula ?",
+  "choix": [
+   "Le subscapulaire",
+   "L'infra-épineux",
+   "Le supra-épineux",
+   "Le petit rond"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Le subscapulaire est collé contre les côtes.",
+  "definitions": [
+   [
+    "Scapula",
+    "nom officiel de l'omoplate"
+   ]
+  ],
+  "remediation": "Refais la mission 1 « La coiffe des rotateurs » dans l'atlas, puis réponds sans regarder : Quels sont les 4 muscles de la coiffe des rotateurs ? Lequel est sur la face avant de la scapula ?",
+  "atlas": "#voir=FMA9629,FMA32546,FMA32550,FMA13413,FMA13394,FMA13303&vue=dos&sys=skeletal&titre=Coiffe%20des%20rotateurs%2C%20scapula%20et%20hum%C3%A9rus&m=Retrouve%20les%204%20muscles%20de%20la%20coiffe.%20Lequel%20est%20cach%C3%A9%20sur%20la%20face%20avant%20de%20la%20scapula%20%3F"
+ },
+ {
+  "id": "ANAT-S3-003",
+  "lecon": "anat-atlas-s3",
+  "notion": "Coiffe des rotateurs",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le rôle de la coiffe des rotateurs est de :",
+  "choix": [
+   "Lever la jambe",
+   "Tendre le pied",
+   "Respirer",
+   "Centrer la tête de l'humérus contre la scapula"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Elle stabilise l'épaule pendant les milliers de mouvements de bras du nageur.",
+  "definitions": [],
+  "remediation": "Refais la mission 1 « La coiffe des rotateurs » dans l'atlas, puis réponds sans regarder : Quels sont les 4 muscles de la coiffe des rotateurs ? Lequel est sur la face avant de la scapula ?",
+  "atlas": "#voir=FMA9629,FMA32546,FMA32550,FMA13413,FMA13394,FMA13303&vue=dos&sys=skeletal&titre=Coiffe%20des%20rotateurs%2C%20scapula%20et%20hum%C3%A9rus&m=Retrouve%20les%204%20muscles%20de%20la%20coiffe.%20Lequel%20est%20cach%C3%A9%20sur%20la%20face%20avant%20de%20la%20scapula%20%3F"
+ },
+ {
+  "id": "ANAT-S3-004",
+  "lecon": "anat-atlas-s3",
+  "notion": "Scapula",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quel muscle plaque la scapula contre les côtes ?",
+  "choix": [
+   "Le trapèze descendant",
+   "Le dentelé antérieur",
+   "Le grand rhomboïde",
+   "Le deltoïde"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le dentelé antérieur, sur le côté du thorax.",
+  "definitions": [],
+  "remediation": "Refais la mission 2 « Les muscles qui placent la scapula » dans l'atlas, puis réponds sans regarder : Quel muscle plaque la scapula contre les côtes ?",
+  "atlas": "#voir=FMA32555,FMA32556,FMA32557,FMA13379,FMA13380,FMA13397&vue=34&sys=skeletal&titre=Trap%C3%A8ze%2C%20rhombo%C3%AFdes%20et%20dentel%C3%A9%20ant%C3%A9rieur&m=Lequel%20de%20ces%20muscles%20plaque%20la%20scapula%20contre%20les%20c%C3%B4tes%2C%20sur%20le%20c%C3%B4t%C3%A9%20du%20thorax%20%3F"
+ },
+ {
+  "id": "ANAT-S3-005",
+  "lecon": "anat-atlas-s3",
+  "notion": "Scapula",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Les rhomboïdes :",
+  "choix": [
+   "Écartent la scapula de la colonne",
+   "Abaissent la tête",
+   "Rapprochent la scapula de la colonne",
+   "Fléchissent le coude"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Avec la partie transverse du trapèze, ils ramènent la scapula vers la colonne.",
+  "definitions": [],
+  "remediation": "Refais la mission 2 « Les muscles qui placent la scapula » dans l'atlas, puis réponds sans regarder : Quel muscle plaque la scapula contre les côtes ?",
+  "atlas": "#voir=FMA32555,FMA32556,FMA32557,FMA13379,FMA13380,FMA13397&vue=34&sys=skeletal&titre=Trap%C3%A8ze%2C%20rhombo%C3%AFdes%20et%20dentel%C3%A9%20ant%C3%A9rieur&m=Lequel%20de%20ces%20muscles%20plaque%20la%20scapula%20contre%20les%20c%C3%B4tes%2C%20sur%20le%20c%C3%B4t%C3%A9%20du%20thorax%20%3F"
+ },
+ {
+  "id": "ANAT-S3-006",
+  "lecon": "anat-atlas-s3",
+  "notion": "Nuque",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Nager sur le ventre en gardant la tête hors de l'eau sollicite surtout :",
+  "choix": [
+   "Les muscles de l'arrière du cou",
+   "Le diaphragme",
+   "Les abdominaux",
+   "Les fibulaires"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Splénius de la tête, semi-épineux de la tête et trapèze descendant tiennent la tête relevée.",
+  "definitions": [],
+  "remediation": "Refais la mission 3 « La nuque : tête hors de l'eau » dans l'atlas, puis réponds sans regarder : Quels muscles travaillent quand on garde la tête hors de l'eau en nageant sur le ventre ?",
+  "atlas": "#voir=FMA13407,FMA22653,FMA22830,FMA32557,FMA9915&vue=profil&sys=skeletal&titre=Muscles%20du%20cou%20et%20vert%C3%A8bres%20cervicales&m=Lesquels%20de%20ces%20muscles%2C%20%C3%A0%20l%27arri%C3%A8re%20du%20cou%2C%20tiennent%20la%20t%C3%AAte%20relev%C3%A9e%20quand%20on%20nage%20sur%20le%20ventre%20%3F"
+ },
+ {
+  "id": "ANAT-S3-007",
+  "lecon": "anat-atlas-s3",
+  "notion": "Nuque",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le sterno-cléido-mastoïdien :",
+  "choix": [
+   "Relève l'épaule",
+   "Étend la colonne lombale",
+   "Plaque la scapula",
+   "Tourne et fléchit la tête"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Il ressort sur le côté du cou quand on tourne la tête.",
+  "definitions": [],
+  "remediation": "Refais la mission 3 « La nuque : tête hors de l'eau » dans l'atlas, puis réponds sans regarder : Quels muscles travaillent quand on garde la tête hors de l'eau en nageant sur le ventre ?",
+  "atlas": "#voir=FMA13407,FMA22653,FMA22830,FMA32557,FMA9915&vue=profil&sys=skeletal&titre=Muscles%20du%20cou%20et%20vert%C3%A8bres%20cervicales&m=Lesquels%20de%20ces%20muscles%2C%20%C3%A0%20l%27arri%C3%A8re%20du%20cou%2C%20tiennent%20la%20t%C3%AAte%20relev%C3%A9e%20quand%20on%20nage%20sur%20le%20ventre%20%3F"
+ },
+ {
+  "id": "ANAT-S3-008",
+  "lecon": "anat-atlas-s3",
+  "notion": "Bas du dos",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Sur quelles vertèbres s'attache le grand psoas ?",
+  "choix": [
+   "Cervicales",
+   "Thoraciques hautes",
+   "Lombales (et la 12e thoracique)",
+   "Sacrum uniquement"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Il relie les lombales au fémur.",
+  "definitions": [],
+  "remediation": "Refais la mission 4 « Le bas du dos » dans l'atlas, puis réponds sans regarder : Sur quelles vertèbres s'attache le grand psoas ? Quels muscles du bas du dos manquent dans l'atlas ?",
+  "atlas": "#voir=FMA9921,FMA13894,FMA18060,FMA22702&vue=profil&sys=skeletal&titre=Vert%C3%A8bres%20lombales%2C%20disques%2C%20grand%20psoas%2C%20ilio-costal%20des%20lombes&m=Sur%20quelles%20vert%C3%A8bres%20s%27attache%20le%20grand%20psoas%20%3F%20Cherche%20ensuite%20%C2%AB%20carr%C3%A9%20des%20lombes%20%C2%BB%20%3A%20est-il%20dans%20l%27atlas%20%3F"
+ },
+ {
+  "id": "ANAT-S3-009",
+  "lecon": "anat-atlas-s3",
+  "notion": "Bas du dos",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pour sortir une charge de l'eau ou ramasser un objet, tu protèges ton dos en :",
+  "choix": [
+   "Enroulant le dos, jambes tendues",
+   "Pliant hanches et genoux, tronc gainé",
+   "Tournant le tronc en soulevant",
+   "Bloquant la respiration longtemps"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Hanches et genoux font le travail, le tronc reste gainé.",
+  "definitions": [
+   [
+    "Gainage",
+    "contraction maintenue des muscles du tronc pour le garder solide et aligné"
+   ]
+  ],
+  "remediation": "Refais la mission 4 « Le bas du dos » dans l'atlas, puis réponds sans regarder : Sur quelles vertèbres s'attache le grand psoas ? Quels muscles du bas du dos manquent dans l'atlas ?",
+  "atlas": "#voir=FMA9921,FMA13894,FMA18060,FMA22702&vue=profil&sys=skeletal&titre=Vert%C3%A8bres%20lombales%2C%20disques%2C%20grand%20psoas%2C%20ilio-costal%20des%20lombes&m=Sur%20quelles%20vert%C3%A8bres%20s%27attache%20le%20grand%20psoas%20%3F%20Cherche%20ensuite%20%C2%AB%20carr%C3%A9%20des%20lombes%20%C2%BB%20%3A%20est-il%20dans%20l%27atlas%20%3F"
+ },
+ {
+  "id": "ANAT-S3-010",
+  "lecon": "anat-atlas-s3",
+  "notion": "Genou",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quelles structures du genou sont ABSENTES de l'atlas ?",
+  "choix": [
+   "Le fémur et le tibia",
+   "La patella",
+   "Le tractus ilio-tibial",
+   "Les ligaments croisés et les ménisques"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Ligaments croisés, collatéraux, patellaire et ménisques manquent : on les étudie sur le livre.",
+  "definitions": [
+   [
+    "Ménisque",
+    "coussinet en forme de croissant entre le fémur et le tibia"
+   ]
+  ],
+  "remediation": "Refais la mission 5 « Le genou » dans l'atlas, puis réponds sans regarder : Quelles structures stabilisent le genou dans l'atlas, et lesquelles manquent ?",
+  "atlas": "#voir=FMA9611,FMA24476,FMA24485,FMA51048,FMA22431,FMA22432&vue=face&sys=skeletal,connective&titre=Genou%20%3A%20os%2C%20vastes%20et%20tractus%20ilio-tibial&m=Quelles%20structures%20stabilisent%20le%20genou%20dans%20l%27atlas%20%3F%20Lesquelles%20manquent%20%3F"
+ },
+ {
+  "id": "ANAT-S3-011",
+  "lecon": "anat-atlas-s3",
+  "notion": "Genou",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le coup de pied de brasse sollicite surtout :",
+  "choix": [
+   "Le côté interne du genou",
+   "La nuque",
+   "Le poignet",
+   "Les côtes"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Le genou tourne et s'ouvre : son côté interne est mis sous tension.",
+  "definitions": [],
+  "remediation": "Refais la mission 5 « Le genou » dans l'atlas, puis réponds sans regarder : Quelles structures stabilisent le genou dans l'atlas, et lesquelles manquent ?",
+  "atlas": "#voir=FMA9611,FMA24476,FMA24485,FMA51048,FMA22431,FMA22432&vue=face&sys=skeletal,connective&titre=Genou%20%3A%20os%2C%20vastes%20et%20tractus%20ilio-tibial&m=Quelles%20structures%20stabilisent%20le%20genou%20dans%20l%27atlas%20%3F%20Lesquelles%20manquent%20%3F"
+ },
+ {
+  "id": "ANAT-S3-012",
+  "lecon": "anat-atlas-s3",
+  "notion": "Cheville",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Les fibulaires (long et court) :",
+  "choix": [
+   "Relèvent le pied",
+   "Tendent le genou",
+   "Tournent la plante du pied vers l'extérieur et protègent de l'entorse",
+   "Fléchissent les orteils"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Ils produisent l'éversion et retiennent la cheville qui part en dedans.",
+  "definitions": [
+   [
+    "Éversion",
+    "tourner la plante du pied vers l'extérieur"
+   ]
+  ],
+  "remediation": "Refais la mission 6 « La cheville et le pied » dans l'atlas, puis réponds sans regarder : À quoi servent les fibulaires (long et court) ?",
+  "atlas": "#voir=FMA51061,FMA22532,FMA22539,FMA22540,FMA44248,FMA24496&vue=profil&sys=skeletal,connective&titre=Cheville%20%3A%20tendon%20calcan%C3%A9en%2C%20tibial%20ant%C3%A9rieur%2C%20fibulaires&m=Lesquels%20de%20ces%20muscles%20longent%20l%27ext%C3%A9rieur%20de%20la%20jambe%20et%20passent%20derri%C3%A8re%20la%20mall%C3%A9ole%20externe%20%3F"
+ },
+ {
+  "id": "ANAT-S3-013",
+  "lecon": "anat-atlas-s3",
+  "notion": "Cheville",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Le tibial antérieur :",
+  "choix": [
+   "Tend le pied",
+   "Relève le pied",
+   "Fléchit le genou",
+   "Étend la hanche"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Il relève la pointe du pied ; le triceps sural la tend.",
+  "definitions": [],
+  "remediation": "Refais la mission 6 « La cheville et le pied » dans l'atlas, puis réponds sans regarder : À quoi servent les fibulaires (long et court) ?",
+  "atlas": "#voir=FMA51061,FMA22532,FMA22539,FMA22540,FMA44248,FMA24496&vue=profil&sys=skeletal,connective&titre=Cheville%20%3A%20tendon%20calcan%C3%A9en%2C%20tibial%20ant%C3%A9rieur%2C%20fibulaires&m=Lesquels%20de%20ces%20muscles%20longent%20l%27ext%C3%A9rieur%20de%20la%20jambe%20et%20passent%20derri%C3%A8re%20la%20mall%C3%A9ole%20externe%20%3F"
+ },
+ {
+  "id": "ANAT-S3-014",
+  "lecon": "anat-atlas-s3",
+  "notion": "Préparation",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Une douleur au même endroit dure depuis plusieurs jours. Que fais-tu ?",
+  "choix": [
+   "Je continue sans rien dire",
+   "Je force pour la faire passer",
+   "Je la signale au formateur et j'adapte l'entraînement",
+   "J'arrête tout sport définitivement"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Une douleur qui dure se signale : on adapte et on consulte si besoin.",
+  "definitions": [],
+  "remediation": "Relis la consigne de sécurité donnée en début de séance et redis-la à ton binôme."
+ },
+ {
+  "id": "ANAT-S3-015",
+  "lecon": "anat-atlas-s3",
+  "notion": "Sécurité de l'espace de pratique",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Pendant l'atelier de renforcement en binôme, quelle règle d'organisation s'applique ?",
+  "choix": [
+   "On travaille où l'on veut",
+   "Chaque binôme garde un espace dégagé autour de lui, loin du bord du bassin",
+   "On partage un tapis à quatre",
+   "On laisse les bouteilles d'eau au sol entre les binômes"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Un espace dégagé et loin du bord évite chocs et chutes.",
+  "definitions": [],
+  "remediation": "Relis la consigne de sécurité donnée en début de séance et redis-la à ton binôme."
+ }
+]
