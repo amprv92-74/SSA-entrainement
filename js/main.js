@@ -69,6 +69,7 @@ async function ecranAccueil() {
     ${der ? `<button type="button" class="reprendre" data-lecon="${der.lecon}"><span><small>Dernière activité</small><b>${esc(der.titre)}</b></span><span>${Math.round(100 * der.pts / der.total)} % ›</span></button>` : ''}
     <button type="button" class="ligne-exam" data-a="examen"><span><small>Entraînement à l'épreuve</small><b>Examen blanc chronométré</b></span><span>›</span></button>
     <div class="links"><a href="#modules">‹ Toutes les leçons</a><a href="#progression">Ma progression ›</a></div>
+    <p class="version">Version ${esc(M.version)}</p>
   </div>`;
   const logo = main.querySelector('.logo'); logo.addEventListener('error', () => logo.remove());
   main.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => plongerVers(b.dataset.g)));
@@ -420,6 +421,7 @@ async function ecranReglages() {
         b.querySelector('button').addEventListener('click', () => location.reload());
         document.body.appendChild(b);
       });
+      reg.update().catch(() => {});
       setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
     }).catch(() => {});
   }
