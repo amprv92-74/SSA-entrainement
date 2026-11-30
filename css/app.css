@@ -383,12 +383,18 @@ h1,h2,h3,.lesson h3,.act-titre,.dossier b,.ligne-exam b,.reprendre b,.syn b,.sch
 .maj{background:var(--bg-elevated);border-color:var(--accent);box-shadow:0 8px 28px var(--glow)}
 .bar i{background:linear-gradient(90deg,var(--accent),var(--accent-teal))}
 
-/* Boutons en pixel art : coins en escalier, relief en blocs, ombre dure */
-.btn,.sch-btn,.grp,.seg,.pill,.sch-chips button{--pix:4px;border-radius:0!important;border:none!important;font-family:var(--font-heading);font-weight:700;letter-spacing:.04em;
+/* Boutons de la charte : rayon 6px (pilule pour les choix), ombre légère, élévation au survol */
+.btn,.sch-btn,.seg,.pill,.sch-chips button{font-family:var(--font-heading);font-weight:700;letter-spacing:.04em;border-radius:6px;border:1.5px solid transparent;box-shadow:0 2px 0 rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s}
+.pill,.sch-chips button,.sch-btn{border-radius:999px}
+.seg,.pill,.sch-chips button{box-shadow:none;border-color:var(--border)}
+@media (hover:hover){.btn:hover,.sch-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--glow)}}
+.btn:active,.sch-btn:active{transform:translateY(1px)}
+/* Pixel art gardé seulement sur l'écran d'entrée : les trois boutons de territoire */
+.grp{--pix:4px;border-radius:0;border:none;font-family:var(--font-heading);font-weight:700;
   clip-path:polygon(0 var(--pix),var(--pix) var(--pix),var(--pix) 0,calc(100% - var(--pix)) 0,calc(100% - var(--pix)) var(--pix),100% var(--pix),100% calc(100% - var(--pix)),calc(100% - var(--pix)) calc(100% - var(--pix)),calc(100% - var(--pix)) 100%,var(--pix) 100%,var(--pix) calc(100% - var(--pix)),0 calc(100% - var(--pix)));
   box-shadow:inset 0 calc(-1*var(--pix)) 0 rgba(0,0,0,.28),inset 0 var(--pix) 0 rgba(255,255,255,.22);transition:transform .2s,filter .2s}
-.btn:active,.sch-btn:active,.grp:active,.seg:active{transform:translateY(2px);box-shadow:inset 0 calc(-.5*var(--pix)) 0 rgba(0,0,0,.28)}
-@media (hover:hover){.btn:hover,.sch-btn:hover,.grp:hover{transform:translateY(-2px);filter:brightness(1.08)}}
+.grp:active{transform:translateY(2px)}
+@media (hover:hover){.grp:hover{transform:translateY(-2px);filter:brightness(1.08)}}
 .btn{text-transform:uppercase;font-size:.9rem}
 .btn.pri{background:var(--accent);color:#fff}
 .btn.gold{background:var(--accent-teal);color:var(--text)}
@@ -447,3 +453,47 @@ h1,h2,h3,.lesson h3,.act-titre,.dossier b,.ligne-exam b,.reprendre b,.syn b,.sch
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .grp.moi{background:var(--terr,var(--accent))}
 .q-enonce{font-family:var(--font-body);font-weight:700;letter-spacing:-.005em}
+
+/* Séances : faites = couleur unie ; à venir = cadre épais, façon encadrement de tableau */
+.dossier .etat-tag{align-self:flex-start;font-style:normal;font-family:var(--font-heading);font-weight:700;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-bottom:2px}
+.dossier.fait{background:#E3F6F3;border-color:#BFE9E3}
+.dossier.fait .dic{background:#FFFFFF}
+.dossier.fait .etat-tag{background:var(--teal-ink);color:#fff}
+.dossier.prochaine,.dossier.a-venir{opacity:1;background:#FFFFFF;border:7px solid var(--navy-deep);border-radius:6px;
+  box-shadow:inset 0 0 0 3px var(--accent-warm),0 6px 16px rgba(4,15,38,.18);padding:14px 16px}
+.dossier.prochaine .etat-tag,.dossier.a-venir .etat-tag{background:var(--accent-warm);color:var(--text)}
+.dossier.prochaine{border-width:9px}
+
+/* Lecture adaptée (dyslexie) : bouton fixe sur le bord gauche */
+@font-face{font-family:"OpenDyslexic";font-weight:400;font-display:swap;src:url(../fonts/opendyslexic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"OpenDyslexic";font-weight:700;font-display:swap;src:url(../fonts/opendyslexic-latin-700-normal.woff2) format("woff2")}
+.dys-btn{position:fixed;z-index:70;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:none;border-radius:0 10px 10px 0;
+  background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 20px var(--glow);font-family:var(--font-heading);font-weight:700}
+.dys-btn b{font-family:"DM Sans",sans-serif;font-size:.85rem;line-height:1;letter-spacing:0}
+.dys-btn span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;letter-spacing:.06em}
+.dys-btn[aria-pressed="true"]{background:var(--accent-warm);color:var(--text)}
+#app.en-activite ~ .dys-btn{top:auto;bottom:120px;transform:none}
+@media (min-width:900px){.dys-btn{left:96px}#app.en-activite ~ .dys-btn{left:0}}
+/* Le mode lui-même : police OpenDyslexic, espacements larges, fond crème, ni capitales ni italique, texte aligné à gauche */
+html[data-dys="oui"]{--bg:#FBF7EC;--app:#FBF7EC;--surface-2:#EFEADB;--text:#1E2533;--fg:#1E2533;--ink:#1E2533;--text-muted:#3F4756;--muted:#3F4756;
+  --font-display:"OpenDyslexic",sans-serif;--font-heading:"OpenDyslexic",sans-serif;--font-body:"OpenDyslexic",sans-serif;--font:"OpenDyslexic",sans-serif;--pixel:"OpenDyslexic",sans-serif}
+html[data-dys="oui"] body,html[data-dys="oui"] button,html[data-dys="oui"] input,html[data-dys="oui"] select{font-family:"OpenDyslexic",sans-serif;letter-spacing:.02em;word-spacing:.1em;line-height:1.7}
+html[data-dys="oui"] *{font-style:normal!important;text-transform:none!important;text-align:left;hyphens:none}
+html[data-dys="oui"] .big,html[data-dys="oui"] .terr-ban h1,html[data-dys="oui"] .accueil-titre,html[data-dys="oui"] .res b,html[data-dys="oui"] .stats b{font-size:1.7rem;letter-spacing:.02em;line-height:1.3}
+html[data-dys="oui"] .grp b{font-size:1.5rem}
+html[data-dys="oui"] .q-enonce{font-size:1.15rem;line-height:1.7}
+html[data-dys="oui"] p,html[data-dys="oui"] li,html[data-dys="oui"] dd{max-width:60ch}
+html[data-dys="oui"] .eyebrow,html[data-dys="oui"] .etat-tag{letter-spacing:.04em}
+html[data-dys="oui"] .grp,html[data-dys="oui"] .sch-centre,html[data-dys="oui"] .sch-ronde .st,html[data-dys="oui"] .btn{text-align:center}
+html[data-dys="oui"] .scr{padding-left:max(44px,env(safe-area-inset-left,0px))}
+/* Marge gauche pour laisser la place au bouton de lecture adaptée sur téléphone */
+@media (max-width:899px){
+  .scr{padding-left:max(38px,env(safe-area-inset-left,0px))}
+  .hero,.terr-ban{margin-left:calc(-1*max(38px,env(safe-area-inset-left,0px)))}
+  .terr-ban{padding-left:max(38px,env(safe-area-inset-left,0px))}
+  .terr-ban .round{left:max(38px,env(safe-area-inset-left,0px))}
+  html[data-dys="oui"] .scr{padding-left:max(38px,env(safe-area-inset-left,0px))}
+}
+.dys-btn{width:32px;padding:10px 0}
+#app.en-activite ~ .dys-btn span{display:none}
+html[data-dys="oui"] .dys-btn b{font-family:"DM Sans",sans-serif}

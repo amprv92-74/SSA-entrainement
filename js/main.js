@@ -18,6 +18,9 @@ const reduire = () => store.reglages().mouvement === 'reduites' || matchMedia('(
 function appliquerReglages() {
   document.documentElement.dataset.texte = store.reglages().texte;
   document.documentElement.dataset.mouvement = reduire() ? 'reduit' : 'normal';
+  const dys = store.reglages().dys === 'oui';
+  document.documentElement.dataset.dys = dys ? 'oui' : 'non';
+  const b = document.querySelector('.dys-btn'); if (b) { b.setAttribute('aria-pressed', dys); b.querySelector('span').textContent = dys ? 'Lecture adaptée : oui' : 'Lecture adaptée'; }
 }
 const pastille = s => `<span class="st ${STATUTS[s].cls}">${STATUTS[s].ico} ${STATUTS[s].lib}</span>`;
 const diff = n => `<span class="diff" aria-label="Difficulté ${n} sur 3">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
@@ -95,7 +98,7 @@ async function ecranGroupe(g) {
       const nb = (s.lecons || []).length;
       return `<a class="dossier ${s.etat}" href="#groupe-${g}/${s.date}">
         <span class="dic">${voxelSVG(ICONE_BLOC(s.bloc))}</span>
-        <span class="dtx"><small>${dateFR(s.date)} · ${esc(s.bloc)}${s.etat !== 'fait' ? ' · ' + ETAT[s.etat] : ''}</small><b>${esc(s.titre)}</b>
+        <span class="dtx"><i class="etat-tag">${s.etat === 'fait' ? '✓ Fait' : ETAT[s.etat]}</i><small>${dateFR(s.date)} · ${esc(s.bloc)}</small><b>${esc(s.titre)}</b>
         <em>${nb ? nb + (nb > 1 ? ' activités' : ' activité') : 'Contenu de la séance'}</em></span><span class="go">›</span></a>`;
     }).join('')}</div>
   </div>`;
@@ -370,6 +373,7 @@ async function ecranReglages() {
   main.innerHTML = `<div class="scr">
     <div class="topbar"><span class="eyebrow">Réglages</span></div>
     <div class="set"><b>Taille du texte</b><div class="segs">${opt('texte', 'normal', 'Normale')}${opt('texte', 'grand', 'Grande')}</div></div>
+    <div class="set"><b>Lecture adaptée (dyslexie)</b><p>Police OpenDyslexic, lettres et lignes plus espacées, fond crème, pas de majuscules ni d'italique.</p><div class="segs">${opt('dys', 'non', 'Non')}${opt('dys', 'oui', 'Oui')}</div></div>
     <div class="set"><b>Animations</b><div class="segs">${opt('mouvement', 'auto', 'Normales')}${opt('mouvement', 'reduites', 'Réduites')}</div></div>
     <div class="set"><b>Mon identité</b><p>${(() => { const i = suivi.identite() || {}; return `${esc(i.prenom || '')} ${esc(i.nom || '')} · ${esc(i.mail || '')} · ${esc((M.suivi.groupes.find(g => g[0] === i.groupe) || [, ''])[1])}`; })()}</p>
       <p>${suivi.enAttente() ? `${suivi.enAttente()} activité(s) en attente d'envoi : elles partiront à la prochaine connexion.` : 'Toutes tes activités ont été transmises.'}</p>
@@ -386,6 +390,12 @@ async function ecranReglages() {
 (async function () {
   document.querySelector('.nav').innerHTML = [['accueil', 'Accueil'], ['modules', 'Modules'], ['progression', 'Progression'], ['reglages', 'Réglages']]
     .map(([r, l]) => `<a href="#${r}" data-r="${r}">${ICO[r]}<span>${l}</span></a>`).join('');
+  // Bouton fixe sur le bord gauche : lecture adaptée aux personnes dyslexiques (réglage mémorisé sur l'appareil)
+  const dysBtn = document.createElement('button'); dysBtn.type = 'button'; dysBtn.className = 'dys-btn';
+  dysBtn.innerHTML = '<b aria-hidden="true">Aa</b><span>Lecture adaptée</span>';
+  dysBtn.setAttribute('aria-label', 'Lecture adaptée aux personnes dyslexiques');
+  dysBtn.addEventListener('click', () => { store.setReglage('dys', store.reglages().dys === 'oui' ? 'non' : 'oui'); appliquerReglages(); if ((location.hash || '#accueil') === '#reglages') ecranReglages(); });
+  document.body.appendChild(dysBtn);
   appliquerReglages();
   try { M = await getModules(); }
   catch (e) { main.innerHTML = '<div class="scr"><p>Impossible de charger les questions. Vérifie ta connexion puis recharge la page.</p></div>'; return; }
