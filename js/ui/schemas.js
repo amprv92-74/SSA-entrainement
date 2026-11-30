@@ -21,7 +21,7 @@ function courbe(fig, red) {
     <svg viewBox="0 0 ${W} ${H}" class="sch-svg ${red ? '' : 'trace'}" role="img" aria-label="Courbe de surcompensation : charge, fatigue, récupération, surcompensation, retour">
       <rect x="${X(fen[0])}" y="6" width="${X(fen[fen.length - 1]) - X(fen[0])}" height="${H - 20}" class="sch-fen"/>
       <text x="${(X(fen[0]) + X(fen[fen.length - 1])) / 2}" y="18" class="sch-t c">fenêtre</text>
-      <line x1="8" x2="${W - 8}" y1="${Y(0)}" y2="${Y(0)}" class="sch-base"/><text x="10" y="${Y(0) - 4}" class="sch-t">niveau de départ</text>
+      <line x1="8" x2="${W - 8}" y1="${Y(0)}" y2="${Y(0)}" class="sch-base"/><text x="${W - 10}" y="${Y(0) + 13}" class="sch-t e">niveau de départ</text>
       <path d="${chemin(niv, T0, T1, X, Y)}" class="sch-ligne"/>
       ${pts.map(([t, n]) => `<g class="sch-num"><circle cx="${X(t)}" cy="${Y(niv(t))}" r="8"/><text x="${X(t)}" y="${Y(niv(t)) + 3.5}">${n}</text></g>`).join('')}
       <line class="sch-cur" y1="6" y2="${H - 14}"/><circle class="sch-pt" r="6"/>

@@ -1,6 +1,7 @@
 // Application SSA : navigation, écrans, sessions. Contenus dans data/, moteur dans pedagogy/, rendus dans questions/ et 3d/.
 import { getModules, getFichier, toutesQuestions, getSyntheses } from './core/data.js';
 import { monterSchemas } from './ui/schemas.js';
+import { plonger } from './ui/plongee.js';
 import { store } from './core/store.js';
 import { tirageLecon, tirageExamen, bilan, statut, STATUTS, melange, estJuste } from './pedagogy/engine.js';
 import { renderTexte, esc, defsHTML } from './questions/qcm.js';
@@ -32,6 +33,7 @@ async function router() {
   session = null;
   const r = (location.hash || '#accueil').slice(1);
   const mg = r.match(/^groupe-(\w+)(?:\/(\d{4}-\d{2}-\d{2}))?$/);
+  app.dataset.terr = mg ? mg[1] : '';
   if (mg && M.parcours && M.parcours[mg[1]]) { nav('accueil'); app.classList.remove('en-activite'); await (mg[2] ? ecranSeance(mg[1], mg[2]) : ecranGroupe(mg[1])); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const f = ECRANS[r] || ecranAccueil; nav(ECRANS[r] ? r : 'accueil');
   app.classList.remove('en-activite');
@@ -39,18 +41,34 @@ async function router() {
 }
 function aller(r) { if (location.hash === '#' + r) router(); else location.hash = r; }
 
-// ---------- Accueil : les trois territoires, l'examen blanc, la dernière activité ----------
+// ---------- Accueil : le bassin, un plot par territoire ; toucher un plot lance la plongée ----------
+// Position des plots sur l'image (fractions de la largeur et de la hauteur)
+const PLOTS = { 94: [.178, .455], 93: [.5, .45], 75: [.82, .45] };
+let arriveeAnimee = false;
+function plongerVers(g) {
+  const img = main.querySelector('.hero img'), pos = PLOTS[g] || [.5, .45];
+  if (reduire() || !img || !img.complete) return aller('groupe-' + g);
+  // Image recopiée sans srcset : le canvas a besoin de ses vraies dimensions en pixels
+  const src = new Image(); src.src = img.currentSrc || img.src;
+  src.decode().then(() => plonger(src, { x: pos[0], y: pos[1] }, () => { arriveeAnimee = true; aller('groupe-' + g); }), () => aller('groupe-' + g));
+}
 async function ecranAccueil() {
   const der = store.get().essais[0];
   const moi = (suivi.identite() || {}).groupe;
+  const grp = M.parcours ? Object.entries(M.parcours) : [];
   main.innerHTML = `<div class="scr">
-    <div class="topbar"><span class="eyebrow">SSA · Entraînement</span></div>
-    <h1 class="big">Prêt pour<br>le poste ?</h1>
-    ${M.parcours ? `<div class="grp-zone"><span class="eyebrow">Mon groupe</span><div class="grp-btns">${Object.entries(M.parcours).map(([g, p]) => `<a class="grp ${moi === g ? 'moi' : ''}" href="#groupe-${g}"><b>${g}</b><small>${esc(p.lieu)}</small>${moi === g ? '<i>moi</i>' : ''}</a>`).join('')}</div></div>` : ''}
+    <div class="accueil-top"><img class="logo" src="img/logo-sport-solutions.png" alt="Sport Solutions"><span class="signature">SSA · Entraînement</span></div>
+    <h1 class="sr">Choisis ton territoire</h1>
+    <div class="hero"><img src="img/bassin-territoires.webp" srcset="img/bassin-territoires-800.webp 800w, img/bassin-territoires.webp 1400w" sizes="(min-width:900px) 720px, 100vw" width="1672" height="941" alt="Bassin avec trois plots de départ numérotés 94, 93 et 75">
+      ${grp.filter(([g]) => PLOTS[g]).map(([g, p]) => `<button type="button" class="plot" data-g="${g}" style="left:${PLOTS[g][0] * 100}%;top:${PLOTS[g][1] * 100}%" aria-label="Groupe ${g} · ${esc(p.lieu)}"></button>`).join('')}</div>
+    <p class="hero-aide">Touche un plot pour plonger dans ton territoire</p>
+    <div class="grp-btns">${grp.map(([g, p]) => `<button type="button" class="grp ${moi === g ? 'moi' : ''}" data-g="${g}"><b>${g}</b><small>${esc(p.lieu)}</small>${moi === g ? '<i>moi</i>' : ''}</button>`).join('')}</div>
     ${der ? `<button type="button" class="reprendre" data-lecon="${der.lecon}"><span><small>Dernière activité</small><b>${esc(der.titre)}</b></span><span>${Math.round(100 * der.pts / der.total)} % ›</span></button>` : ''}
     <button type="button" class="ligne-exam" data-a="examen"><span><small>Entraînement à l'épreuve</small><b>Examen blanc chronométré</b></span><span>›</span></button>
     <div class="links"><a href="#modules">‹ Toutes les leçons</a><a href="#progression">Ma progression ›</a></div>
   </div>`;
+  const logo = main.querySelector('.logo'); logo.addEventListener('error', () => logo.remove());
+  main.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => plongerVers(b.dataset.g)));
   main.querySelector('[data-a=examen]').addEventListener('click', lancerExamen);
   const rep = main.querySelector('.reprendre'); if (rep) rep.addEventListener('click', () => lancerLecon(rep.dataset.lecon));
 }
@@ -66,8 +84,10 @@ function ordreSeances(p) {
 }
 async function ecranGroupe(g) {
   const p = M.parcours[g], niv = p.niveau, pct = Math.round(100 * niv.faits / niv.total);
+  const entree = arriveeAnimee; arriveeAnimee = false;
   main.innerHTML = `<div class="scr">
-    <div class="topbar"><a class="round" href="#accueil" aria-label="Retour à l'accueil">‹</a><span class="eyebrow">Groupe ${g} · ${esc(p.lieu)}</span><span></span></div>
+    <div class="terr-ban ${entree ? 'entree' : ''}"><a class="round" href="#accueil" aria-label="Retour à l'accueil">‹</a><span class="num" aria-hidden="true">${g}</span>
+      <span class="eyebrow">${esc(p.lieu)}</span><h1>Groupe <span>${g}</span></h1></div>
     <div class="grp-niv"><span class="eyebrow">Où on en est</span><h2>${esc(niv.bloc)} · ${esc(niv.libelle)}</h2>
       <div class="bar"><i style="width:${pct}%"></i></div><p class="small">${niv.faits} séances faites sur ${niv.total} prévues dans ce bloc</p></div>
     <span class="eyebrow">Mes séances</span>
