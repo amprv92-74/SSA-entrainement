@@ -143,14 +143,21 @@ function finLecture() {
   lecture = null;
 }
 addEventListener('pagehide', finLecture);
-// Synthèse du cours : l'essentiel, les points importants, les schémas, le vocabulaire du jour
+// Synthèse du cours : ce qu'il faut retenir, l'essentiel, les points importants, les schémas,
+// la partie « Pour comprendre » (théorie du module) et le vocabulaire du jour
 function syntheseHTML(y) {
   // En lecture adaptée : version courte et simple, si elle existe pour cette séance
   const fa = store.reglages().dys === 'oui' && y.fe;
+  // Un tableau devient une liste de fiches : la 1re colonne en titre, les autres avec leur intitulé (lisible sur téléphone)
+  const tableau = ([tete, ...lignes]) => `<div class="syn-tb">${lignes.map(l => `<div><b>${esc(l[0])}</b>${l.slice(1).map((c, i) => c ? `<p><i>${esc(tete[i + 1])}</i>${esc(c)}</p>` : '').join('')}</div>`).join('')}</div>`;
+  // Chaque partie se replie : la première est ouverte, les autres s'ouvrent d'un toucher
+  const theorie = (y.t || []).map((b, i) => `<details ${i ? '' : 'open'}><summary><h3>${esc(b.h)}</h3></summary>${b.x ? `<p>${esc(b.x)}</p>` : ''}${b.l ? `<ul>${b.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.tb ? tableau(b.tb) : ''}</details>`).join('');
   return `<div class="bloc-s syn"><span class="eyebrow">La synthèse du cours${fa ? ' · facile à lire' : ''}</span>
+    ${y.r ? `<div class="syn-ret"><b>Ce qu'il faut retenir</b><ul>${y.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <div class="syn-ess"><b>L'essentiel</b><p>${esc(fa ? y.fe : y.e)}</p></div>
     <div class="syn-pts"><b>Les points importants</b><ul>${(fa ? y.fp : y.p).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     ${(y.s || []).map(id => `<figure class="schema" data-sch="${id}"></figure>`).join('')}
+    ${theorie ? `<div class="syn-th"><b>Pour comprendre</b><small>La partie théorique du module · touche un titre pour l'ouvrir</small>${theorie}</div>` : ''}
     <div class="syn-voc"><b>Le vocabulaire du jour</b><dl>${y.v.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>
   </div>`;
 }

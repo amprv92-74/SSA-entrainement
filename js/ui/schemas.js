@@ -206,9 +206,54 @@ function semaine(fig) {
   return () => {};
 }
 
-const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine };
+// ---------- 9 · Avant, après ou à part : le même étirement ne fait pas le même effet selon le moment ----------
+const MOM = [
+  ['Avant la nage', 'Préparer l\'articulation et le geste, monter en amplitude sans fatiguer.', 'Mobilisation articulaire, puis étirement dynamique. 5 à 8 min au total.', 'Les maintiens statiques longs : au-delà d\'une trentaine de secondes, ils baissent un moment la force et la vitesse.'],
+  ['Après la nage', 'Revenir à la longueur de repos, accompagner la descente en régime.', 'Statique passif léger : 15 à 20 s par position, sans chercher le maximum.', 'Chercher l\'amplitude maximale sur un muscle fatigué et déjà micro-lésé.'],
+  ['Séance dédiée', 'Gagner réellement de l\'amplitude : c\'est le seul moment où le gain se construit.', 'Tous les types, y compris les plus exigeants. 20 à 30 min, 2 à 3 fois par semaine.', 'La placer juste avant ou juste après une séance intense.']];
+function moments(fig) {
+  fig.innerHTML = `<figcaption>Quel étirement, à quel moment ?</figcaption>
+    <div class="sch-chips">${MOM.map((m, i) => `<button type="button" data-i="${i}">${m[0]}</button>`).join('')}</div>
+    <dl class="sch-mom"><div><dt>Objectif</dt><dd></dd></div><div><dt>Ce qu'on fait</dt><dd></dd></div><div class="ko"><dt>À éviter</dt><dd></dd></div></dl>
+    <p class="sch-leg">Avant, on bouge pour préparer. Après, on relâche pour revenir. C'est dans une séance à part qu'on gagne.</p>`;
+  const dd = [...fig.querySelectorAll('.sch-mom dd')];
+  const choisir = i => {
+    fig.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+    MOM[i].slice(1).forEach((t, k) => { dd[k].textContent = t; });
+  };
+  fig.querySelectorAll('[data-i]').forEach(x => x.addEventListener('click', () => choisir(+x.dataset.i))); choisir(0);
+  return () => {};
+}
+
+// ---------- 10 · Le bulletin de paie : chaque ligne de cotisation finance un droit ----------
+const BUL = [
+  ['Assurance maladie', 'Médecin, médicaments, hôpital. Plus de part salariale depuis 2018 : l\'employeur seul finance cette ligne.'],
+  ['Vieillesse et retraite complémentaire', 'Ta retraite de demain. Agirc et Arrco ont fusionné en 2019.'],
+  ['Accident du travail', 'Prise en charge à 100 % si l\'accident a lieu au travail, à condition que l\'employeur le déclare.'],
+  ['Assurance chômage', 'Une indemnisation si tu perds ton emploi. Plus de part salariale depuis 2018. Pôle emploi s\'appelle France Travail depuis 2024.'],
+  ['Prévoyance et mutuelle', 'Un capital ou une rente en cas de décès ou d\'invalidité. Mutuelle collective obligatoire pour tout salarié depuis 2016.'],
+  ['Formation professionnelle', 'Ton CPF (compte personnel de formation), crédité en euros, plafonné à 5 000 €.']];
+function bulletin(fig) {
+  fig.innerHTML = `<figcaption>Touche une ligne du bulletin : quel droit finance-t-elle ?</figcaption>
+    <div class="sch-bul">
+      <div class="tete"><span>Salaire brut</span><em>le vrai salaire, celui du contrat</em></div>
+      ${BUL.map((b, i) => `<button type="button" data-i="${i}"><span>${b[0]}</span><em>cotisation</em></button>`).join('')}
+      <div class="pied"><span>Net à payer</span><em>ce qui arrive sur ton compte</em></div>
+    </div>
+    <p class="sch-verdict" aria-live="polite"></p>
+    <p class="sch-leg">Bulletin simplifié, sans montants. Le coût total pour l'employeur (brut + cotisations patronales) n'y figure presque jamais.</p>`;
+  const out = $(fig, '.sch-verdict');
+  const choisir = i => {
+    fig.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+    out.innerHTML = `<b>${BUL[i][0]}.</b> ${BUL[i][1]}`;
+  };
+  fig.querySelectorAll('[data-i]').forEach(x => x.addEventListener('click', () => choisir(+x.dataset.i))); choisir(0);
+  return () => {};
+}
+
+const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine, moments, bulletin };
 // Liste lisible des schémas dynamiques (pour l'aide)
-export const DYNAMIQUES = ['courbe', 'delais', 'horloges', 'filieres', 'sensations', 'circuit', 'curseurs'];
+export const DYNAMIQUES = ['courbe', 'delais', 'horloges', 'filieres', 'sensations', 'circuit', 'curseurs', 'moments', 'bulletin'];
 export function monterSchemas(racine, reduit) {
   const fins = [...racine.querySelectorAll('[data-sch]')].map(f => (SCHEMAS[f.dataset.sch] || (() => () => {}))(f, reduit));
   return () => fins.forEach(f => f());
