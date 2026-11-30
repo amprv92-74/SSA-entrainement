@@ -1,5 +1,6 @@
 // Application SSA : navigation, écrans, sessions. Contenus dans data/, moteur dans pedagogy/, rendus dans questions/ et 3d/.
-import { getModules, getFichier, toutesQuestions } from './core/data.js';
+import { getModules, getFichier, toutesQuestions, getSyntheses } from './core/data.js';
+import { monterSchemas } from './ui/schemas.js';
 import { store } from './core/store.js';
 import { tirageLecon, tirageExamen, bilan, statut, STATUTS, melange, estJuste } from './pedagogy/engine.js';
 import { renderTexte, esc, defsHTML } from './questions/qcm.js';
@@ -90,17 +91,42 @@ async function ecranSeance(g, d) {
     const best = store.meilleur(id);
     return `<button type="button" class="lesson" data-l="${id}"><div class="grow"><h3>${l.format === '3d' ? '<span class="b3d">3D</span> ' : ''}${esc(l.titre)}</h3><p>Questionnaire · ${diff(l.difficulte || 1)}</p>
       ${best !== null ? `<div class="bar"><i style="width:${best}%"></i></div><p class="small">Meilleur score : ${best} % · ${STATUTS[statut(best)].lib}</p>` : '<p class="small">Pas encore fait</p>'}</div><span class="go">›</span></button>`; };
+  const syn = (await getSyntheses(g))[d];
   main.innerHTML = `<div class="scr">
     <div class="topbar"><a class="round" href="#groupe-${g}" aria-label="Retour aux séances du groupe">‹</a><span class="eyebrow">Groupe ${g} · ${esc(p.lieu)}</span><span></span></div>
     <div class="seance-tete"><span class="sic">${voxelSVG(ICONE_BLOC(s.bloc))}</span>
       <div><small>${esc(s.bloc)}${bloc.nom ? ' · ' + esc(bloc.nom) : ''}</small><h1>${esc(s.titre)}</h1><p>${dateFR(s.date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${ETAT[s.etat]}</p></div></div>
     ${(s.vu || []).length ? `<div class="bloc-s"><span class="eyebrow">${s.etat === 'fait' ? "Ce qu'on a vu" : 'Ce que tu vas voir'}</span><ul class="vu">${s.vu.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>` : ''}
+    ${syn ? syntheseHTML(syn) : ''}
     <div class="bloc-s"><span class="eyebrow">À faire dans l'app</span>
       ${(s.lecons || []).length ? `<div class="lecons">${s.lecons.map(act).join('')}</div>` : `<p class="small">Pas d'activité dans l'application pour cette séance.</p>`}</div>
     ${(s.plus || []).length ? `<div class="bloc-s"><span class="eyebrow">Pour aller plus loin</span><div class="lecons">${s.plus.map(act).join('')}</div></div>` : ''}
   </div>`;
   main.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => lancerLecon(b.dataset.l, ici)));
   main.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => lancerOutil(b.dataset.o, ici)));
+  if (syn) {
+    // Synthèse ouverte : schémas montés, temps de lecture envoyé au formateur en quittant l'écran
+    const fin = monterSchemas(main, reduire());
+    lecture = { lecon: `synthese-${g}-${d}`, titre: 'Synthèse · ' + s.titre, debut: Date.now() };
+    nettoyer = () => { fin(); finLecture(); };
+  }
+}
+let lecture = null;
+function finLecture() {
+  if (!lecture) return;
+  const sec = Math.round((Date.now() - lecture.debut) / 1000);
+  if (sec >= 5) suivi.noter('cours', { lecon: lecture.lecon, titre: lecture.titre, mode: 'synthese', secondes: sec });
+  lecture = null;
+}
+addEventListener('pagehide', finLecture);
+// Synthèse du cours : l'essentiel, les points importants, les schémas, le vocabulaire du jour
+function syntheseHTML(y) {
+  return `<div class="bloc-s syn"><span class="eyebrow">La synthèse du cours</span>
+    <div class="syn-ess"><b>L'essentiel</b><p>${esc(y.e)}</p></div>
+    <div class="syn-pts"><b>Les points importants</b><ul>${y.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    ${(y.s || []).map(id => `<figure class="schema" data-sch="${id}"></figure>`).join('')}
+    <div class="syn-voc"><b>Le vocabulaire du jour</b><dl>${y.v.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>
+  </div>`;
 }
 
 // ---------- Modules (leçons d'un thème) ----------
@@ -297,7 +323,7 @@ function ecranBienvenue(fin) {
       <label for="i-groupe">Ton groupe</label><select id="i-groupe" name="groupe" required><option value="">Choisir</option>${S.groupes.map(([v, l]) => `<option value="${v}" ${id.groupe === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <div class="info">
         <b>Ce que l'application transmet à ton formateur</b>
-        <p>Ton prénom, ton nom, ton mail et ton groupe ; pour chaque activité : la date, le temps passé, tes réponses et tes scores par notion.</p>
+        <p>Ton prénom, ton nom, ton mail et ton groupe ; pour chaque activité : la date, le temps passé, tes réponses et tes scores par notion ; les synthèses de cours que tu ouvres et le temps passé à les lire.</p>
         <p><b>Pourquoi :</b> suivre ta progression et adapter les séances. <b>Qui les voit :</b> ton formateur et l'équipe pédagogique de ${esc(S.responsable)}. <b>Combien de temps :</b> ${esc(S.conservation)}.</p>
         <p>Tu peux demander à consulter, corriger ou supprimer tes données ${S.contact ? `en écrivant à <b>${esc(S.contact)}</b>` : 'auprès de ton formateur'}.</p>
       </div>

@@ -17,3 +17,9 @@ export async function toutesQuestions() {
   const fichiers = [...new Set(Object.values(m.lecons).filter(l => l.fichier).map(l => l.fichier))];
   return (await Promise.all(fichiers.map(getFichier))).flat();
 }
+// Synthèses de cours d'un groupe (un fichier par territoire, chargé seulement pour ce groupe)
+const syntheses = {};
+export async function getSyntheses(g) {
+  if (!syntheses[g]) syntheses[g] = fetch(new URL('syntheses/' + g + '.json', base)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return syntheses[g];
+}
