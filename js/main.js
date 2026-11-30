@@ -144,9 +144,11 @@ function finLecture() {
 addEventListener('pagehide', finLecture);
 // Synthèse du cours : l'essentiel, les points importants, les schémas, le vocabulaire du jour
 function syntheseHTML(y) {
-  return `<div class="bloc-s syn"><span class="eyebrow">La synthèse du cours</span>
-    <div class="syn-ess"><b>L'essentiel</b><p>${esc(y.e)}</p></div>
-    <div class="syn-pts"><b>Les points importants</b><ul>${y.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  // En lecture adaptée : version courte et simple, si elle existe pour cette séance
+  const fa = store.reglages().dys === 'oui' && y.fe;
+  return `<div class="bloc-s syn"><span class="eyebrow">La synthèse du cours${fa ? ' · facile à lire' : ''}</span>
+    <div class="syn-ess"><b>L'essentiel</b><p>${esc(fa ? y.fe : y.e)}</p></div>
+    <div class="syn-pts"><b>Les points importants</b><ul>${(fa ? y.fp : y.p).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     ${(y.s || []).map(id => `<figure class="schema" data-sch="${id}"></figure>`).join('')}
     <div class="syn-voc"><b>Le vocabulaire du jour</b><dl>${y.v.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>
   </div>`;
@@ -394,7 +396,7 @@ async function ecranReglages() {
   const dysBtn = document.createElement('button'); dysBtn.type = 'button'; dysBtn.className = 'dys-btn';
   dysBtn.innerHTML = '<b aria-hidden="true">Aa</b><span>Lecture adaptée</span>';
   dysBtn.setAttribute('aria-label', 'Lecture adaptée aux personnes dyslexiques');
-  dysBtn.addEventListener('click', () => { store.setReglage('dys', store.reglages().dys === 'oui' ? 'non' : 'oui'); appliquerReglages(); if ((location.hash || '#accueil') === '#reglages') ecranReglages(); });
+  dysBtn.addEventListener('click', () => { store.setReglage('dys', store.reglages().dys === 'oui' ? 'non' : 'oui'); appliquerReglages(); if (M && !app.classList.contains('en-activite')) router(); });
   document.body.appendChild(dysBtn);
   appliquerReglages();
   try { M = await getModules(); }
