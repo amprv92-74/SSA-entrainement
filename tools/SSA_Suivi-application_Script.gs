@@ -15,8 +15,14 @@ function doPost(e) {
   try {
     const evts = JSON.parse(e.postData.contents);
     const ss = classeur_();
+    // Anti-doublon : un téléphone mis en veille pendant l'envoi renvoie sa file à la connexion suivante.
+    // Chaque événement déjà reçu (même identifiant, ou même date + type + mail + leçon) est ignoré.
+    const cache = CacheService.getScriptCache();
     (Array.isArray(evts) ? evts : [evts]).forEach(ev => {
       const s = ev.stagiaire || {};
+      const cle = 'ev:' + (ev.id || [ev.date, ev.type, s.mail, ev.lecon || ''].join('|')).slice(0, 240);
+      if (cache.get(cle) || dejaRecu_(ss, 'Groupe ' + (s.groupe || 'inconnu'), ev, s)) return;
+      cache.put(cle, '1', 21600);
       const sh = feuille_(ss, 'Groupe ' + (s.groupe || 'inconnu'), ENTETES);
       const notions = ev.notions ? Object.keys(ev.notions).map(n => n + ' : ' + ev.notions[n].statut + ' (' + ev.notions[n].pts + '/' + ev.notions[n].n + ')').join(' | ') : '';
       const rep = ev.reponses ? ev.reponses.map(r => r.id + '=' + (r.ok ? 'juste' : 'faux') + (r.essai === 2 ? ' (2e essai)' : '') + (r.cert ? ' [' + r.cert + ']' : '')).join(' ; ') : '';
@@ -27,6 +33,14 @@ function doPost(e) {
     });
     return ContentService.createTextOutput('ok');
   } finally { lock.releaseLock(); }
+}
+
+// Vérifie dans les 300 dernières lignes du groupe si l'événement y est déjà (même date appareil, type, mail, leçon)
+function dejaRecu_(ss, nom, ev, s) {
+  const sh = ss.getSheetByName(nom); if (!sh || sh.getLastRow() < 2) return false;
+  const n = Math.min(300, sh.getLastRow() - 1), debut = sh.getLastRow() - n + 1;
+  const v = sh.getRange(debut, 2, n, 6).getDisplayValues();
+  return v.some(r => r[0] === String(ev.date) && r[1] === ev.type && String(r[4]).toLowerCase() === String(s.mail || '').toLowerCase() && r[5] === (ev.lecon || ''));
 }
 
 // Feuille « Stagiaires » : une ligne par stagiaire, cumuls mis à jour à chaque événement

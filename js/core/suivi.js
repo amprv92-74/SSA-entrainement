@@ -13,7 +13,8 @@ export const suivi = {
   noter(type, donnees) {
     const id = this.identite(); if (!id) return;
     const f = lire(KEY_FILE, []);
-    f.push({ type, date: new Date().toISOString(), version, stagiaire: { prenom: id.prenom, nom: id.nom, mail: id.mail, groupe: id.groupe, appareil: id.appareil }, ...donnees });
+    // id unique : permet au script du Sheet d'ignorer un événement renvoyé deux fois
+    f.push({ id: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)), type, date: new Date().toISOString(), version, stagiaire: { prenom: id.prenom, nom: id.nom, mail: id.mail, groupe: id.groupe, appareil: id.appareil }, ...donnees });
     ecrire(KEY_FILE, f.slice(-500)); this.envoyer();
   },
   enAttente: () => lire(KEY_FILE, []).length,
