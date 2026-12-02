@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "themes": [
     {
       "id": "surveillance",
@@ -281,7 +281,8 @@
             "Calculer la valeur calorique de ton petit-déjeuner",
             "Évaluer sa qualité avec la jauge du réservoir",
             "Comparer à la dépense du circuit (MET)"
-          ]
+          ],
+          "rattrapage": true
         }
       ]
     },
