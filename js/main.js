@@ -87,6 +87,8 @@ async function ecranAccueil() {
 // ---------- Territoire : où on en est, puis un dossier par date d'intervention (un seul groupe affiché) ----------
 const ICONE_BLOC = b => (M.blocs && M.blocs[b] && M.blocs[b].icone) || 'cube3d';
 const dateFR = (d, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', o);
+// Séance non tenue à rattraper : la date d'origine sert d'identifiant, l'affichage dit « date à fixer »
+const quand = (s, o) => s.rattrapage ? 'Rattrapage · date à fixer' : dateFR(s.date, o);
 const ETAT = { fait: 'Fait', prochaine: 'Prochaine séance', 'a-venir': 'À venir' };
 // Ordre des dossiers : la prochaine séance en tête, puis les séances faites de la plus récente à la plus ancienne, puis celles à venir
 function ordreSeances(p) {
@@ -106,7 +108,7 @@ async function ecranGroupe(g) {
       const nb = (s.lecons || []).length;
       return `<a class="dossier ${s.etat}" href="#groupe-${g}/${s.date}">
         <span class="dic">${voxelSVG(ICONE_BLOC(s.bloc))}</span>
-        <span class="dtx"><i class="etat-tag">${s.etat === 'fait' ? '✓ Fait' : ETAT[s.etat]}</i><small>${dateFR(s.date)} · ${esc(s.bloc)}</small><b>${esc(s.titre)}</b>
+        <span class="dtx"><i class="etat-tag">${s.etat === 'fait' ? '✓ Fait' : ETAT[s.etat]}</i><small>${quand(s)} · ${esc(s.bloc)}</small><b>${esc(s.titre)}</b>
         <em>${nb ? nb + (nb > 1 ? ' activités' : ' activité') : 'Contenu de la séance'}</em></span><span class="go">›</span></a>`;
     }).join('')}</div>
   </div>`;
@@ -127,7 +129,7 @@ async function ecranSeance(g, d) {
   main.innerHTML = `<div class="scr">
     <div class="topbar"><a class="round" href="#groupe-${g}" aria-label="Retour aux séances du groupe">‹</a><span class="eyebrow">Groupe ${g} · ${esc(p.lieu)}</span><span></span></div>
     <div class="seance-tete"><span class="sic">${voxelSVG(ICONE_BLOC(s.bloc))}</span>
-      <div><small>${esc(s.bloc)}${bloc.nom ? ' · ' + esc(bloc.nom) : ''}</small><h1>${esc(s.titre)}</h1><p>${dateFR(s.date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${ETAT[s.etat]}</p></div></div>
+      <div><small>${esc(s.bloc)}${bloc.nom ? ' · ' + esc(bloc.nom) : ''}</small><h1>${esc(s.titre)}</h1><p>${quand(s, { weekday: 'long', day: 'numeric', month: 'long' })} · ${ETAT[s.etat]}</p></div></div>
     ${(s.vu || []).length ? `<div class="bloc-s"><span class="eyebrow">${s.etat === 'fait' ? "Ce qu'on a vu" : 'Ce que tu vas voir'}</span><ul class="vu">${s.vu.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>` : ''}
     ${s.anatomie ? `<div class="bloc-s"><span class="eyebrow">Anatomie · atlas 3D</span><a class="ligne-exam atlas-lien" href="#anatomie/${s.anatomie}"><span><small>Les missions de la séance, à faire dans l'atlas</small><b>Le cours d'anatomie avec l'atlas 3D</b></span><span>›</span></a></div>` : ''}
     ${syn ? syntheseHTML(syn) : ''}
