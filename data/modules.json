@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "themes": [
     {
       "id": "surveillance",
@@ -28,6 +28,7 @@
         "bc6-filieres-suite",
         "bc6-filieres-stretching",
         "bc6-circuit-training",
+        "fiche-circuit",
         "bc6-revision",
         "bc6-carburant",
         "outil-carburant",
@@ -202,6 +203,12 @@
       "fichier": "anat-atlas-s3",
       "difficulte": 2,
       "nb": 15
+    },
+    "fiche-circuit": {
+      "titre": "Fiche de préparation · circuit training",
+      "format": "fiche",
+      "fiche": "circuit-training",
+      "desc": "Le circuit en 6 ateliers, puis une fiche par exercice"
     }
   },
   "examen": {
@@ -315,6 +322,9 @@
             "Les curseurs d'un circuit : effort, récupération, ateliers",
             "Choisir la filière que tu fais travailler",
             "Le gainage et la pratique en salle"
+          ],
+          "plus": [
+            "fiche-circuit"
           ]
         },
         {
@@ -400,6 +410,7 @@
           ],
           "anatomie": "s1",
           "plus": [
+            "fiche-circuit",
             "anat-atlas-s1"
           ]
         }
@@ -450,6 +461,9 @@
           "vu": [
             "Reprise de la surcompensation",
             "Le circuit training"
+          ],
+          "plus": [
+            "fiche-circuit"
           ]
         },
         {

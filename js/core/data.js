@@ -30,3 +30,9 @@ export async function getCoursAnatomie() {
   if (!anatomie) anatomie = fetch(new URL('cours/anatomie-atlas.json', base)).then(r => r.json()).catch(e => { anatomie = null; throw e; });
   return anatomie;
 }
+// Fiches de préparation (circuit training…) : une fiche de séance et une fiche par exercice
+const fiches = {};
+export async function getFiche(id) {
+  if (!fiches[id]) fiches[id] = fetch(new URL('fiches/' + id + '.json', base)).then(r => r.json()).catch(e => { delete fiches[id]; throw e; });
+  return fiches[id];
+}

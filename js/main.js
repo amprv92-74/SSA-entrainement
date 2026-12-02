@@ -1,5 +1,5 @@
 // Application SSA : navigation, écrans, sessions. Contenus dans data/, moteur dans pedagogy/, rendus dans questions/ et 3d/.
-import { getModules, getFichier, toutesQuestions, getSyntheses, getCoursAnatomie } from './core/data.js';
+import { getModules, getFichier, toutesQuestions, getSyntheses, getCoursAnatomie, getFiche } from './core/data.js';
 import { plonger } from './ui/plongee.js';
 import { store } from './core/store.js';
 import { tirageLecon, tirageExamen, bilan, statut, STATUTS, melange, estJuste } from './pedagogy/engine.js';
@@ -33,6 +33,8 @@ async function router() {
   if (session && session.timer) clearInterval(session.timer);
   session = null;
   const r = (location.hash || '#accueil').slice(1);
+  const mf = r.match(/^fiche\/([\w-]+)(?:\/([\w-]+))?$/);
+  if (mf) { nav('modules'); app.dataset.terr = ''; app.classList.remove('en-activite'); await ecranFiche(mf[1], mf[2]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const ma = r.match(/^anatomie\/(s\d)$/);
   if (ma) { nav('modules'); app.dataset.terr = (suivi.identite() || {}).groupe || ''; app.classList.remove('en-activite'); await ecranAnatomie(ma[1]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const mg = r.match(/^groupe-(\w+)(?:\/(\d{4}-\d{2}-\d{2}))?$/);
@@ -114,6 +116,7 @@ async function ecranSeance(g, d) {
   if (!s) return aller('groupe-' + g);
   const ici = `groupe-${g}/${d}`, bloc = (M.blocs && M.blocs[s.bloc]) || {};
   const act = id => { const l = M.lecons[id]; if (!l) return '';
+    if (l.format === 'fiche') return `<a class="lesson" href="#fiche/${l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
     if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
     const best = store.meilleur(id);
     return `<button type="button" class="lesson" data-l="${id}"><div class="grow"><h3>${l.format === '3d' ? '<span class="b3d">3D</span> ' : ''}${esc(l.titre)}</h3><p>Questionnaire · ${diff(l.difficulte || 1)}</p>
@@ -149,13 +152,15 @@ function finLecture() {
   lecture = null;
 }
 addEventListener('pagehide', finLecture);
+// Un tableau devient une liste de fiches : la 1re colonne en titre, les autres avec leur intitulé (lisible sur téléphone)
+const tableau = ([tete, ...lignes]) => `<div class="syn-tb">${lignes.map(l => `<div><b>${esc(l[0])}</b>${l.slice(1).map((c, i) => c ? `<p>${tete[i + 1] ? `<i>${esc(tete[i + 1])}</i>` : ''}${esc(c)}</p>` : '').join('')}</div>`).join('')}</div>`;
+// Une partie repliable : titre, texte, liste, tableau
+const partie = (b, ouvert) => `<details ${ouvert ? 'open' : ''}><summary><h3>${esc(b.h)}</h3></summary>${b.l ? `<ul>${b.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.tb ? tableau(b.tb) : ''}${b.x ? `<p>${esc(b.x)}</p>` : ''}</details>`;
 // Synthèse du cours : ce qu'il faut retenir, l'essentiel, les points importants, les schémas,
 // la partie « Pour comprendre » (théorie du module) et le vocabulaire du jour
 function syntheseHTML(y) {
   // En lecture adaptée : version courte et simple, si elle existe pour cette séance
   const fa = store.reglages().dys === 'oui' && y.fe;
-  // Un tableau devient une liste de fiches : la 1re colonne en titre, les autres avec leur intitulé (lisible sur téléphone)
-  const tableau = ([tete, ...lignes]) => `<div class="syn-tb">${lignes.map(l => `<div><b>${esc(l[0])}</b>${l.slice(1).map((c, i) => c ? `<p><i>${esc(tete[i + 1])}</i>${esc(c)}</p>` : '').join('')}</div>`).join('')}</div>`;
   // Chaque partie se replie : la première est ouverte, les autres s'ouvrent d'un toucher
   const theorie = (y.t || []).map((b, i) => `<details ${i ? '' : 'open'}><summary><h3>${esc(b.h)}</h3></summary>${b.x ? `<p>${esc(b.x)}</p>` : ''}${b.l ? `<ul>${b.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.tb ? tableau(b.tb) : ''}${b.c ? `<a class="voir-atlas" href="#anatomie/${b.c}">Voir dans l'atlas 3D : séance ${b.c.slice(1)} du cours d'anatomie ›</a>` : ''}</details>`).join('');
   return `<div class="bloc-s syn"><span class="eyebrow">La synthèse du cours${fa ? ' · facile à lire' : ''}</span>
@@ -205,6 +210,51 @@ async function ecranAnatomie(id) {
   nettoyer = finLecture;
 }
 
+// ---------- Fiche de préparation (circuit training) : la séance, puis une fiche par exercice ----------
+// Contenu neutre (aucun territoire), chaque terme technique défini dans le vocabulaire de la fiche.
+async function ecranFiche(id, ex) {
+  let F; try { F = await getFiche(id); } catch (e) { main.innerHTML = '<div class="scr"><p>Fiche indisponible hors ligne pour l\'instant. Reconnecte-toi puis réessaie.</p></div>'; return; }
+  const voc = `<div class="syn-voc"><b>Les mots de la fiche</b><dl>${F.vocabulaire.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>`;
+  const a = ex && F.ateliers.find(x => x.id === ex);
+  if (ex && !a) return aller('fiche/' + id);
+  if (!a) {
+    main.innerHTML = `<div class="scr fiche">
+      <div class="topbar"><a class="round" href="#modules" aria-label="Retour aux modules">‹</a><span class="eyebrow">BC6 · Préparation physique</span><span></span></div>
+      <div class="seance-tete"><span class="sic">${voxelSVG('haltere')}</span><div><small>Fiche de préparation de séance</small><h1>${esc(F.titre.replace('Fiche de préparation · c', 'C'))}</h1><p>${esc(F.sous_titre)}</p></div></div>
+      <div class="syn-ess"><b>À quoi sert cette fiche</b><p>${esc(F.intro)}</p></div>
+      <div class="syn-ret"><b>L'ordre des décisions</b><ol>${F.ordre.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <span class="eyebrow">Les ateliers du circuit</span>
+      <div class="ateliers">${F.ateliers.map(x => `<a class="atelier" href="#fiche/${id}/${x.id}"><span class="mn">${x.n}</span><span><b>${esc(x.nom)}</b><small>${esc(x.muscles)} · allégé : ${esc(x.allegee.replace(/\.$/, '').toLowerCase())}</small></span><span class="go">›</span></a>`).join('')}</div>
+      <p class="small">Touche un atelier pour ouvrir sa fiche complète.</p>
+      <div class="syn-th"><b>La fiche de préparation</b><small>Remplie avec le circuit du cours · touche un titre pour l'ouvrir</small>${F.preparation.map((b, i) => partie(b, i === 0)).join('')}</div>
+      ${voc}<p class="note">${esc(F.statut)}</p></div>`;
+  } else {
+    const i = F.ateliers.indexOf(a), prec = F.ateliers[i - 1], suiv = F.ateliers[i + 1];
+    const parties = [
+      { h: 'Le cadre', tb: [['Repère', ''], ['Place dans le circuit', `Atelier ${a.n} sur ${F.ateliers.length} · ${a.place}`], ['Méthode', a.methode], ['Matériel', a.sans_materiel ? 'Élastique. ' + a.sans_materiel : 'Tapis ou sol propre.']] },
+      { h: 'La capacité et les muscles', tb: [['Repère', ''], ['Capacité visée', "L'endurance, côté filière lactique (force-endurance au poids du corps)."], ['Muscles', a.muscles], ['Chaîne musculaire', a.chaine], ['Lien avec la natation', a.natation], ['Son antagoniste', a.antagoniste]] },
+      { h: "L'objectif et le but", tb: [['Repère', ''], ["L'objectif (fiche de l'éducateur)", 'Maintenir le nombre de répétitions sur les 3 tours, avec moins de 20 % de baisse entre le tour 1 et le tour 3.'], ['Le but (annoncé au pratiquant)', a.but]] },
+      { h: 'Les 5 curseurs', tb: [['Curseur', ''], ["Durée d'effort", a.effort], ['Intensité', a.intensite], ['Récupération', a.transition], ['Ateliers et tours', a.tours], ['Ordre', a.place]] },
+      { h: 'La consigne, mot à mot', l: ['Pourquoi : ' + a.pourquoi, 'Comment : ' + a.comment, 'Version allégée annoncée à tous : ' + a.allegee] },
+      { h: 'Les critères de réussite', l: a.criteres },
+      { h: 'Ce que j\'observe, ce que je dis', tb: [["Ce que j'observe", 'Ce que je dis'], ...a.erreurs] },
+      { h: 'Sécurité et pilotage', l: [a.securite, 'Ressenti visé : 8 sur 10 en fin de série. Pas d\'apnée bloquée : on souffle pendant l\'effort.', 'Quand le geste se dégrade : version allégée. On allège, on ne s\'arrête pas.'] },
+      { h: 'Les versions', tb: [['Version', ''], ['Allégée', a.allegee], ['Normale', a.nom + ', réglage du circuit.'], ['Plus exigeante', a.exigeante]] },
+      { h: "L'indicateur", x: 'Note tes répétitions à chaque tour et ton ressenti après chaque tour. Elles baissent trop vite : récupération trop courte. Elles ne baissent pas : intensité peut-être trop basse.' },
+      { h: 'Après le circuit : étirer ce qui a travaillé', x: a.etirement + ' Étirements doux et tenus, sans douleur.' }
+    ];
+    main.innerHTML = `<div class="scr fiche">
+      <div class="topbar"><a class="round" href="#fiche/${id}" aria-label="Retour à la fiche du circuit">‹</a><span class="eyebrow">Fiche exercice · atelier ${a.n} sur ${F.ateliers.length}</span><span></span></div>
+      <div class="seance-tete"><span class="sic">${voxelSVG('haltere')}</span><div><small>Circuit training · ${esc(a.methode)}</small><h1>${esc(a.nom)}</h1><p>${esc(a.effort)} · ${esc(a.intensite.toLowerCase())}</p></div></div>
+      <div class="syn-ret"><b>En une phrase</b><ul><li>${esc(a.pourquoi)}</li><li>Version allégée : ${esc(a.allegee)}</li></ul></div>
+      <div class="syn-th"><b>La fiche de l'exercice</b><small>Tous les éléments de la fiche de préparation, pour cet atelier</small>${parties.map((b, k) => partie(b, k < 2)).join('')}</div>
+      <div class="fiche-nav">${prec ? `<a class="btn sec" href="#fiche/${id}/${prec.id}">‹ ${esc(prec.nom)}</a>` : '<span></span>'}${suiv ? `<a class="btn sec" href="#fiche/${id}/${suiv.id}">${esc(suiv.nom)} ›</a>` : `<a class="btn sec" href="#fiche/${id}">Fiche du circuit ›</a>`}</div>
+      ${voc}<p class="note">${esc(F.statut)}</p></div>`;
+  }
+  lecture = { lecon: 'fiche-' + id + (a ? '-' + a.id : ''), titre: a ? 'Fiche exercice · ' + a.nom : F.titre, debut: Date.now() };
+  nettoyer = finLecture;
+}
+
 // ---------- Modules (leçons d'un thème) ----------
 async function ecranModules() {
   const themes = M.themes.filter(t => t.lecons);
@@ -219,6 +269,7 @@ async function ecranModules() {
       const l = M.lecons[id];
       if (l.verrou) return `<div class="lesson locked"><div><h3>${esc(l.titre)}</h3><p>Se débloque après la séance</p></div><span aria-label="verrouillé">🔒</span></div>`;
       if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
+      if (l.format === 'fiche') return `<a class="lesson" href="#fiche/${l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
       if (l.format === 'cours') return `<a class="lesson" href="#anatomie/${l.cours}"><div class="grow"><h3><span class="b3d">ATLAS 3D</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Cours et missions dans l\'atlas')}</p></div><span class="go">›</span></a>`;
       const best = store.meilleur(id), n = nbQ(id);
       const info = `${l.format === '3d' ? 'Scène 3D' : n + ' questions'}${l.desc && l.format !== '3d' ? ' · ' + esc(l.desc) : ''}`;

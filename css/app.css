@@ -554,3 +554,12 @@ html[data-dys="oui"] .syn-ret{background:#14294F}
 .mission details p{padding:10px 12px;border-radius:10px;background:var(--ok-bg)}
 .mission .btn{align-self:flex-start;text-decoration:none}
 a.lesson{text-decoration:none;color:inherit}
+/* Fiche de préparation et fiches exercices (v1.1) */
+.syn-ret ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.ateliers{display:flex;flex-direction:column;gap:8px}
+.atelier{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--border);border-left:4px solid var(--accent-warm);border-radius:14px;background:var(--bg-elevated);text-decoration:none;color:var(--text)}
+.atelier .mn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700}
+.atelier>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
+.atelier small{color:var(--text-muted);font-size:.82rem}
+.fiche-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fiche-nav .btn{text-decoration:none;font-size:.8rem}
