@@ -337,13 +337,27 @@ async function ecranFicheVierge(id, uid) {
   };
   form.addEventListener('input', sauver); form.addEventListener('change', sauver);
   main.querySelector('[data-a=suppr]').addEventListener('click', e => confirmer(e.target, 'Supprimer cette fiche de ton téléphone ?', () => { garderFiches(mesFiches().filter(y => y.uid !== uid)); aller(`fiche/${id}/vierge`); }));
-  main.querySelector('[data-a=envoyer]').addEventListener('click', e => {
+  // Texte lisible dans le tableau de suivi du formateur (colonne Titre) : une rubrique par ligne
+  const texteFiche = x => CHAMPS_FICHE.filter(([k]) => (x.v[k] || '').trim()).map(([k, , lib]) => `${lib} : ${x.v[k].trim()}`).join('\n');
+  // Anti-doublon : le bouton reste désactivé tant que la fiche n'a pas changé depuis le dernier envoi
+  const btn = main.querySelector('[data-a=envoyer]');
+  const etatBouton = () => {
+    const x = mesFiches().find(y => y.uid === uid), deja = !!x && x.envoye === texteFiche(x);
+    btn.disabled = deja; btn.textContent = deja ? 'Envoyée à ton formateur' : (x && x.envoi ? 'Renvoyer la fiche corrigée' : 'Envoyer à mon formateur');
+  };
+  // Fiches envoyées avant la v1.2.2 : on considère le contenu actuel comme déjà envoyé
+  if (f.envoi && f.envoye == null) { const l = mesFiches(), y = l.find(z => z.uid === uid); y.envoye = texteFiche(y); garderFiches(l); }
+  form.addEventListener('input', etatBouton); form.addEventListener('change', etatBouton); etatBouton();
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return;
     sauver(); const x = mesFiches().find(y => y.uid === uid);
     if (!(x.v.nom || '').trim()) { enreg.textContent = "Donne d'abord un nom à l'atelier"; form.elements.nom.focus(); return; }
-    // Texte lisible dans le tableau de suivi du formateur (colonne Titre) : une rubrique par ligne
-    const texte = CHAMPS_FICHE.filter(([k]) => (x.v[k] || '').trim()).map(([k, , lib]) => `${lib} : ${x.v[k].trim()}`).join('\n');
+    const texte = texteFiche(x);
+    if (x.envoye === texte) return etatBouton();
+    btn.disabled = true; // coupe les appuis répétés avant même l'enregistrement
     suivi.noter('fiche', { lecon: 'fiche-atelier-' + id, titre: texte, mode: 'fiche atelier' });
-    const l = mesFiches(); l.find(y => y.uid === uid).envoi = new Date().toISOString(); garderFiches(l);
+    const l = mesFiches(), y = l.find(z => z.uid === uid); y.envoi = new Date().toISOString(); y.envoye = texte; garderFiches(l);
+    etatBouton();
     enreg.textContent = navigator.onLine ? 'Envoyée à ton formateur' : 'Envoi à la prochaine connexion';
   });
 }
