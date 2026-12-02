@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "themes": [
     {
       "id": "surveillance",
@@ -29,6 +29,7 @@
         "bc6-filieres-stretching",
         "bc6-circuit-training",
         "fiche-circuit",
+        "fiche-atelier-vierge",
         "bc6-revision",
         "bc6-carburant",
         "outil-carburant",
@@ -209,6 +210,12 @@
       "format": "fiche",
       "fiche": "circuit-training",
       "desc": "Le circuit en 6 ateliers, puis une fiche par exercice"
+    },
+    "fiche-atelier-vierge": {
+      "titre": "Ma fiche d'atelier · circuit training",
+      "format": "fiche",
+      "fiche": "circuit-training/vierge",
+      "desc": "Fiche vierge à remplir, enregistrée sur ton téléphone, à envoyer à ton formateur"
     }
   },
   "examen": {

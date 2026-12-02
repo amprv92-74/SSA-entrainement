@@ -563,3 +563,12 @@ a.lesson{text-decoration:none;color:inherit}
 .atelier small{color:var(--text-muted);font-size:.82rem}
 .fiche-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .fiche-nav .btn{text-decoration:none;font-size:.8rem}
+/* Fiche d'atelier vierge (v1.2) */
+.fiche-form fieldset{margin:0 0 10px;padding:12px 14px;border:1.5px solid var(--border);border-left:4px solid var(--accent-warm);border-radius:14px;background:var(--bg-elevated);display:flex;flex-direction:column;gap:6px;min-width:0}
+.fiche-form legend{font-family:var(--font-heading);font-weight:700;color:var(--accent);padding:0 6px}
+.fiche-form .aide{color:var(--text-muted);font-size:.8rem;margin-top:-4px}
+.fiche-form textarea{font:inherit;color:var(--fg);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;resize:vertical}
+.fiche-form textarea:focus{border-color:var(--accent);outline:none}
+.fiche .enreg{color:var(--teal-ink);font-weight:700;text-align:right}
+
+.atelier .mn.pct{width:auto;min-width:46px;border-radius:15px;padding:0 6px;font-size:.8rem;white-space:nowrap}

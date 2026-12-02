@@ -33,6 +33,8 @@ async function router() {
   if (session && session.timer) clearInterval(session.timer);
   session = null;
   const r = (location.hash || '#accueil').slice(1);
+  const mv = r.match(/^fiche\/([\w-]+)\/vierge(?:\/(\w+))?$/);
+  if (mv) { nav('modules'); app.dataset.terr = ''; app.classList.remove('en-activite'); await ecranFicheVierge(mv[1], mv[2]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const mf = r.match(/^fiche\/([\w-]+)(?:\/([\w-]+))?$/);
   if (mf) { nav('modules'); app.dataset.terr = ''; app.classList.remove('en-activite'); await ecranFiche(mf[1], mf[2]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const ma = r.match(/^anatomie\/(s\d)$/);
@@ -226,6 +228,7 @@ async function ecranFiche(id, ex) {
       <span class="eyebrow">Les ateliers du circuit</span>
       <div class="ateliers">${F.ateliers.map(x => `<a class="atelier" href="#fiche/${id}/${x.id}"><span class="mn">${x.n}</span><span><b>${esc(x.nom)}</b><small>${esc(x.muscles)} · allégé : ${esc(x.allegee.replace(/\.$/, '').toLowerCase())}</small></span><span class="go">›</span></a>`).join('')}</div>
       <p class="small">Touche un atelier pour ouvrir sa fiche complète.</p>
+      <a class="ligne-exam atlas-lien" href="#fiche/${id}/vierge"><span><small>Remplis ta propre fiche, elle est enregistrée sur ton téléphone</small><b>Ma fiche d'atelier vierge</b></span><span>›</span></a>
       <div class="syn-th"><b>La fiche de préparation</b><small>Remplie avec le circuit du cours · touche un titre pour l'ouvrir</small>${F.preparation.map((b, i) => partie(b, i === 0)).join('')}</div>
       ${voc}<p class="note">${esc(F.statut)}</p></div>`;
   } else {
@@ -253,6 +256,94 @@ async function ecranFiche(id, ex) {
   }
   lecture = { lecon: 'fiche-' + id + (a ? '-' + a.id : ''), titre: a ? 'Fiche exercice · ' + a.nom : F.titre, debut: Date.now() };
   nettoyer = finLecture;
+}
+
+// ---------- Fiche d'atelier vierge : le stagiaire la remplit dans l'app ----------
+// Mêmes rubriques que la fiche par exercice. Enregistrée sur l'appareil à chaque frappe,
+// envoyée au formateur (suivi) quand le stagiaire le décide.
+const KEY_FICHES = 'ssa-fiches-atelier';
+const mesFiches = () => { try { return JSON.parse(localStorage.getItem(KEY_FICHES)) || []; } catch (e) { return []; } };
+const garderFiches = l => { try { localStorage.setItem(KEY_FICHES, JSON.stringify(l)); } catch (e) {} };
+const CAPACITES = ['Endurance', 'Force', 'Vitesse', 'Souplesse', 'Coordination'];
+const FILIERES = ['Anaérobie alactique', 'Anaérobie lactique', 'Aérobie', 'Sans objet (pas l\'endurance)'];
+const METHODES = ['Classique 40/20', 'Pyramidal', 'Tabata', 'Intermittent 30/30', 'EMOM', 'AMRAP', 'Superset agoniste / antagoniste', 'Autre'];
+// [clé, rubrique, libellé, aide (définitions comprises), type : t = ligne, z = zone de texte, ou liste de choix]
+const CHAMPS_FICHE = [
+  ['nom', 'Le cadre', "Nom de l'atelier", 'Exemple : squat au poids du corps.', 't'],
+  ['place', 'Le cadre', 'Place dans le circuit', "Numéro de l'atelier et pourquoi à cet endroit (bas, haut, tronc alternés ; pousser puis tirer).", 'z'],
+  ['materiel', 'Le cadre', 'Matériel', 'Ce dont tu as besoin, et ce que tu fais si tu ne l\'as pas.', 't'],
+  ['capacite', 'La capacité et les muscles', 'Capacité visée', "Une seule des 5 capacités physiques de base, les qualités que l'entraînement peut modifier.", CAPACITES],
+  ['filiere', 'La capacité et les muscles', 'Filière (si endurance)', "La voie que le muscle utilise pour refabriquer son énergie. Alactique : 5 à 10 s maximal. Lactique : 30 s à 1 min 30, très dur. Aérobie : long et modéré.", FILIERES],
+  ['muscles', 'La capacité et les muscles', 'Muscles sollicités', 'Les muscles principaux qui travaillent.', 't'],
+  ['chaine', 'La capacité et les muscles', 'Chaîne musculaire', 'Plusieurs muscles qui travaillent ensemble : antérieure (devant), postérieure (derrière), latérale (côté), croisées (épaule et hanche opposée).', 't'],
+  ['natation', 'La capacité et les muscles', 'Lien avec la natation ou le sauvetage', 'Le geste du métier que cet atelier prépare.', 't'],
+  ['antagoniste', 'La capacité et les muscles', 'Son antagoniste', "L'atelier qui fait le mouvement inverse (pousser / tirer) pour équilibrer l'articulation.", 't'],
+  ['objectif', "L'objectif et le but", "L'objectif (pour l'éducateur)", 'La transformation visée. Qui, quoi, dans quelles conditions, à quel niveau.', 'z'],
+  ['but', "L'objectif et le but", 'Le but (annoncé au pratiquant)', 'Ce que le pratiquant doit réussir, dans ses mots, vérifiable par lui.', 'z'],
+  ['effort', 'Les 5 curseurs', "Durée d'effort", 'En secondes ou en répétitions.', 't'],
+  ['intensite', 'Les 5 curseurs', 'Intensité', "Ressenti visé de 0 à 10 (RPE, Rating of Perceived Exertion : la note que tu donnes à ton effort).", 't'],
+  ['recup', 'Les 5 curseurs', 'Récupération', "Transition entre ateliers et pause entre les tours.", 't'],
+  ['tours', 'Les 5 curseurs', 'Ateliers et tours', "Combien d'ateliers dans le circuit, combien de tours.", 't'],
+  ['ordre', 'Les 5 curseurs', 'Ordre', "Ce qui vient avant et après cet atelier.", 't'],
+  ['methode', 'La méthode', 'Méthode', "40/20 : 40 s d'effort, 20 s pour changer. Tabata : 8 × (20 s très intense, 10 s de pause). EMOM (Every Minute On the Minute) : une tâche au début de chaque minute. AMRAP (As Many Rounds As Possible) : le plus de tours possible dans un temps fixé.", METHODES],
+  ['pourquoi', 'La consigne, mot à mot', 'Pourquoi (dit en premier)', 'À un public adulte, on dit pourquoi avant de dire comment.', 'z'],
+  ['comment', 'La consigne, mot à mot', 'Comment', 'La consigne telle que tu la diras, avec le repère de sécurité.', 'z'],
+  ['criteres', 'Les critères de réussite', 'Critères de réussite', "Ce que tu vois quand l'exercice est bien fait. Un critère par ligne.", 'z'],
+  ['erreurs', "Ce que j'observe, ce que je dis", 'Erreurs fréquentes et ce que tu dis', 'Une erreur par ligne, puis ta phrase de correction.', 'z'],
+  ['securite', 'Sécurité et pilotage', 'Sécurité', "Le risque principal, ce que tu surveilles des yeux, ce que tu fais si quelqu'un a mal.", 'z'],
+  ['allegee', 'Les versions', 'Version allégée', 'Plus facile, pour continuer sans s\'arrêter quand la fatigue arrive. Annoncée à tous.', 't'],
+  ['exigeante', 'Les versions', 'Version plus exigeante', 'Une seule variable changée à la fois.', 't'],
+  ['indicateur', "L'indicateur", 'Je saurai que ça marche si…', 'Ce que chacun relève : répétitions à chaque tour, ressenti après chaque tour.', 'z'],
+  ['etirement', 'Après le circuit', 'Étirements de fin', 'Les groupes musculaires qui ont travaillé, étirés doucement, sans douleur.', 't']
+];
+async function ecranFicheVierge(id, uid) {
+  const liste = mesFiches();
+  if (!uid) {
+    main.innerHTML = `<div class="scr fiche">
+      <div class="topbar"><a class="round" href="#fiche/${id}" aria-label="Retour à la fiche du circuit">‹</a><span class="eyebrow">Circuit training · ma fiche</span><span></span></div>
+      <h1>Mes fiches d'atelier</h1>
+      <p class="note">Une fiche vierge avec les mêmes rubriques que les fiches exercices. Ce que tu écris est enregistré sur ton téléphone. Quand ta fiche est prête, envoie-la à ton formateur.</p>
+      <button type="button" class="btn gold large" data-a="nouvelle">Nouvelle fiche d'atelier</button>
+      <div class="ateliers">${liste.map(f => `<a class="atelier" href="#fiche/${id}/vierge/${f.uid}"><span class="mn pct">${esc(String(Math.round(100 * CHAMPS_FICHE.filter(c => (f.v[c[0]] || '').trim()).length / CHAMPS_FICHE.length)))}%</span><span><b>${esc(f.v.nom || 'Atelier sans nom')}</b><small>${f.envoi ? 'Envoyée le ' + new Date(f.envoi).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : 'Pas encore envoyée'}</small></span><span class="go">›</span></a>`).join('')}</div>
+      ${liste.length ? '' : '<p class="small">Pas encore de fiche. Commence par une nouvelle fiche.</p>'}
+      <p class="small">Besoin d'un exemple ? <a href="#fiche/${id}">Les fiches exercices du circuit</a> sont remplies.</p></div>`;
+    main.querySelector('[data-a=nouvelle]').addEventListener('click', () => {
+      const f = { uid: Date.now().toString(36), cree: new Date().toISOString(), v: {} };
+      garderFiches([f, ...mesFiches()]); aller(`fiche/${id}/vierge/${f.uid}`);
+    });
+    return;
+  }
+  const f = liste.find(x => x.uid === uid); if (!f) return aller(`fiche/${id}/vierge`);
+  const champ = ([k, , lib, aide, type]) => {
+    const v = esc(f.v[k] || ''), att = `id="fa-${k}" name="${k}" aria-describedby="fa-${k}-aide"`;
+    const ctl = Array.isArray(type) ? `<select ${att}><option value="">Choisir</option>${type.map(o => `<option ${f.v[k] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : type === 'z' ? `<textarea ${att} rows="3">${v}</textarea>` : `<input ${att} value="${v}">`;
+    return `<label for="fa-${k}">${esc(lib)}</label><small class="aide" id="fa-${k}-aide">${esc(aide)}</small>${ctl}`;
+  };
+  const rubriques = [...new Set(CHAMPS_FICHE.map(c => c[1]))];
+  main.innerHTML = `<div class="scr fiche">
+    <div class="topbar"><a class="round" href="#fiche/${id}/vierge" aria-label="Retour à mes fiches">‹</a><span class="eyebrow">Ma fiche d'atelier</span><span class="enreg small" aria-live="polite"></span></div>
+    <form class="form fiche-form" novalidate>${rubriques.map(r => `<fieldset><legend>${esc(r)}</legend>${CHAMPS_FICHE.filter(c => c[1] === r).map(champ).join('')}</fieldset>`).join('')}</form>
+    <p class="note">Enregistrée sur ton téléphone à chaque modification. ${f.envoi ? 'Déjà envoyée le ' + new Date(f.envoi).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' : tu peux la renvoyer après correction.' : ''}</p>
+    <div class="cta"><button type="button" class="btn sec" data-a="suppr">Supprimer</button><button type="button" class="btn gold" data-a="envoyer">Envoyer à mon formateur</button></div>
+  </div>`;
+  const form = main.querySelector('form'), enreg = main.querySelector('.enreg');
+  const sauver = () => {
+    const l = mesFiches(), x = l.find(y => y.uid === uid); if (!x) return;
+    CHAMPS_FICHE.forEach(([k]) => { x.v[k] = form.elements[k].value; }); x.modif = new Date().toISOString();
+    garderFiches(l); enreg.textContent = 'Enregistré';
+  };
+  form.addEventListener('input', sauver); form.addEventListener('change', sauver);
+  main.querySelector('[data-a=suppr]').addEventListener('click', e => confirmer(e.target, 'Supprimer cette fiche de ton téléphone ?', () => { garderFiches(mesFiches().filter(y => y.uid !== uid)); aller(`fiche/${id}/vierge`); }));
+  main.querySelector('[data-a=envoyer]').addEventListener('click', e => {
+    sauver(); const x = mesFiches().find(y => y.uid === uid);
+    if (!(x.v.nom || '').trim()) { enreg.textContent = "Donne d'abord un nom à l'atelier"; form.elements.nom.focus(); return; }
+    // Texte lisible dans le tableau de suivi du formateur (colonne Titre) : une rubrique par ligne
+    const texte = CHAMPS_FICHE.filter(([k]) => (x.v[k] || '').trim()).map(([k, , lib]) => `${lib} : ${x.v[k].trim()}`).join('\n');
+    suivi.noter('fiche', { lecon: 'fiche-atelier-' + id, titre: texte, mode: 'fiche atelier' });
+    const l = mesFiches(); l.find(y => y.uid === uid).envoi = new Date().toISOString(); garderFiches(l);
+    enreg.textContent = navigator.onLine ? 'Envoyée à ton formateur' : 'Envoi à la prochaine connexion';
+  });
 }
 
 // ---------- Modules (leçons d'un thème) ----------
@@ -454,7 +545,7 @@ function ecranBienvenue(fin) {
       <label for="i-groupe">Ton groupe</label><select id="i-groupe" name="groupe" required><option value="">Choisir</option>${S.groupes.map(([v, l]) => `<option value="${v}" ${id.groupe === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <div class="info">
         <b>Ce que l'application transmet à ton formateur</b>
-        <p>Ton prénom, ton nom, ton mail et ton groupe ; pour chaque activité : la date, le temps passé, tes réponses et tes scores par notion ; les synthèses et cours que tu ouvres (dont l'atlas 3D) et le temps passé à les lire.</p>
+        <p>Ton prénom, ton nom, ton mail et ton groupe ; pour chaque activité : la date, le temps passé, tes réponses et tes scores par notion ; les synthèses et cours que tu ouvres (dont l'atlas 3D) et le temps passé à les lire ; les fiches d'atelier que tu choisis d'envoyer.</p>
         <p><b>Pourquoi :</b> suivre ta progression et adapter les séances. <b>Qui les voit :</b> ton formateur et l'équipe pédagogique de ${esc(S.responsable)}. <b>Combien de temps :</b> ${esc(S.conservation)}.</p>
         <p>Tu peux demander à consulter, corriger ou supprimer tes données ${S.contact ? `en écrivant à <b>${esc(S.contact)}</b>` : 'auprès de ton formateur'}.</p>
       </div>
