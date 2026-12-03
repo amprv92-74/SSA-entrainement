@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "themes": [
     {
       "id": "surveillance",
@@ -508,12 +508,12 @@
         {
           "date": "2026-12-04",
           "bloc": "BC6",
-          "titre": "Le circuit en conditions réelles, puis ouverture sport-santé",
+          "titre": "Le circuit en conditions réelles",
           "etat": "a-venir",
           "vu": [
-            "Le matin : ton circuit de 6 ateliers en conditions réelles",
-            "Encadrer, observer, corriger, assurer la sécurité",
-            "Ouverture : le sport-santé en piscine et la place du surveillant-sauveteur"
+            "Mettre en place ton circuit de 6 ateliers",
+            "Le faire vivre en conditions réelles : aérobie général, 40/20, 3 tours, RPE 6 à 7",
+            "Encadrer, observer, corriger, assurer la sécurité"
           ],
           "lecons": [
             "mon-circuit"
