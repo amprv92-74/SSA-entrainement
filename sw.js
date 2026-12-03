@@ -1,6 +1,6 @@
 // Service worker : met l'application en cache pour l'usage hors ligne.
 // À chaque ajout de questions, augmenter VERSION pour que les téléphones récupèrent la mise à jour.
-const VERSION = 'ssa-1.3.0';
+const VERSION = 'ssa-1.4.0';
 const FICHIERS = ['./', 'index.html', 'css/app.css', 'vendor/three.min.js', 'manifest.webmanifest', 'icon.svg',
   'js/main.js', 'js/core/store.js', 'js/core/data.js', 'js/core/suivi.js', 'js/pedagogy/engine.js', 'js/questions/qcm.js', 'js/questions/reperage3d.js', 'js/questions/outil-carburant.js',
   'js/3d/engine.js', 'js/3d/scenes/bassin.js', 'js/ui/icons.js', 'js/ui/pixel.js', 'js/ui/schemas.js', 'js/ui/plongee.js', 'data/modules.json',

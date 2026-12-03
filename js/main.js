@@ -33,6 +33,8 @@ async function router() {
   if (session && session.timer) clearInterval(session.timer);
   session = null;
   const r = (location.hash || '#accueil').slice(1);
+  const mc = r.match(/^circuit(?:\/(\w+))?(?:\/(\d))?$/);
+  if (mc) { nav('modules'); app.dataset.terr = ''; app.classList.remove('en-activite'); await ecranCircuit(mc[1], mc[2]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const mv = r.match(/^fiche\/([\w-]+)\/vierge(?:\/(\w+))?$/);
   if (mv) { nav('modules'); app.dataset.terr = ''; app.classList.remove('en-activite'); await ecranFicheVierge(mv[1], mv[2]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const mf = r.match(/^fiche\/([\w-]+)(?:\/([\w-]+))?$/);
@@ -120,7 +122,7 @@ async function ecranSeance(g, d) {
   if (!s) return aller('groupe-' + g);
   const ici = `groupe-${g}/${d}`, bloc = (M.blocs && M.blocs[s.bloc]) || {};
   const act = id => { const l = M.lecons[id]; if (!l) return '';
-    if (l.format === 'fiche') return `<a class="lesson" href="#fiche/${l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
+    if (l.format === 'fiche') return `<a class="lesson" href="#${l.lien || 'fiche/' + l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
     if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
     const best = store.meilleur(id);
     return `<button type="button" class="lesson" data-l="${id}"><div class="grow"><h3>${l.format === '3d' ? '<span class="b3d">3D</span> ' : ''}${esc(l.titre)}</h3><p>Questionnaire · ${diff(l.difficulte || 1)}</p>
@@ -376,6 +378,206 @@ function modale(titre, texte, libOk, ok) {
   fond.querySelector('[data-m=oui]').focus();
 }
 
+// ---------- Mon circuit de 6 ateliers (v1.4) ----------
+// Chaque stagiaire construit un circuit complet : les réglages communes du circuit, puis une fiche par atelier.
+// Vue graphique en anneau (clic sur un atelier → sa fiche), contrôle de cohérence, envoi unique du circuit entier.
+const KEY_CIRCUITS = 'ssa-circuits';
+const NB_ATELIERS = 6;
+const mesCircuits = () => { try { return JSON.parse(localStorage.getItem(KEY_CIRCUITS)) || []; } catch (e) { return []; } };
+const garderCircuits = l => { try { localStorage.setItem(KEY_CIRCUITS, JSON.stringify(l)); } catch (e) {} };
+const ZONES = ['Bas du corps', 'Haut du corps', 'Tronc (gainage)', 'Corps entier'];
+const COUL_ZONE = { 'Bas du corps': '#0A3496', 'Haut du corps': '#E8941A', 'Tronc (gainage)': '#2DC4B2', 'Corps entier': '#7A4FD0' };
+// Réglages communs à tout le circuit (même format que CHAMPS_FICHE)
+const CHAMPS_CIRCUIT = [
+  ['nom', 'Mon circuit', 'Nom du circuit', 'Exemple : circuit endurance sauveteur.', 't'],
+  ['public', 'Mon circuit', 'Public', "Pour qui : âge, niveau, contraintes (senior, adulte déconditionné, antécédent au dos, jeune nageur, sauveteur…).", 't'],
+  ['objectif', 'Mon circuit', "L'objectif (pour l'éducateur)", 'La transformation visée. Qui, quoi, dans quelles conditions, à quel niveau.', 'z'],
+  ['but', 'Mon circuit', 'Le but (annoncé au pratiquant)', 'Ce que le pratiquant doit réussir, dans ses mots, vérifiable par lui.', 'z'],
+  ['capacite', 'La capacité', 'Capacité visée', "Une seule des 5 capacités physiques de base, les qualités que l'entraînement peut modifier.", CAPACITES],
+  ['filiere', 'La capacité', 'Filière (si endurance)', "La voie que le muscle utilise pour refabriquer son énergie. Alactique : 5 à 10 s maximal. Lactique : 30 s à 1 min 30, très dur. Aérobie : long et modéré.", FILIERES],
+  ['methode', 'Les curseurs du circuit', 'Méthode', "40/20 : 40 s d'effort, 20 s pour changer. Tabata : 8 × (20 s très intense, 10 s de pause). EMOM (Every Minute On the Minute) : une tâche au début de chaque minute. AMRAP (As Many Rounds As Possible) : le plus de tours possible dans un temps fixé.", METHODES],
+  ['effort', 'Les curseurs du circuit', "Durée d'effort par atelier", 'En secondes. Elle doit dire la même chose que la méthode (40/20 = 40 s).', 't'],
+  ['transition', 'Les curseurs du circuit', 'Transition entre ateliers', 'En secondes (40/20 = 20 s).', 't'],
+  ['tours', 'Les curseurs du circuit', 'Nombre de tours', 'Exemple : 3 tours.', 't'],
+  ['pause', 'Les curseurs du circuit', 'Récupération entre les tours', 'Exemple : 2 min.', 't'],
+  ['intensite', 'Les curseurs du circuit', 'Intensité visée', "RPE (Rating of Perceived Exertion) : la note de 0 à 10 que le pratiquant donne à son effort.", 't'],
+  ['echauffement', 'Avant et après', 'Échauffement', 'Ce que tu fais faire avant le premier tour.', 'z'],
+  ['retour', 'Avant et après', 'Retour au calme et étirements', 'Les groupes musculaires qui ont travaillé, étirés doucement, sans douleur.', 'z'],
+  ['securite', 'Avant et après', 'Sécurité du circuit', "Ce que tu surveilles des yeux, où tu te places, ce que tu fais si quelqu'un a mal : « si je vois… je fais… ».", 'z']
+];
+// Fiche d'un atelier dans le circuit : les rubriques de la fiche d'atelier, sans les réglages déjà fixés pour tout le circuit
+const HORS_CIRCUIT = ['place', 'capacite', 'filiere', 'tours', 'ordre', 'methode', 'recup', 'etirement'];
+const CHAMPS_AT = [CHAMPS_FICHE[0],
+  ['zone', 'Le cadre', 'Zone travaillée', "Sert à alterner les zones d'un atelier à l'autre (bas, haut, tronc) pour laisser récupérer chaque groupe musculaire.", ZONES],
+  ...CHAMPS_FICHE.slice(1).filter(c => !HORS_CIRCUIT.includes(c[0]))];
+const remplis = (champs, v) => champs.filter(c => ((v || {})[c[0]] || '').trim()).length;
+const pctC = c => Math.round(100 * (remplis(CHAMPS_CIRCUIT, c.v) + c.ateliers.reduce((s, a) => s + remplis(CHAMPS_AT, a.v), 0)) / (CHAMPS_CIRCUIT.length + NB_ATELIERS * CHAMPS_AT.length));
+
+// Formulaire générique : une rubrique = un encadré
+function formChamps(champs, v, pre) {
+  const champ = ([k, , lib, aide, type]) => {
+    const val = esc(v[k] || ''), att = `id="${pre}-${k}" name="${k}" aria-describedby="${pre}-${k}-aide"`;
+    const ctl = Array.isArray(type) ? `<select ${att}><option value="">Choisir</option>${type.map(o => `<option ${v[k] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : type === 'z' ? `<textarea ${att} rows="3">${val}</textarea>` : `<input ${att} value="${val}">`;
+    return `<label for="${pre}-${k}">${esc(lib)}</label><small class="aide" id="${pre}-${k}-aide">${esc(aide)}</small>${ctl}`;
+  };
+  return [...new Set(champs.map(c => c[1]))].map(r => `<fieldset><legend>${esc(r)}</legend>${champs.filter(c => c[1] === r).map(champ).join('')}</fieldset>`).join('');
+}
+
+// Contrôle de cohérence (repris du support du 2/12) : renvoie la liste des points à revoir
+function coherence(c) {
+  const v = c.v, at = c.ateliers.map(a => a.v), pts = [], txt = s => (s || '').trim();
+  const sans = at.map((a, i) => txt(a.nom) ? 0 : i + 1).filter(Boolean);
+  if (sans.length) pts.push(`Atelier${sans.length > 1 ? 's' : ''} ${sans.join(', ')} sans nom : un circuit, c'est ${NB_ATELIERS} ateliers.`);
+  const noms = at.map(a => txt(a.nom).toLowerCase()).filter(Boolean);
+  if (new Set(noms).size < noms.length) pts.push('Deux ateliers portent le même nom : évite la redondance, chaque atelier a sa place.');
+  if (!txt(v.capacite)) pts.push('Choisis la capacité visée par le circuit.');
+  if (v.capacite === 'Endurance' && (!txt(v.filiere) || v.filiere.startsWith('Sans'))) pts.push("Capacité endurance : précise la filière (un circuit enchaîné à effort modéré, c'est de l'aérobie).");
+  if (v.capacite && v.capacite !== 'Endurance' && v.filiere && !v.filiere.startsWith('Sans')) pts.push("La filière ne concerne que l'endurance : mets « Sans objet » ou change de capacité.");
+  const num = s => { const m = String(s || '').match(/\d+/); return m ? +m[0] : null; };
+  if (v.methode === 'Classique 40/20' && ((num(v.effort) && num(v.effort) !== 40) || (num(v.transition) && num(v.transition) !== 20))) pts.push('Méthode 40/20 : les curseurs doivent dire 40 s d\'effort et 20 s de transition.');
+  if (!txt(v.tours) || !txt(v.pause)) pts.push('Indique le nombre de tours et la récupération entre les tours.');
+  const r = num(v.intensite);
+  if (v.filiere === 'Aérobie' && r && (r < 5 || r > 7)) pts.push('Filière aérobie : vise un effort modéré, RPE 6 à 7.');
+  if (v.filiere === 'Anaérobie lactique' && num(v.effort) && num(v.effort) < 30) pts.push("Filière lactique : un effort de moins de 30 s ne l'atteint pas.");
+  const z = at.map(a => a.zone || '');
+  for (let i = 0; i < NB_ATELIERS; i++) { const j = (i + 1) % NB_ATELIERS; if (z[i] && z[i] === z[j] && z[i] !== 'Corps entier') pts.push(`Ateliers ${i + 1} et ${j + 1} : même zone (${z[i].toLowerCase()}). Alterne pour laisser récupérer.`); }
+  if (z.filter(Boolean).length === NB_ATELIERS) ['Bas du corps', 'Haut du corps', 'Tronc (gainage)'].forEach(x => { if (!z.includes(x) && !z.includes('Corps entier')) pts.push(`Aucun atelier « ${x.toLowerCase()} » : le circuit n'est pas équilibré.`); });
+  const sansSec = at.map((a, i) => txt(a.nom) && !txt(a.securite) ? i + 1 : 0).filter(Boolean);
+  if (sansSec.length) pts.push(`Sécurité à écrire pour l'atelier ${sansSec.join(', ')} (« si je vois… je fais… »).`);
+  const sansAll = at.map((a, i) => txt(a.nom) && !txt(a.allegee) ? i + 1 : 0).filter(Boolean);
+  if (sansAll.length) pts.push(`Version allégée à prévoir pour l'atelier ${sansAll.join(', ')}.`);
+  const sansAnt = at.map((a, i) => txt(a.nom) && !txt(a.antagoniste) ? i + 1 : 0).filter(Boolean);
+  if (sansAnt.length) pts.push(`Antagoniste à indiquer pour l'atelier ${sansAnt.join(', ')} : quel atelier fait le mouvement inverse ?`);
+  if (!txt(v.echauffement) || !txt(v.retour)) pts.push("Prévois l'échauffement et le retour au calme.");
+  return pts;
+}
+
+// Schéma du circuit : 6 ateliers en anneau, flèches dans le sens du passage, couleur = zone
+function schemaCircuit(c, base) {
+  const W = 350, cx = W / 2, cy = W / 2, R = 118, r = 42;
+  const pos = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / NB_ATELIERS; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+  const fl = [...Array(NB_ATELIERS)].map((_, i) => {
+    const [x1, y1] = pos(i), [x2, y2] = pos((i + 1) % NB_ATELIERS), dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy), k = (r + 6) / d;
+    return `<line x1="${x1 + dx * k}" y1="${y1 + dy * k}" x2="${x2 - dx * k}" y2="${y2 - dy * k}" class="sc-fl" marker-end="url(#sc-pointe)"/>`;
+  }).join('');
+  const noeuds = c.ateliers.map((a, i) => {
+    const [x, y] = pos(i), nom = (a.v.nom || '').trim(), coul = COUL_ZONE[a.v.zone] || '#9AA7BD', p = Math.round(100 * remplis(CHAMPS_AT, a.v) / CHAMPS_AT.length);
+    const mots = (nom || 'À créer').split(/\s+/), l1 = [], l2 = [];
+    mots.forEach(m => ((l1.join(' ') + ' ' + m).trim().length <= 10 && !l2.length ? l1 : l2).push(m));
+    let t2 = l2.join(' '); if (t2.length > 11) t2 = t2.slice(0, 10) + '…';
+    return `<a href="#${base}/${i + 1}" aria-label="Atelier ${i + 1} : ${esc(nom || 'à créer')}, ${p} % rempli">
+      <circle cx="${x}" cy="${y}" r="${r}" fill="${nom ? coul : '#fff'}" stroke="${coul}" stroke-width="3" ${nom ? '' : 'stroke-dasharray="6 5"'}/>
+      <text x="${x}" y="${y - r + 17}" class="sc-num" fill="${nom ? '#fff' : '#0B1D3A'}">${i + 1}</text>
+      <text x="${x}" y="${y + (t2 ? 0 : 6)}" class="sc-nom" fill="${nom ? '#fff' : '#0B1D3A'}">${esc(l1.join(' ') || t2)}</text>
+      ${t2 && l1.length ? `<text x="${x}" y="${y + 14}" class="sc-nom" fill="${nom ? '#fff' : '#0B1D3A'}">${esc(t2)}</text>` : ''}
+      <text x="${x}" y="${y + r - 8}" class="sc-pct" fill="${nom ? '#fff' : '#0B1D3A'}">${p} %</text></a>`;
+  }).join('');
+  const v = c.v, centre = [v.methode, v.tours && (v.tours + (/tour/i.test(v.tours) ? '' : ' tours')), v.intensite && ('RPE ' + v.intensite.replace(/^RPE\s*/i, ''))].filter(Boolean);
+  return `<svg class="schema-circuit" viewBox="0 0 ${W} ${W}" role="group" aria-label="Schéma du circuit : touche un atelier pour ouvrir sa fiche">
+    <defs><marker id="sc-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B1D3A"/></marker></defs>
+    <circle cx="${cx}" cy="${cy}" r="${R}" class="sc-anneau"/>${fl}
+    <text x="${cx}" y="${cy - 8}" class="sc-titre">${esc((v.nom || 'Mon circuit').slice(0, 22))}</text>
+    ${centre.map((t, i) => `<text x="${cx}" y="${cy + 12 + i * 16}" class="sc-info">${esc(String(t).slice(0, 24))}</text>`).join('')}
+    ${noeuds}</svg>
+    <p class="sc-legende">${ZONES.map(z => `<span><i style="background:${COUL_ZONE[z]}"></i>${esc(z)}</span>`).join('')}<span><i class="sc-vide"></i>À créer</span></p>`;
+}
+
+// Texte envoyé au formateur (colonne Titre du tableau de suivi) : le circuit, puis chaque atelier
+function texteCircuit(c) {
+  const lignes = (champs, v) => champs.filter(([k]) => ((v || {})[k] || '').trim()).map(([k, , lib]) => `${lib} : ${v[k].trim()}`);
+  return ['CIRCUIT', ...lignes(CHAMPS_CIRCUIT, c.v), ...c.ateliers.flatMap((a, i) => ['', `ATELIER ${i + 1}`, ...lignes(CHAMPS_AT, a.v)])].join('\n');
+}
+
+function vueCircuit(c, ici) {
+  const pts = coherence(c);
+  return `${schemaCircuit(c, ici)}
+    <div class="ateliers">${c.ateliers.map((a, i) => `<a class="atelier" href="#${ici}/${i + 1}" style="border-left-color:${COUL_ZONE[a.v.zone] || 'var(--border)'}"><span class="mn">${i + 1}</span><span><b>${esc(a.v.nom || 'Atelier à créer')}</b><small>${esc(a.v.zone || 'Zone à choisir')} · ${Math.round(100 * remplis(CHAMPS_AT, a.v) / CHAMPS_AT.length)} % rempli</small></span><span class="go">›</span></a>`).join('')}</div>
+    <div class="coherence ${pts.length ? '' : 'ok'}" aria-live="polite"><h2>${pts.length ? 'Cohérence : ' + pts.length + ' point' + (pts.length > 1 ? 's' : '') + ' à revoir' : 'Cohérence : rien à signaler'}</h2>${pts.length ? `<ul>${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '<p>Ton circuit est complet et cohérent avec le cours.</p>'}</div>`;
+}
+
+async function ecranCircuit(cid, n) {
+  const base = 'circuit';
+  if (!cid) {
+    const liste = mesCircuits();
+    main.innerHTML = `<div class="scr fiche">
+      <div class="topbar"><a class="round" href="#modules" aria-label="Retour aux modules">‹</a><span class="eyebrow">Circuit training · ${NB_ATELIERS} ateliers</span><span></span></div>
+      <h1>Mon circuit</h1>
+      <p class="note">Crée ton circuit de ${NB_ATELIERS} ateliers : d'abord les réglages du circuit, puis une fiche par atelier. Le schéma te montre ton circuit ; touche un atelier pour ouvrir sa fiche. Tout est enregistré sur ton téléphone. Quand tout est prêt, tu envoies le circuit complet à ton formateur, une seule fois.</p>
+      <button type="button" class="btn gold large" data-a="nouveau">Nouveau circuit</button>
+      <div class="ateliers">${liste.map(c => `<a class="atelier" href="#${base}/${c.uid}"><span class="mn pct">${pctC(c)}%</span><span><b>${esc(c.v.nom || 'Circuit sans nom')}</b><small>${c.envoi ? 'Envoyé le ' + new Date(c.envoi).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : c.ateliers.filter(a => (a.v.nom || '').trim()).length + ' atelier(s) sur ' + NB_ATELIERS + ' · pas encore envoyé'}</small></span><span class="go">›</span></a>`).join('')}</div>
+      ${liste.length ? '' : '<p class="small">Pas encore de circuit. Commence par « Nouveau circuit ».</p>'}
+      <p class="small">Besoin d'un exemple ? <a href="#fiche/circuit-training">Les fiches exercices du circuit</a> sont remplies.</p></div>`;
+    main.querySelector('[data-a=nouveau]').addEventListener('click', () => {
+      const c = { uid: Date.now().toString(36), cree: new Date().toISOString(), v: {}, ateliers: [...Array(NB_ATELIERS)].map(() => ({ v: {} })) };
+      garderCircuits([c, ...mesCircuits()]); aller(`${base}/${c.uid}`);
+    });
+    return;
+  }
+  const c = mesCircuits().find(x => x.uid === cid); if (!c) return aller(base);
+  const ici = `${base}/${cid}`, bloque = !!c.envoi;
+  if (n) {
+    // Fiche d'un atelier
+    const i = +n - 1, a = c.ateliers[i]; if (!a) return aller(ici);
+    main.innerHTML = `<div class="scr fiche">
+      <div class="topbar"><a class="round" href="#${ici}" aria-label="Retour au circuit">‹</a><span class="eyebrow">${esc(c.v.nom || 'Mon circuit')} · atelier ${n} sur ${NB_ATELIERS}</span><span class="enreg small" aria-live="polite"></span></div>
+      <form class="form fiche-form" novalidate>${formChamps(CHAMPS_AT, a.v, 'at')}</form>
+      <div class="fiche-nav">${i > 0 ? `<a class="btn sec" href="#${ici}/${i}">‹ Atelier ${i}</a>` : '<span></span>'}<a class="btn sec" href="#${ici}">Le circuit</a>${i < NB_ATELIERS - 1 ? `<a class="btn sec" href="#${ici}/${i + 2}">Atelier ${i + 2} ›</a>` : '<span></span>'}</div>
+      <p class="note">${bloque ? 'Circuit envoyé à ton formateur : il ne se modifie plus.' : 'Enregistré sur ton téléphone à chaque modification. Le circuit s\'envoie en entier, depuis la page du circuit.'}</p></div>`;
+    const form = main.querySelector('form'), enreg = main.querySelector('.enreg');
+    if (bloque) { form.querySelectorAll('input,select,textarea').forEach(x => { x.disabled = true; }); return; }
+    const sauver = () => {
+      const l = mesCircuits(), x = l.find(y => y.uid === cid); if (!x || x.envoi) return;
+      CHAMPS_AT.forEach(([k]) => { x.ateliers[i].v[k] = form.elements[k].value; }); x.modif = new Date().toISOString();
+      garderCircuits(l); enreg.textContent = 'Enregistré';
+    };
+    form.addEventListener('input', sauver); form.addEventListener('change', sauver);
+    return;
+  }
+  // Page du circuit : schéma, cohérence, réglages, envoi
+  main.innerHTML = `<div class="scr fiche">
+    <div class="topbar"><a class="round" href="#${base}" aria-label="Retour à mes circuits">‹</a><span class="eyebrow">Mon circuit · ${pctC(c)} % rempli</span><span class="enreg small" aria-live="polite"></span></div>
+    <h1>${esc(c.v.nom || 'Mon circuit')}</h1>
+    <div data-a="vue">${vueCircuit(c, ici)}</div>
+    <h2>Les réglages du circuit</h2>
+    <form class="form fiche-form" novalidate>${formChamps(CHAMPS_CIRCUIT, c.v, 'ci')}</form>
+    <p class="note" data-a="note-envoi">${bloque ? 'Circuit envoyé à ton formateur : il ne se modifie plus. Pour un autre circuit, crée un nouveau circuit.' : `L'envoi part avec les ${NB_ATELIERS} ateliers et il est définitif : relis tout avant d'envoyer.`}</p>
+    <div class="cta"><button type="button" class="btn sec" data-a="suppr">Supprimer</button><button type="button" class="btn gold" data-a="envoyer">Envoyer mon circuit à mon formateur</button></div>
+  </div>`;
+  const form = main.querySelector('form'), enreg = main.querySelector('.enreg'), btn = main.querySelector('[data-a=envoyer]');
+  const sauver = () => {
+    const l = mesCircuits(), x = l.find(y => y.uid === cid); if (!x || x.envoi) return;
+    CHAMPS_CIRCUIT.forEach(([k]) => { x.v[k] = form.elements[k].value; }); x.modif = new Date().toISOString();
+    garderCircuits(l); enreg.textContent = 'Enregistré';
+  };
+  form.addEventListener('input', sauver);
+  // Le schéma et la cohérence se mettent à jour sans recharger la page (le bouton d'envoi reste en place)
+  form.addEventListener('change', () => { sauver(); const x = mesCircuits().find(y => y.uid === cid); if (x) { main.querySelector('[data-a=vue]').innerHTML = vueCircuit(x, ici); main.querySelector('h1').textContent = x.v.nom || 'Mon circuit'; } });
+  main.querySelector('[data-a=suppr]').addEventListener('click', e => confirmer(e.target, 'Supprimer ce circuit de ton téléphone ?', () => { garderCircuits(mesCircuits().filter(y => y.uid !== cid)); aller(base); }));
+  const verrouiller = x => {
+    btn.disabled = true;
+    btn.textContent = 'Envoyé le ' + new Date(x.envoi).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    form.querySelectorAll('input,select,textarea').forEach(y => { y.disabled = true; });
+    main.querySelector('[data-a=suppr]').hidden = true;
+    main.querySelector('[data-a=note-envoi]').textContent = 'Circuit envoyé à ton formateur : il ne se modifie plus. Pour un autre circuit, crée un nouveau circuit.';
+  };
+  if (bloque) verrouiller(c);
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return;
+    sauver(); const x = mesCircuits().find(y => y.uid === cid);
+    if (!(x.v.nom || '').trim()) { enreg.textContent = "Donne d'abord un nom au circuit"; form.elements.nom.focus(); return; }
+    const manque = x.ateliers.filter(a => !(a.v.nom || '').trim()).length;
+    if (manque) { modale('Circuit incomplet', `Il manque ${manque} atelier${manque > 1 ? 's' : ''} sur ${NB_ATELIERS}. Crée les ${NB_ATELIERS} ateliers avant d'envoyer.`, 'OK'); return; }
+    const p = coherence(x).length;
+    modale('Envoyer ton circuit à ton formateur ?', `Le circuit part avec ses ${NB_ATELIERS} ateliers. Tu ne pourras plus le modifier ni le renvoyer. Un seul appui suffit.${p ? ` Attention : il reste ${p} point${p > 1 ? 's' : ''} de cohérence à revoir.` : ''}`, 'Envoyer', () => {
+      const l = mesCircuits(), y = l.find(z => z.uid === cid); if (y.envoi) return verrouiller(y);
+      suivi.noter('fiche', { lecon: 'circuit-6-ateliers', titre: texteCircuit(y), mode: 'circuit ' + NB_ATELIERS + ' ateliers' });
+      y.envoi = new Date().toISOString(); garderCircuits(l); verrouiller(y);
+      modale('Circuit envoyé', navigator.onLine ? 'Ton formateur reçoit ton circuit et ses ' + NB_ATELIERS + ' ateliers. Inutile d\'appuyer à nouveau.' : 'Il partira automatiquement à la prochaine connexion. Inutile d\'appuyer à nouveau.', 'OK');
+    });
+  });
+}
+
 // ---------- Modules (leçons d'un thème) ----------
 async function ecranModules() {
   const themes = M.themes.filter(t => t.lecons);
@@ -390,7 +592,7 @@ async function ecranModules() {
       const l = M.lecons[id];
       if (l.verrou) return `<div class="lesson locked"><div><h3>${esc(l.titre)}</h3><p>Se débloque après la séance</p></div><span aria-label="verrouillé">🔒</span></div>`;
       if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
-      if (l.format === 'fiche') return `<a class="lesson" href="#fiche/${l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
+      if (l.format === 'fiche') return `<a class="lesson" href="#${l.lien || 'fiche/' + l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
       if (l.format === 'cours') return `<a class="lesson" href="#anatomie/${l.cours}"><div class="grow"><h3><span class="b3d">ATLAS 3D</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Cours et missions dans l\'atlas')}</p></div><span class="go">›</span></a>`;
       const best = store.meilleur(id), n = nbQ(id);
       const info = `${l.format === '3d' ? 'Scène 3D' : n + ' questions'}${l.desc && l.format !== '3d' ? ' · ' + esc(l.desc) : ''}`;

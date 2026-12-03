@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "themes": [
     {
       "id": "surveillance",
@@ -31,6 +31,7 @@
         "bc6-gainage",
         "fiche-circuit",
         "fiche-atelier-vierge",
+        "mon-circuit",
         "bc6-revision",
         "bc6-carburant",
         "outil-carburant",
@@ -224,6 +225,12 @@
       "desc": "Gaine, chaînes, publics, circuit aérobie, ta fiche",
       "difficulte": 2,
       "nb": 20
+    },
+    "mon-circuit": {
+      "titre": "Mon circuit · 6 ateliers",
+      "format": "fiche",
+      "lien": "circuit",
+      "desc": "Crée ton circuit, une fiche par atelier, et envoie-le"
     }
   },
   "examen": {
@@ -482,6 +489,7 @@
             "Le circuit training"
           ],
           "plus": [
+            "mon-circuit",
             "fiche-circuit"
           ]
         },
