@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.5.2",
   "themes": [
     {
       "id": "surveillance",
@@ -511,9 +511,10 @@
           "titre": "Le circuit en conditions réelles",
           "etat": "a-venir",
           "vu": [
-            "Mettre en place ton circuit de 6 ateliers",
-            "Le faire vivre en conditions réelles : aérobie général, 40/20, 3 tours, RPE 6 à 7",
-            "Encadrer, observer, corriger, assurer la sécurité"
+            "Le matin : chaque binôme installe et anime l'atelier de sa fiche, par vagues pratiquants et animateurs-observateurs",
+            "Relever les répétitions et le RPE à chaque tour (aérobie général, 40/20, 3 tours, RPE 6 à 7)",
+            "L'après-midi : deuxième passage avec un curseur corrigé et rotation des animateurs, puis comparaison des relevés",
+            "Adapter ton atelier à un public, en ne changeant qu'un seul levier"
           ],
           "lecons": [
             "mon-circuit"
