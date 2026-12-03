@@ -326,7 +326,7 @@ async function ecranFicheVierge(id, uid) {
   main.innerHTML = `<div class="scr fiche">
     <div class="topbar"><a class="round" href="#fiche/${id}/vierge" aria-label="Retour à mes fiches">‹</a><span class="eyebrow">Ma fiche d'atelier</span><span class="enreg small" aria-live="polite"></span></div>
     <form class="form fiche-form" novalidate>${rubriques.map(r => `<fieldset><legend>${esc(r)}</legend>${CHAMPS_FICHE.filter(c => c[1] === r).map(champ).join('')}</fieldset>`).join('')}</form>
-    <p class="note">Enregistrée sur ton téléphone à chaque modification. ${f.envoi ? 'Déjà envoyée le ' + new Date(f.envoi).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' : tu peux la renvoyer après correction.' : ''}</p>
+    <p class="note" data-a="note-envoi">Enregistrée sur ton téléphone à chaque modification. ${f.envoi ? 'Fiche envoyée à ton formateur : elle ne se modifie plus. Pour une autre fiche, crée une nouvelle fiche.' : 'L\'envoi est définitif : relis ta fiche avant d\'envoyer.'}</p>
     <div class="cta"><button type="button" class="btn sec" data-a="suppr">Supprimer</button><button type="button" class="btn gold" data-a="envoyer">Envoyer à mon formateur</button></div>
   </div>`;
   const form = main.querySelector('form'), enreg = main.querySelector('.enreg');
@@ -339,27 +339,41 @@ async function ecranFicheVierge(id, uid) {
   main.querySelector('[data-a=suppr]').addEventListener('click', e => confirmer(e.target, 'Supprimer cette fiche de ton téléphone ?', () => { garderFiches(mesFiches().filter(y => y.uid !== uid)); aller(`fiche/${id}/vierge`); }));
   // Texte lisible dans le tableau de suivi du formateur (colonne Titre) : une rubrique par ligne
   const texteFiche = x => CHAMPS_FICHE.filter(([k]) => (x.v[k] || '').trim()).map(([k, , lib]) => `${lib} : ${x.v[k].trim()}`).join('\n');
-  // Anti-doublon : le bouton reste désactivé tant que la fiche n'a pas changé depuis le dernier envoi
+  // Envoi unique : une fenêtre de confirmation, puis la fiche est verrouillée (plus de modification ni de renvoi)
   const btn = main.querySelector('[data-a=envoyer]');
-  const etatBouton = () => {
-    const x = mesFiches().find(y => y.uid === uid), deja = !!x && x.envoye === texteFiche(x);
-    btn.disabled = deja; btn.textContent = deja ? 'Envoyée à ton formateur' : (x && x.envoi ? 'Renvoyer la fiche corrigée' : 'Envoyer à mon formateur');
+  const verrouiller = x => {
+    btn.disabled = true;
+    btn.textContent = 'Envoyée le ' + new Date(x.envoi).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    form.querySelectorAll('input,select,textarea').forEach(c => { c.disabled = true; });
+    main.querySelector('[data-a=suppr]').hidden = true;
+    main.querySelector('[data-a=note-envoi]').textContent = 'Fiche envoyée à ton formateur : elle ne se modifie plus. Pour une autre fiche, crée une nouvelle fiche.';
   };
-  // Fiches envoyées avant la v1.2.2 : on considère le contenu actuel comme déjà envoyé
-  if (f.envoi && f.envoye == null) { const l = mesFiches(), y = l.find(z => z.uid === uid); y.envoye = texteFiche(y); garderFiches(l); }
-  form.addEventListener('input', etatBouton); form.addEventListener('change', etatBouton); etatBouton();
+  if (f.envoi) verrouiller(f);
   btn.addEventListener('click', () => {
     if (btn.disabled) return;
     sauver(); const x = mesFiches().find(y => y.uid === uid);
     if (!(x.v.nom || '').trim()) { enreg.textContent = "Donne d'abord un nom à l'atelier"; form.elements.nom.focus(); return; }
-    const texte = texteFiche(x);
-    if (x.envoye === texte) return etatBouton();
-    btn.disabled = true; // coupe les appuis répétés avant même l'enregistrement
-    suivi.noter('fiche', { lecon: 'fiche-atelier-' + id, titre: texte, mode: 'fiche atelier' });
-    const l = mesFiches(), y = l.find(z => z.uid === uid); y.envoi = new Date().toISOString(); y.envoye = texte; garderFiches(l);
-    etatBouton();
-    enreg.textContent = navigator.onLine ? 'Envoyée à ton formateur' : 'Envoi à la prochaine connexion';
+    modale("Envoyer ta fiche à ton formateur ?", "Tu ne pourras plus la modifier ni la renvoyer. Un seul appui suffit.", 'Envoyer', () => {
+      const l = mesFiches(), y = l.find(z => z.uid === uid); if (y.envoi) return verrouiller(y);
+      suivi.noter('fiche', { lecon: 'fiche-atelier-' + id, titre: texteFiche(y), mode: 'fiche atelier' });
+      y.envoi = new Date().toISOString(); garderFiches(l); verrouiller(y);
+      modale('Fiche envoyée', navigator.onLine ? 'Ton formateur la reçoit. Inutile d\'appuyer à nouveau.' : 'Elle partira automatiquement à la prochaine connexion. Inutile d\'appuyer à nouveau.', 'OK');
+    });
   });
+}
+
+// Fenêtre modale : titre, texte, bouton principal (et Annuler si une action est fournie). Un seul déclenchement possible.
+function modale(titre, texte, libOk, ok) {
+  document.querySelectorAll('.modale').forEach(x => x.remove());
+  const fond = document.createElement('div'); fond.className = 'modale';
+  fond.innerHTML = `<div class="modale-boite" role="dialog" aria-modal="true" aria-labelledby="modale-t"><h2 id="modale-t">${esc(titre)}</h2><p>${esc(texte)}</p><div>${ok ? '<button type="button" class="btn sec" data-m="non">Annuler</button>' : ''}<button type="button" class="btn gold" data-m="oui">${esc(libOk)}</button></div></div>`;
+  document.body.appendChild(fond);
+  let fait = false;
+  const fermer = () => fond.remove();
+  fond.querySelector('[data-m=oui]').addEventListener('click', () => { if (fait) return; fait = true; fermer(); if (ok) ok(); });
+  const non = fond.querySelector('[data-m=non]'); if (non) non.addEventListener('click', fermer);
+  fond.addEventListener('click', e => { if (e.target === fond && ok) fermer(); });
+  fond.querySelector('[data-m=oui]').focus();
 }
 
 // ---------- Modules (leçons d'un thème) ----------

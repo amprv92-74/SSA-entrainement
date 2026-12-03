@@ -1,0 +1,531 @@
+[
+ {
+  "id": "G-001",
+  "lecon": "bc6-gainage",
+  "notion": "Le concept",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Définition",
+  "enonce": "Quel est le rôle principal du gainage ?",
+  "choix": [
+   "Faire grossir les abdominaux",
+   "Garder le tronc solide et aligné pour transmettre la force et protéger le dos",
+   "Faire perdre du ventre",
+   "Assouplir le dos"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le gainage stabilise le tronc pendant que bras et jambes travaillent : la force passe du bas vers le haut et le dos est protégé.",
+  "definitions": [
+   [
+    "Gainage",
+    "maintien du tronc solide et aligné pendant l'effort, pour transmettre la force entre le haut et le bas du corps et protéger le dos."
+   ],
+   [
+    "Zone abdomino-lombo-pelvienne (ALP)",
+    "l'ensemble ventre, bas du dos et bassin, que le gainage stabilise."
+   ]
+  ]
+ },
+ {
+  "id": "G-002",
+  "lecon": "bc6-gainage",
+  "notion": "Le concept",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "Que désigne la zone abdomino-lombo-pelvienne ?",
+  "choix": [
+   "Les épaules et la nuque",
+   "Le ventre, le bas du dos et le bassin",
+   "Les cuisses et les genoux",
+   "La cage thoracique seule"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Abdomino = ventre, lombo = bas du dos (lombaires), pelvienne = bassin. C'est la zone que le gainage stabilise.",
+  "definitions": [
+   [
+    "Zone abdomino-lombo-pelvienne (ALP)",
+    "l'ensemble ventre, bas du dos et bassin, que le gainage stabilise."
+   ]
+  ]
+ },
+ {
+  "id": "G-003",
+  "lecon": "bc6-gainage",
+  "notion": "Les muscles de la gaine",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Anatomie",
+  "enonce": "Quel muscle profond agit comme une ceinture quand on rentre le nombril ?",
+  "choix": [
+   "Le grand droit",
+   "Le transverse",
+   "Le biceps",
+   "Le quadriceps"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le transverse est le muscle le plus profond du ventre ; il entoure le tronc comme une ceinture.",
+  "definitions": [
+   [
+    "Transverse",
+    "muscle profond du ventre, en ceinture : c'est lui qu'on serre en rentrant le nombril."
+   ]
+  ]
+ },
+ {
+  "id": "G-004",
+  "lecon": "bc6-gainage",
+  "notion": "Les muscles de la gaine",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Anatomie",
+  "enonce": "Lesquels font partie des muscles de la gaine ? (plusieurs réponses)",
+  "choix": [
+   "Transverse",
+   "Obliques",
+   "Chaîne postérieure (muscles du dos, fessiers)",
+   "Mollets"
+  ],
+  "reponse": [
+   0,
+   1,
+   2
+  ],
+  "explication": "La gaine, c'est le transverse, les obliques, le grand droit et la chaîne postérieure, qui travaillent ensemble. Les mollets n'en font pas partie.",
+  "definitions": [
+   [
+    "Transverse",
+    "muscle profond du ventre, en ceinture : c'est lui qu'on serre en rentrant le nombril."
+   ],
+   [
+    "Obliques",
+    "muscles sur les côtés du ventre : ils tournent et stabilisent le tronc."
+   ],
+   [
+    "Chaîne musculaire",
+    "plusieurs muscles qui travaillent ensemble : antérieure (devant), postérieure (derrière), latérale (côté), croisées (épaule et hanche opposée)."
+   ]
+  ]
+ },
+ {
+  "id": "G-005",
+  "lecon": "bc6-gainage",
+  "notion": "Les chaînes",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "Une chaîne croisée relie…",
+  "choix": [
+   "Les deux pieds",
+   "Une épaule et la hanche opposée",
+   "La tête et le cou",
+   "Les deux mains"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les chaînes croisées passent en diagonale sur le tronc : épaule droite et hanche gauche, et inversement. On les sollicite en nageant ou en remorquant.",
+  "definitions": [
+   [
+    "Chaîne musculaire",
+    "plusieurs muscles qui travaillent ensemble : antérieure (devant), postérieure (derrière), latérale (côté), croisées (épaule et hanche opposée)."
+   ]
+  ]
+ },
+ {
+  "id": "G-006",
+  "lecon": "bc6-gainage",
+  "notion": "Les chaînes",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Principe",
+  "enonce": "Pourquoi parle-t-on de chaînes plutôt que de muscles isolés ?",
+  "choix": [
+   "Parce que c'est plus court à écrire",
+   "Parce que dans un geste, plusieurs muscles travaillent ensemble pour tenir et transmettre la force",
+   "Parce que les muscles isolés n'existent pas",
+   "Parce que c'est une mode"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Dans le geste réel (nager, remorquer, sortir une victime), le tronc travaille en bloc : on renforce des chaînes.",
+  "definitions": [
+   [
+    "Chaîne musculaire",
+    "plusieurs muscles qui travaillent ensemble : antérieure (devant), postérieure (derrière), latérale (côté), croisées (épaule et hanche opposée)."
+   ]
+  ]
+ },
+ {
+  "id": "G-007",
+  "lecon": "bc6-gainage",
+  "notion": "Le métier",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "En quoi le gainage aide-t-il le surveillant-sauveteur ? (plusieurs réponses)",
+  "choix": [
+   "Rester aligné dans l'eau",
+   "Remorquer une victime sans se cambrer",
+   "Sortir une victime de l'eau",
+   "Protéger son dos pendant les longues heures de surveillance"
+  ],
+  "reponse": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explication": "Les quatre : alignement, remorquage, sortie de victime et dos du surveillant qui reste longtemps debout ou assis.",
+  "definitions": [
+   [
+    "Gainage",
+    "maintien du tronc solide et aligné pendant l'effort, pour transmettre la force entre le haut et le bas du corps et protéger le dos."
+   ]
+  ]
+ },
+ {
+  "id": "G-008",
+  "lecon": "bc6-gainage",
+  "notion": "Le métier",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Pendant un remorquage, ton bassin s'affaisse et tu te cambres. Qu'est-ce qui manque ?",
+  "choix": [
+   "De la souplesse des épaules",
+   "Le gainage du tronc",
+   "De la vitesse de jambes",
+   "Un plus grand palmage"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Un bassin qui tombe et un dos qui se creuse : la gaine ne tient pas. Le corps perd son alignement et le dos souffre.",
+  "definitions": [
+   [
+    "Gainage",
+    "maintien du tronc solide et aligné pendant l'effort, pour transmettre la force entre le haut et le bas du corps et protéger le dos."
+   ],
+   [
+    "Zone abdomino-lombo-pelvienne (ALP)",
+    "l'ensemble ventre, bas du dos et bassin, que le gainage stabilise."
+   ]
+  ]
+ },
+ {
+  "id": "G-009",
+  "lecon": "bc6-gainage",
+  "notion": "Progresser",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Principe",
+  "enonce": "Pour faire progresser un exercice de gainage, tu changes…",
+  "choix": [
+   "Tout en même temps pour aller plus vite",
+   "Un seul principe à la fois",
+   "Rien, on garde le même exercice toute l'année",
+   "Uniquement la durée, jamais autre chose"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Un seul changement à la fois : si ça ne passe pas, tu sais lequel revenir en arrière.",
+  "definitions": [
+   [
+    "Gainage",
+    "maintien du tronc solide et aligné pendant l'effort, pour transmettre la force entre le haut et le bas du corps et protéger le dos."
+   ]
+  ]
+ },
+ {
+  "id": "G-010",
+  "lecon": "bc6-gainage",
+  "notion": "Progresser",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "Qu'est-ce que le gainage proprioceptif ?",
+  "choix": [
+   "Un gainage les yeux fermés uniquement",
+   "Un gainage sur appui instable ou avec perturbations, où le corps apprend à se rééquilibrer",
+   "Un gainage avec une charge lourde",
+   "Un gainage allongé sur le dos"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "On rend l'appui instable ou on perturbe la position : le corps réagit seul pour se stabiliser, comme dans l'eau.",
+  "definitions": [
+   [
+    "Gainage proprioceptif",
+    "gainage sur un appui instable ou avec des perturbations : le corps apprend à se rééquilibrer seul."
+   ]
+  ]
+ },
+ {
+  "id": "G-011",
+  "lecon": "bc6-gainage",
+  "notion": "Adapter au public",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Tu proposes du gainage à un senior qui débute. Que fais-tu ?",
+  "choix": [
+   "La même planche que pour un sauveteur, 1 minute",
+   "Tu redescends l'échelle : plan plus facile, plus d'appuis, durée courte",
+   "Tu le dispenses de gainage",
+   "Tu ajoutes une charge pour qu'il progresse vite"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Mêmes leviers, réglés vers le bas : plan (incliné, contre un mur), appuis plus nombreux, durée courte, sans charge.",
+  "definitions": [
+   [
+    "Gainage",
+    "maintien du tronc solide et aligné pendant l'effort, pour transmettre la force entre le haut et le bas du corps et protéger le dos."
+   ]
+  ]
+ },
+ {
+  "id": "G-012",
+  "lecon": "bc6-gainage",
+  "notion": "Adapter au public",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Mémoire",
+  "enonce": "Quels sont les 5 leviers pour adapter un gainage ?",
+  "choix": [
+   "Plan, appuis, durée, régime de contraction, charge",
+   "Vitesse, distance, musique, tenue, eau",
+   "Âge, sexe, taille, poids, niveau",
+   "Échauffement, effort, retour au calme, douche, repas"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Plan (sol, incliné, mur), appuis (nombre, taille), durée, régime de contraction (tenir ou bouger), charge.",
+  "definitions": [
+   [
+    "Gainage",
+    "maintien du tronc solide et aligné pendant l'effort, pour transmettre la force entre le haut et le bas du corps et protéger le dos."
+   ]
+  ]
+ },
+ {
+  "id": "G-013",
+  "lecon": "bc6-gainage",
+  "notion": "Sécurité",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Pendant une planche, un stagiaire ressent une douleur dans le bas du dos. Que fais-tu ?",
+  "choix": [
+   "Il serre les dents jusqu'à la fin",
+   "Tu modifies (version plus facile) ou tu arrêtes",
+   "Tu augmentes la durée pour le renforcer",
+   "Tu lui demandes de bloquer sa respiration"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Douleur ou position perdue : on modifie ou on arrête. Jamais de gainage dans la douleur.",
+  "definitions": [
+   [
+    "Gainage",
+    "maintien du tronc solide et aligné pendant l'effort, pour transmettre la force entre le haut et le bas du corps et protéger le dos."
+   ]
+  ]
+ },
+ {
+  "id": "G-014",
+  "lecon": "bc6-gainage",
+  "notion": "Sécurité",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Consigne",
+  "enonce": "Pendant le gainage, la respiration doit être…",
+  "choix": [
+   "Bloquée pour être plus solide",
+   "Continue et calme",
+   "Très rapide",
+   "Uniquement par la bouche"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "On garde une respiration continue. Le blocage respiratoire fait monter la pression et la tension.",
+  "definitions": [
+   [
+    "Blocage respiratoire",
+    "retenir son souffle pendant l'effort ; il fait monter la pression et la tension, à éviter en gainage."
+   ]
+  ]
+ },
+ {
+  "id": "G-015",
+  "lecon": "bc6-gainage",
+  "notion": "Le circuit du jour",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Le circuit du 2/12 (squat, pompes, pont fessier, mountain climber, dips) en 40/20, 3 tours, RPE 6 à 7, travaille surtout…",
+  "choix": [
+   "La filière alactique (sprints très courts)",
+   "La filière lactique (efforts à fond)",
+   "La filière aérobie : c'est de l'aérobie général",
+   "La souplesse"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Effort enchaîné, intensité modérée (RPE 6 à 7), plusieurs minutes : capacité endurance, filière aérobie. C'est de l'aérobie général.",
+  "definitions": [
+   [
+    "Aérobie général",
+    "travail d'endurance enchaîné à intensité modérée, qui sollicite surtout la filière aérobie (avec l'oxygène)."
+   ],
+   [
+    "40/20 (classique)",
+    "40 secondes d'effort, puis 20 secondes pour passer à l'atelier suivant."
+   ],
+   [
+    "RPE",
+    "Rating of Perceived Exertion : la note de 0 à 10 que tu donnes à ton effort."
+   ]
+  ]
+ },
+ {
+  "id": "G-016",
+  "lecon": "bc6-gainage",
+  "notion": "Le circuit du jour",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "Dans un 40/20, que représente le 20 ?",
+  "choix": [
+   "20 répétitions",
+   "20 secondes pour passer à l'atelier suivant",
+   "20 minutes de circuit",
+   "20 ateliers"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "40 secondes d'effort, 20 secondes pour changer d'atelier.",
+  "definitions": [
+   [
+    "40/20 (classique)",
+    "40 secondes d'effort, puis 20 secondes pour passer à l'atelier suivant."
+   ]
+  ]
+ },
+ {
+  "id": "G-017",
+  "lecon": "bc6-gainage",
+  "notion": "Le circuit du jour",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Principe",
+  "enonce": "Dans le circuit, quel atelier équilibre le squat ?",
+  "choix": [
+   "Les pompes",
+   "Le pont fessier",
+   "Les dips",
+   "Aucun"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le squat ferme la hanche, le pont fessier l'ouvre : ils travaillent en sens inverse, ce sont des antagonistes.",
+  "definitions": [
+   [
+    "Agoniste / antagoniste",
+    "l'agoniste fait le mouvement, l'antagoniste fait le mouvement inverse."
+   ]
+  ]
+ },
+ {
+  "id": "G-018",
+  "lecon": "bc6-gainage",
+  "notion": "Ta fiche d'entraînement",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Erreur fréquente",
+  "enonce": "Sur ta fiche, tu écris « 40/20 » dans la méthode et « 30 s » dans les curseurs. Quel est le problème ?",
+  "choix": [
+   "Aucun",
+   "Les curseurs et la méthode doivent dire la même chose",
+   "Il faut toujours écrire en minutes",
+   "La méthode ne sert à rien"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les curseurs et la méthode décrivent le même réglage : 40/20 = 40 s d'effort, 20 s de transition.",
+  "definitions": [
+   [
+    "Curseurs",
+    "les 5 réglages d'un circuit : durée d'effort, récupération, nombre de tours, récupération entre tours, intensité."
+   ]
+  ]
+ },
+ {
+  "id": "G-019",
+  "lecon": "bc6-gainage",
+  "notion": "Ta fiche d'entraînement",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Erreur fréquente",
+  "enonce": "Quel indicateur est correct pour suivre un atelier ?",
+  "choix": [
+   "« Je me sens mieux »",
+   "Le nombre de répétitions propres en 40 s, comparé d'un tour à l'autre",
+   "« C'est dur »",
+   "La couleur du tapis"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Un indicateur se mesure et se compare. Le ressenti seul n'est pas un indicateur.",
+  "definitions": [
+   [
+    "Indicateur",
+    "une mesure qu'on peut vérifier (un temps, un nombre, un écart), pas un ressenti."
+   ]
+  ]
+ },
+ {
+  "id": "G-020",
+  "lecon": "bc6-gainage",
+  "notion": "Ta fiche d'entraînement",
+  "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
+  "format": "qcm",
+  "etiquette": "Erreur fréquente",
+  "enonce": "Quelle consigne de sécurité est la mieux écrite ?",
+  "choix": [
+   "« Faire attention »",
+   "« Si je vois le dos se creuser ou une douleur, je fais arrêter ou je passe à la version allégée »",
+   "« Pas de blessure »",
+   "« Être prudent »"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Une consigne de sécurité dit ce que tu observes et ce que tu fais : « si je vois… je fais… ».",
+  "definitions": [
+   [
+    "Objectif / but",
+    "objectif : la transformation visée par l'éducateur ; but : ce que le pratiquant doit réussir, vérifiable par lui."
+   ]
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 {
-  "version": "1.2.3",
+  "version": "1.3.0",
   "themes": [
     {
       "id": "surveillance",
@@ -28,6 +28,7 @@
         "bc6-filieres-suite",
         "bc6-filieres-stretching",
         "bc6-circuit-training",
+        "bc6-gainage",
         "fiche-circuit",
         "fiche-atelier-vierge",
         "bc6-revision",
@@ -216,6 +217,13 @@
       "format": "fiche",
       "fiche": "circuit-training/vierge",
       "desc": "Fiche vierge à remplir, enregistrée sur ton téléphone, à envoyer à ton formateur"
+    },
+    "bc6-gainage": {
+      "titre": "Le gainage",
+      "fichier": "bc6-gainage",
+      "desc": "Gaine, chaînes, publics, circuit aérobie, ta fiche",
+      "difficulte": 2,
+      "nb": 20
     }
   },
   "examen": {
@@ -357,7 +365,7 @@
       "niveau": {
         "bloc": "BC6",
         "libelle": "Législation, hygiène et prévention",
-        "faits": 4,
+        "faits": 5,
         "total": 12
       },
       "seances": [
@@ -405,19 +413,22 @@
         {
           "date": "2026-12-02",
           "bloc": "BC6",
-          "titre": "Ta semaine d'entraînement et le circuit training",
-          "etat": "prochaine",
+          "titre": "Le gainage et le circuit training",
+          "etat": "fait",
           "lecons": [
+            "bc6-gainage",
             "bc6-circuit-training"
           ],
           "vu": [
-            "Ton QCM de révision corrigé ensemble",
-            "Écrire ta semaine d'entraînement",
-            "Le circuit training",
-            "Un passage sur l'atlas anatomique 3D"
+            "Prise en main de l'app et de l'atlas anatomique 3D",
+            "Le gainage : la gaine, les chaînes, l'utilité dans le métier",
+            "Adapter le gainage à chaque public",
+            "Le circuit training : filières et gainage réunis",
+            "Produire ta fiche d'atelier dans l'app"
           ],
           "anatomie": "s1",
           "plus": [
+            "fiche-atelier-vierge",
             "fiche-circuit",
             "anat-atlas-s1"
           ]
