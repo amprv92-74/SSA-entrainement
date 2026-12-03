@@ -33,6 +33,8 @@ async function router() {
   if (session && session.timer) clearInterval(session.timer);
   session = null;
   const r = (location.hash || '#accueil').slice(1);
+  const mco = r.match(/^cours(?:\/([\w-]+))?$/);
+  if (mco) { nav('modules'); app.dataset.terr = ''; app.classList.remove('en-activite'); await ecranCours(mco[1]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const mc = r.match(/^circuit(?:\/(\w+))?(?:\/(\d))?$/);
   if (mc) { nav('modules'); app.dataset.terr = ''; app.classList.remove('en-activite'); await ecranCircuit(mc[1], mc[2]); main.scrollTop = 0; window.scrollTo(0, 0); return; }
   const mv = r.match(/^fiche\/([\w-]+)\/vierge(?:\/(\w+))?$/);
@@ -105,6 +107,7 @@ async function ecranGroupe(g) {
       <span class="eyebrow">${esc(p.lieu)}</span><h1>Groupe <span>${g}</span></h1></div>
     <div class="grp-niv"><span class="eyebrow">Où on en est</span><h2>${esc(niv.bloc)} · ${esc(niv.libelle)}</h2>
       <div class="bar"><i style="width:${pct}%"></i></div><p class="small">${niv.faits} séances faites sur ${niv.total} prévues dans ce bloc</p></div>
+    <a class="ligne-exam tous-cours" href="#cours"><span><small>Les synthèses de tous les cours déjà faits</small><b>Tous les cours</b></span><span>›</span></a>
     <span class="eyebrow">Mes séances</span>
     <div class="dossiers">${ordreSeances(p).map(s => {
       const nb = (s.lecons || []).length;
@@ -376,6 +379,38 @@ function modale(titre, texte, libOk, ok) {
   const non = fond.querySelector('[data-m=non]'); if (non) non.addEventListener('click', fermer);
   fond.addEventListener('click', e => { if (e.target === fond && ok) fermer(); });
   fond.querySelector('[data-m=oui]').focus();
+}
+
+// ---------- Tous les cours (v1.5) : les synthèses de tous les cours faits, sans date ni groupe ----------
+const BLOCS_COURS = { BC6: 'Préparation physique et hygiène de vie', BC2: 'Le métier et ton parcours' };
+async function ecranCours(id) {
+  const liste = await getSyntheses('cours'), tous = Array.isArray(liste) ? liste : [];
+  if (!id) {
+    const blocs = [...new Set(tous.map(c => c.bloc))];
+    main.innerHTML = `<div class="scr">
+      <div class="topbar"><a class="round" href="#modules" aria-label="Retour aux modules">‹</a><span class="eyebrow">Bibliothèque</span><span></span></div>
+      <h1>Tous les cours</h1>
+      <p class="note">Les synthèses de tous les cours déjà faits : l'essentiel, ce qu'il faut retenir, les schémas et le vocabulaire. Pour réviser ou rattraper un cours.</p>
+      ${blocs.map(b => `<div class="bloc-s"><span class="eyebrow">${esc(b)}${BLOCS_COURS[b] ? ' · ' + esc(BLOCS_COURS[b]) : ''}</span><div class="ateliers">${tous.filter(c => c.bloc === b).map(c => `<a class="atelier" href="#cours/${c.id}"><span class="mn">${tous.indexOf(c) + 1}</span><span><b>${esc(c.titre)}</b><small>${esc(((c.syn.r || [])[0] || c.syn.e || '').slice(0, 90))}${((c.syn.r || [])[0] || c.syn.e || '').length > 90 ? '…' : ''}</small></span><span class="go">›</span></a>`).join('')}</div></div>`).join('')}
+      <div class="bloc-s"><span class="eyebrow">Aussi dans l'app</span><div class="ateliers">
+        <a class="atelier" href="#anatomie/s1"><span class="mn">3D</span><span><b>Anatomie avec l'atlas 3D</b><small>Les cours et missions dans l'atlas</small></span><span class="go">›</span></a>
+        <a class="atelier" href="#circuit"><span class="mn">6</span><span><b>Mon circuit · 6 ateliers</b><small>Crée ton circuit et envoie-le</small></span><span class="go">›</span></a></div></div>
+    </div>`;
+    return;
+  }
+  const c = tous.find(x => x.id === id); if (!c) return aller('cours');
+  const i = tous.indexOf(c), prec = tous[i - 1], suiv = tous[i + 1];
+  main.innerHTML = `<div class="scr">
+    <div class="topbar"><a class="round" href="#cours" aria-label="Retour à tous les cours">‹</a><span class="eyebrow">Tous les cours · ${esc(c.bloc)}</span><span></span></div>
+    <h1>${esc(c.titre)}</h1>
+    ${syntheseHTML(c.syn)}
+    <div class="fiche-nav">${prec ? `<a class="btn sec" href="#cours/${prec.id}">‹ Cours précédent</a>` : '<span></span>'}${suiv ? `<a class="btn sec" href="#cours/${suiv.id}">Cours suivant ›</a>` : '<span></span>'}</div>
+  </div>`;
+  const ecran = main.firstElementChild, { monterSchemas } = await import('./ui/schemas.js');
+  if (main.firstElementChild !== ecran) return;
+  const fin = monterSchemas(main, reduire());
+  lecture = { lecon: 'cours-' + c.id, titre: 'Cours · ' + c.titre, debut: Date.now() };
+  nettoyer = () => { fin(); finLecture(); };
 }
 
 // ---------- Mon circuit de 6 ateliers (v1.4) ----------

@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "themes": [
     {
       "id": "surveillance",
@@ -24,6 +24,7 @@
       "icone": "haltere",
       "bloc": "BC6",
       "lecons": [
+        "tous-les-cours",
         "bc6-surcompensation",
         "bc6-filieres-suite",
         "bc6-filieres-stretching",
@@ -231,6 +232,12 @@
       "format": "fiche",
       "lien": "circuit",
       "desc": "Crée ton circuit, une fiche par atelier, et envoie-le"
+    },
+    "tous-les-cours": {
+      "titre": "Tous les cours",
+      "format": "fiche",
+      "lien": "cours",
+      "desc": "Les synthèses de tous les cours déjà faits"
     }
   },
   "examen": {
@@ -479,28 +486,40 @@
         {
           "date": "2026-12-03",
           "bloc": "BC6",
-          "titre": "Surcompensation (reprise) et circuit training",
+          "titre": "Découverte de l'app et théorie du circuit training",
           "etat": "prochaine",
           "lecons": [
+            "mon-circuit",
             "bc6-circuit-training"
           ],
           "vu": [
-            "Reprise de la surcompensation",
-            "Le circuit training"
+            "Découvrir l'application et tous les cours",
+            "Les filières énergétiques et le gainage au service du circuit",
+            "Construire ton circuit de 6 ateliers dans l'app : une fiche par atelier",
+            "Les réglages du circuit : aérobie général, 40/20, 3 tours, RPE 6 à 7"
           ],
           "plus": [
-            "mon-circuit",
-            "fiche-circuit"
+            "tous-les-cours",
+            "bc6-gainage",
+            "fiche-circuit",
+            "fiche-atelier-vierge"
           ]
         },
         {
           "date": "2026-12-04",
-          "bloc": "BC4",
-          "titre": "Ouverture : éducateur aquatique et sport-santé",
+          "bloc": "BC6",
+          "titre": "Le circuit en conditions réelles, puis ouverture sport-santé",
           "etat": "a-venir",
           "vu": [
-            "Le sport-santé en piscine",
-            "La place du surveillant-sauveteur"
+            "Le matin : ton circuit de 6 ateliers en conditions réelles",
+            "Encadrer, observer, corriger, assurer la sécurité",
+            "Ouverture : le sport-santé en piscine et la place du surveillant-sauveteur"
+          ],
+          "lecons": [
+            "mon-circuit"
+          ],
+          "plus": [
+            "fiche-circuit"
           ]
         }
       ]
