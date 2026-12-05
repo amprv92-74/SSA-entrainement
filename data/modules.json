@@ -1,5 +1,5 @@
 {
-  "version": "1.5.3",
+  "version": "1.6.0",
   "themes": [
     {
       "id": "surveillance",
@@ -166,10 +166,10 @@
       "recent": true
     },
     "outil-carburant": {
-      "titre": "Compose ton petit-déj · Calcule ta dépense",
+      "titre": "Le carburant du surveillant · le cours et mon carnet",
       "format": "outil",
       "outil": "carburant",
-      "desc": "BC6-M13 · guide pas à pas, calcul calorique, jauge, dépense en MET",
+      "desc": "BC6-M13 · le tuto pas à pas, puis mon carnet : petit-déj, passages du circuit, bilan calculé et envoyé au formateur",
       "difficulte": 1
     },
     "anat-cours-s1": {
@@ -368,7 +368,8 @@
           "vu": [
             "Calculer la valeur calorique de ton petit-déjeuner",
             "Évaluer sa qualité avec la jauge du réservoir",
-            "Comparer à la dépense du circuit (MET)"
+            "Comparer à la dépense du circuit (MET)",
+            "Tout saisir et calculer dans « Mon carnet », puis l'envoyer au formateur"
           ]
         }
       ]
