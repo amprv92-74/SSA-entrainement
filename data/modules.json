@@ -1,5 +1,5 @@
 {
-  "version": "1.5.2",
+  "version": "1.5.3",
   "themes": [
     {
       "id": "surveillance",
@@ -357,7 +357,7 @@
           ]
         },
         {
-          "date": "2026-12-01",
+          "date": "2026-12-07",
           "bloc": "BC6",
           "titre": "Le carburant du surveillant : alimentation et dépense",
           "etat": "prochaine",
@@ -369,8 +369,7 @@
             "Calculer la valeur calorique de ton petit-déjeuner",
             "Évaluer sa qualité avec la jauge du réservoir",
             "Comparer à la dépense du circuit (MET)"
-          ],
-          "rattrapage": true
+          ]
         }
       ]
     },
