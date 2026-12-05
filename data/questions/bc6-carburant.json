@@ -104,7 +104,7 @@
   "id": "M13-005",
   "lecon": "bc6-carburant",
   "notion": "Calculer et évaluer mon petit-déjeuner",
-  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis saisis un petit-déjeuner dans « Mon carnet » et vérifie sa jauge sur 5.",
   "format": "qcm",
   "etiquette": "Calcul",
   "enonce": "Un café avec 1 sucre (20 kcal), un croissant (230 kcal) et un verre de jus d'orange (90 kcal). Total ?",
@@ -124,7 +124,7 @@
   "id": "M13-006",
   "lecon": "bc6-carburant",
   "notion": "Calculer et évaluer mon petit-déjeuner",
-  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis saisis un petit-déjeuner dans « Mon carnet » et vérifie sa jauge sur 5.",
   "format": "qcm",
   "etiquette": "Calcul",
   "enonce": "Une étiquette indique 400 kcal pour 100 g. Je mange une portion de 50 g. Combien de kcal ?",
@@ -144,7 +144,7 @@
   "id": "M13-007",
   "lecon": "bc6-carburant",
   "notion": "Calculer et évaluer mon petit-déjeuner",
-  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis saisis un petit-déjeuner dans « Mon carnet » et vérifie sa jauge sur 5.",
   "format": "qcm",
   "etiquette": "Mini-cas",
   "enonce": "Café sucré, 2 tartines beurre-confiture, un jus d'orange : environ 600 kcal. Qu'est-ce qui manque le plus ?",
@@ -164,7 +164,7 @@
   "id": "M13-008",
   "lecon": "bc6-carburant",
   "notion": "Calculer et évaluer mon petit-déjeuner",
-  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis compose un petit-déjeuner dans l'outil « Compose ton petit-déj » et vérifie sa jauge sur 5.",
+  "remediation": "Refais le calcul de l'exemple corrigé sans regarder la solution, puis saisis un petit-déjeuner dans « Mon carnet » et vérifie sa jauge sur 5.",
   "format": "qcm",
   "etiquette": "Mini-cas",
   "enonce": "Céréales chocolatées, bol de lait, canette de soda, 2 h avant le circuit. Quelle est la jauge du réservoir ?",
@@ -189,7 +189,7 @@
   "id": "M13-009",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET pendant 1 min avec kcal ≈ MET × 1,17, puis coche tes passages dans « Mon carnet ».",
   "format": "qcm",
   "etiquette": "QCM",
   "enonce": "Le MET, c'est :",
@@ -202,7 +202,7 @@
   "reponse": [
    0
   ],
-  "explication": "Repos assis = 1 MET. Un circuit intense vaut environ 8 MET : on dépense 8 fois plus qu'au repos.",
+  "explication": "Repos assis = 1 MET. Le kettlebell swing vaut environ 8 MET : on dépense 8 fois plus qu'au repos.",
   "definitions": [
    [
     "MET",
@@ -214,20 +214,20 @@
   "id": "M13-010",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET pendant 1 min avec kcal ≈ MET × 1,17, puis coche tes passages dans « Mon carnet ».",
   "format": "qcm",
   "etiquette": "Calcul",
-  "enonce": "Un atelier à 8 MET pendant 40 s, base 70 kg (kcal ≈ MET × 0,78). Combien de kcal ?",
+  "enonce": "Un atelier à 8 MET pendant 1 min, base 70 kg (kcal ≈ MET × 1,17 par minute). Combien de kcal ?",
   "choix": [
    "Environ 2 kcal",
-   "Environ 6 kcal",
+   "Environ 9 kcal",
    "Environ 16 kcal",
    "Environ 60 kcal"
   ],
   "reponse": [
    1
   ],
-  "explication": "8 × 0,78 ≈ 6 kcal. C'est le kettlebell swing, l'atelier le plus coûteux du circuit. Livret, page 3.",
+  "explication": "8 × 1,17 ≈ 9 kcal. Ce sont le kettlebell swing et l'échelle de rythme, les ateliers les plus coûteux du circuit.",
   "definitions": [
    [
     "MET",
@@ -239,15 +239,15 @@
   "id": "M13-011",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET pendant 1 min avec kcal ≈ MET × 1,17, puis coche tes passages dans « Mon carnet ».",
   "format": "qcm",
   "etiquette": "Mini-cas",
-  "enonce": "La séance pratique a représenté environ 230 kcal, le petit-déjeuner type environ 600 kcal. Quelle conclusion est juste ?",
+  "enonce": "La séance pratique a représenté environ 300 kcal, le petit-déjeuner type environ 600 kcal. Quelle conclusion est juste ?",
   "choix": [
    "J'ai brûlé mon petit-déjeuner, je peux moins manger à midi",
    "Le petit-déjeuner couvre la séance : ce qui compte surtout, c'est sa composition et son moment",
    "Le circuit ne sert à rien",
-   "Il faudrait ne manger que 230 kcal le matin"
+   "Il faudrait ne manger que 300 kcal le matin"
   ],
   "reponse": [
    1
@@ -259,24 +259,24 @@
   "id": "M13-012",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET pendant 1 min avec kcal ≈ MET × 1,17, puis coche tes passages dans « Mon carnet ».",
   "format": "qcm",
   "etiquette": "QCM",
-  "enonce": "Un circuit à 40 s d'effort intense et 20 s pour changer d'atelier fait surtout travailler la filière :",
+  "enonce": "Un circuit où l'effort passe de 45 s à 1 min 30, avec seulement 30 s pour changer d'atelier, fait travailler :",
   "choix": [
-   "Aérobie",
-   "Anaérobie alactique",
-   "Anaérobie lactique",
-   "Aucune"
+   "Uniquement l'aérobie",
+   "Uniquement l'anaérobie alactique",
+   "L'aérobie et le lactique ensemble",
+   "Aucune filière"
   ],
   "reponse": [
    2
   ],
-  "explication": "Des efforts intenses de 30 s à 2 min, avec une récupération incomplète, sollicitent surtout la filière anaérobie lactique.",
+  "explication": "Les deux filières travaillent ensemble. Plus l'effort s'allonge et plus la récupération est courte, plus la part lactique augmente. Le muscle puise alors surtout dans les glucides.",
   "definitions": [
    [
-    "Aérobie",
-    "production d'énergie avec l'oxygène, pour les efforts longs."
+    "Aérobie-lactique",
+    "effort où les deux filières travaillent ensemble ; la part lactique augmente quand l'effort s'allonge et que la récupération est courte."
    ],
    [
     "Anaérobie alactique",
@@ -291,7 +291,7 @@
   "remediation": "Repasse ton propre petit-déjeuner à la jauge du réservoir (livret page 1).",
   "format": "qcm",
   "etiquette": "Mini-cas",
-  "enonce": "Un stagiaire arrive à jeun pour un circuit intense. Quel est le principal risque ?",
+  "enonce": "Un stagiaire arrive à jeun pour le circuit. Quel est le principal risque ?",
   "choix": [
    "Une hypoglycémie : fatigue rapide, malaise",
    "Une prise de poids",
