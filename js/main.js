@@ -100,7 +100,7 @@ function ordreSeances(p) {
   return [...p.seances].sort((x, y) => r[x.etat] - r[y.etat] || (x.etat === 'a-venir' ? x.date.localeCompare(y.date) : y.date.localeCompare(x.date)));
 }
 async function ecranGroupe(g) {
-  const p = M.parcours[g], niv = p.niveau, pct = Math.round(100 * niv.faits / niv.total);
+  const p = M.parcours[g], niv = { ...p.niveau, faits: p.seances.filter(s => s.bloc === p.niveau.bloc && s.etat === 'fait').length }, pct = Math.min(100, Math.round(100 * niv.faits / niv.total)); // compteur calculé depuis les séances
   const entree = arriveeAnimee; arriveeAnimee = false;
   main.innerHTML = `<div class="scr">
     <div class="terr-ban ${entree ? 'entree' : ''}"><a class="round" href="#accueil" aria-label="Retour à l'accueil">‹</a><span class="num" aria-hidden="true">${g}</span>
