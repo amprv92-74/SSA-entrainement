@@ -1,5 +1,5 @@
 {
-  "version": "1.5.3",
+  "version": "1.6.0",
   "themes": [
     {
       "id": "surveillance",
@@ -169,7 +169,7 @@
       "titre": "Compose ton petit-déj · Calcule ta dépense",
       "format": "outil",
       "outil": "carburant",
-      "desc": "BC6-M13 · guide pas à pas, calcul calorique, jauge, dépense en MET",
+      "desc": "BC6-M13 · ton petit-déj, ta dépense tour par tour sur les 6 ateliers, et la comparaison",
       "difficulte": 1
     },
     "anat-cours-s1": {

@@ -1,12 +1,19 @@
 // Outil BC6-M13 « Compose ton petit-déj · Calcule ta dépense » (6.3 Hygiène de vie et préparation physique).
-// Trois onglets : un guide progressif (calorie → étiquette → saisie → jauge → MET → comparaison), la composition du petit-déjeuner
+// Quatre onglets (v1.6, circuit du 7/12 : 6 ateliers, 4 tours de 45 s à 1 min 30) : mon petit-déj, ma dépense tour par tour, je compare, et un guide progressif (calorie → étiquette → saisie → jauge → MET → comparaison), la composition du petit-déjeuner
 // (kcal, glucides, protéines, jauge du réservoir sur 5) et le calcul de la dépense sur les ateliers du circuit (illustrations animées).
 // Données : tableau des portions types (ordres de grandeur Ciqual) et ateliers du circuit. Base de calcul 70 kg pour tous.
 import { esc } from './qcm.js';
 import { pixelAtelier } from '../ui/pixel.js';
 
-const D = {"portions": [{"cat": "Pains et céréales", "items": [{"nom": "Baguette", "portion": "1 tartine (1/6 de baguette, 40 g)", "kcal": 110, "g": 23, "p": 3.5}, {"nom": "Pain complet", "portion": "1 tranche (40 g)", "kcal": 95, "g": 17, "p": 3.5}, {"nom": "Pain de mie", "portion": "1 tranche (25 g)", "kcal": 70, "g": 12, "p": 2}, {"nom": "Biscotte", "portion": "1 biscotte (8 g)", "kcal": 30, "g": 6, "p": 1}, {"nom": "Céréales type pétales de maïs", "portion": "1 bol (40 g)", "kcal": 150, "g": 33, "p": 3}, {"nom": "Céréales chocolatées ou fourrées", "portion": "1 bol (40 g)", "kcal": 170, "g": 30, "p": 3}, {"nom": "Muesli", "portion": "1 bol (50 g)", "kcal": 180, "g": 33, "p": 5}, {"nom": "Flocons d'avoine", "portion": "4 c. à soupe (40 g)", "kcal": 150, "g": 24, "p": 5}, {"nom": "Barre de céréales", "portion": "1 barre (25 g)", "kcal": 100, "g": 17, "p": 1.5}]}, {"cat": "Viennoiseries", "items": [{"nom": "Croissant", "portion": "1 (55 g)", "kcal": 230, "g": 25, "p": 4.5}, {"nom": "Pain au chocolat", "portion": "1 (65 g)", "kcal": 280, "g": 30, "p": 5}, {"nom": "Brioche", "portion": "2 tranches (40 g)", "kcal": 150, "g": 20, "p": 3}]}, {"cat": "À tartiner et à sucrer", "items": [{"nom": "Beurre", "portion": "1 noisette (10 g)", "kcal": 75, "g": 0, "p": 0}, {"nom": "Confiture", "portion": "1 c. à soupe (20 g)", "kcal": 50, "g": 12, "p": 0}, {"nom": "Pâte à tartiner chocolat-noisette", "portion": "1 c. à soupe (20 g)", "kcal": 110, "g": 11, "p": 1}, {"nom": "Miel", "portion": "1 c. à café (10 g)", "kcal": 30, "g": 8, "p": 0}, {"nom": "Sucre", "portion": "1 morceau ou 1 c. à café (5 g)", "kcal": 20, "g": 5, "p": 0}, {"nom": "Chocolat en poudre", "portion": "2 c. à soupe (15 g)", "kcal": 60, "g": 12, "p": 1}]}, {"cat": "Produits laitiers, œufs, jambon", "items": [{"nom": "Lait demi-écrémé", "portion": "1 bol (250 ml)", "kcal": 115, "g": 12, "p": 8}, {"nom": "Yaourt nature", "portion": "1 pot (125 g)", "kcal": 70, "g": 6, "p": 5}, {"nom": "Fromage blanc", "portion": "1 portion (100 g)", "kcal": 75, "g": 4, "p": 7}, {"nom": "Fromage", "portion": "1 portion (30 g)", "kcal": 110, "g": 0, "p": 7}, {"nom": "Œuf", "portion": "1 œuf (50 g)", "kcal": 75, "g": 0, "p": 6.5}, {"nom": "Jambon blanc", "portion": "1 tranche (40 g)", "kcal": 45, "g": 0, "p": 8}]}, {"cat": "Fruits et boissons", "items": [{"nom": "Banane", "portion": "1 moyenne", "kcal": 110, "g": 25, "p": 1}, {"nom": "Pomme", "portion": "1 moyenne", "kcal": 80, "g": 18, "p": 0}, {"nom": "Orange", "portion": "1 moyenne", "kcal": 60, "g": 12, "p": 1}, {"nom": "Jus d'orange", "portion": "1 verre (200 ml)", "kcal": 90, "g": 18, "p": 1}, {"nom": "Soda sucré", "portion": "1 canette (33 cl)", "kcal": 140, "g": 35, "p": 0}, {"nom": "Boisson énergisante", "portion": "1 canette (25 cl)", "kcal": 115, "g": 28, "p": 0}, {"nom": "Café, thé, eau (sans sucre)", "portion": "1 tasse ou 1 verre", "kcal": 0, "g": 0, "p": 0}]}], "ateliers": [{"nom": "Squat gobelet", "zone": "Membres inférieurs", "met": 6}, {"nom": "Tirage horizontal", "zone": "Rhomboïdes (entre les omoplates)", "met": 4}, {"nom": "Planche", "zone": "Ceinture abdominale", "met": 4}, {"nom": "Kettlebell swing", "zone": "Membres inférieurs, fessiers, dos", "met": 8}, {"nom": "Écarté d'élastique", "zone": "Deltoïdes postérieurs, trapèze moyen", "met": 4}, {"nom": "Rotations assises (russian twist)", "zone": "Abdominaux obliques", "met": 5}, {"nom": "Fentes alternées", "zone": "Membres inférieurs", "met": 5}, {"nom": "Rowing un bras", "zone": "Grand dorsal", "met": 4}, {"nom": "Mountain climbers", "zone": "Ceinture abdominale", "met": 8, "remplacant": true}, {"nom": "Y-T-W allongé", "zone": "Épaules, haut du dos", "met": 3, "remplacant": true}, {"nom": "Chaise contre le mur", "zone": "Cuisses", "met": 4, "remplacant": true}, {"nom": "Squat et lancer du medecine-ball", "zone": "Membres inférieurs, épaules", "met": 7, "remplacant": true}]};
+const D = {"portions": [{"cat": "Pains et céréales", "items": [{"nom": "Baguette", "portion": "1 tartine (1/6 de baguette, 40 g)", "kcal": 110, "g": 23, "p": 3.5}, {"nom": "Pain complet", "portion": "1 tranche (40 g)", "kcal": 95, "g": 17, "p": 3.5}, {"nom": "Pain de mie", "portion": "1 tranche (25 g)", "kcal": 70, "g": 12, "p": 2}, {"nom": "Biscotte", "portion": "1 biscotte (8 g)", "kcal": 30, "g": 6, "p": 1}, {"nom": "Céréales type pétales de maïs", "portion": "1 bol (40 g)", "kcal": 150, "g": 33, "p": 3}, {"nom": "Céréales chocolatées ou fourrées", "portion": "1 bol (40 g)", "kcal": 170, "g": 30, "p": 3}, {"nom": "Muesli", "portion": "1 bol (50 g)", "kcal": 180, "g": 33, "p": 5}, {"nom": "Flocons d'avoine", "portion": "4 c. à soupe (40 g)", "kcal": 150, "g": 24, "p": 5}, {"nom": "Barre de céréales", "portion": "1 barre (25 g)", "kcal": 100, "g": 17, "p": 1.5}]}, {"cat": "Viennoiseries", "items": [{"nom": "Croissant", "portion": "1 (55 g)", "kcal": 230, "g": 25, "p": 4.5}, {"nom": "Pain au chocolat", "portion": "1 (65 g)", "kcal": 280, "g": 30, "p": 5}, {"nom": "Brioche", "portion": "2 tranches (40 g)", "kcal": 150, "g": 20, "p": 3}]}, {"cat": "À tartiner et à sucrer", "items": [{"nom": "Beurre", "portion": "1 noisette (10 g)", "kcal": 75, "g": 0, "p": 0}, {"nom": "Confiture", "portion": "1 c. à soupe (20 g)", "kcal": 50, "g": 12, "p": 0}, {"nom": "Pâte à tartiner chocolat-noisette", "portion": "1 c. à soupe (20 g)", "kcal": 110, "g": 11, "p": 1}, {"nom": "Miel", "portion": "1 c. à café (10 g)", "kcal": 30, "g": 8, "p": 0}, {"nom": "Sucre", "portion": "1 morceau ou 1 c. à café (5 g)", "kcal": 20, "g": 5, "p": 0}, {"nom": "Chocolat en poudre", "portion": "2 c. à soupe (15 g)", "kcal": 60, "g": 12, "p": 1}]}, {"cat": "Produits laitiers, œufs, jambon", "items": [{"nom": "Lait demi-écrémé", "portion": "1 bol (250 ml)", "kcal": 115, "g": 12, "p": 8}, {"nom": "Yaourt nature", "portion": "1 pot (125 g)", "kcal": 70, "g": 6, "p": 5}, {"nom": "Fromage blanc", "portion": "1 portion (100 g)", "kcal": 75, "g": 4, "p": 7}, {"nom": "Fromage", "portion": "1 portion (30 g)", "kcal": 110, "g": 0, "p": 7}, {"nom": "Œuf", "portion": "1 œuf (50 g)", "kcal": 75, "g": 0, "p": 6.5}, {"nom": "Jambon blanc", "portion": "1 tranche (40 g)", "kcal": 45, "g": 0, "p": 8}]}, {"cat": "Fruits et boissons", "items": [{"nom": "Banane", "portion": "1 moyenne", "kcal": 110, "g": 25, "p": 1}, {"nom": "Pomme", "portion": "1 moyenne", "kcal": 80, "g": 18, "p": 0}, {"nom": "Orange", "portion": "1 moyenne", "kcal": 60, "g": 12, "p": 1}, {"nom": "Jus d'orange", "portion": "1 verre (200 ml)", "kcal": 90, "g": 18, "p": 1}, {"nom": "Soda sucré", "portion": "1 canette (33 cl)", "kcal": 140, "g": 35, "p": 0}, {"nom": "Boisson énergisante", "portion": "1 canette (25 cl)", "kcal": 115, "g": 28, "p": 0}, {"nom": "Café, thé, eau (sans sucre)", "portion": "1 tasse ou 1 verre", "kcal": 0, "g": 0, "p": 0}]}], "ateliers": [{"nom": "Kettlebell swing", "zone": "Fessiers, ischio-jambiers, dos", "met": 8}, {"nom": "Pont fessier", "zone": "Fessiers, ischio-jambiers", "met": 4}, {"nom": "Gainage", "zone": "Ventre, obliques, dos", "met": 4}, {"nom": "Pompes entre deux steps", "zone": "Pectoraux, triceps, épaules", "met": 6}, {"nom": "Tirage élastique horizontal", "zone": "Entre les omoplates, grand dorsal", "met": 4}, {"nom": "Échelle de rythme", "zone": "Mollets, jambes, coordination", "met": 8}]};
 const POIDS = 70;
+// Circuit du 7/12 : 4 tours, durée d'effort qui augmente à chaque tour, 30 s pour changer, 2 min de récupération entre deux tours
+const TOURS = [['T1', 45], ['T2', 60], ['T3', 75], ['T4', 90]];
+const FMT_T = s => s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60}` : `${s / 60} min`;
+// Forfaits autour des ateliers (livret, page 3) : échauffement 8 min à 4 MET, retour au calme 5 min à 2,5 MET,
+// changements 6 × 30 s à 3 MET par tour, récupération 2 min à 3,5 MET entre deux tours
+const F_ECHAUF = 4 * POIDS * 8 / 60, F_CALME = 2.5 * POIDS * 5 / 60, F_CHANG = 6 * 3 * POIDS * 0.5 / 60, F_RECUP = 3.5 * POIDS * 2 / 60;
+const CLE = 'ssa-carburant-v1'; // sauvegarde sur le téléphone uniquement
 // Règles de la jauge du réservoir (5 points + malus)
 const FECULENTS = ['Baguette', 'Pain complet', 'Pain de mie', 'Biscotte', 'Céréales type pétales de maïs', 'Céréales chocolatées ou fourrées', 'Muesli', "Flocons d'avoine"];
 const PROTEINES = ['Lait demi-écrémé', 'Yaourt nature', 'Fromage blanc', 'Fromage', 'Œuf', 'Jambon blanc'];
@@ -46,16 +53,16 @@ const GUIDE_COMPLET = [
       <div class="oc-ex">L'exemple à 600 kcal n'a que <b>2/5</b> : féculent et bon moment, mais ni protéine, ni fruit entier, ni eau.</div>`,
     q: ['Céréales chocolatées, lait, canette de soda, 2 h avant. La jauge ?', ['0/5', '2/5', '4/5', '5/5'], 1, 'Féculent +1, protéine +1, bon moment +1, malus soda −1 : 2/5.'] },
   { t: 'Le carburant et le bon moment', h: T(['Filière', 'Effort intense', 'Carburant'], [['Anaérobie alactique', 'moins de 10 s', 'réserves immédiates du muscle'], ['Anaérobie lactique', '30 s à 2 min', 'glucose et glycogène'], ['Aérobie', 'plus de 2 à 3 min', 'glucides et lipides, avec l’oxygène']]) +
-      `<p>Un circuit à 40 s d'effort et 20 s de changement fait surtout travailler la filière <b>lactique</b> : ton muscle puise dans tes glucides.</p>
+      `<p>Le circuit de ce matin : des efforts de <b>45 s à 1 min 30</b>, avec seulement <b>30 s</b> pour changer d'atelier. L'aérobie et le lactique travaillent ensemble, et la part <b>lactique</b> augmente quand l'effort s'allonge : ton muscle puise surtout dans tes glucides.</p>
       <p><b>À jeun</b> : on fatigue plus vite et le risque de malaise augmente (hypoglycémie). <b>Gros repas juste avant</b> : lourdeur, nausées. <b>Repère</b> : dernier vrai repas environ 3 h avant, et un grand verre d'eau.</p>`,
     q: ['Le dernier vrai repas avant un effort se prend plutôt :', ['10 min avant', 'Environ 3 h avant', 'La veille seulement', 'Pendant l’effort'], 1, 'Environ 3 h avant (1 à 4 h) : le temps de digérer, réservoir rempli.'] },
   { t: 'Passer à la dépense : le MET', h: `<p>Le <b>MET</b> (équivalent métabolique) dit combien de fois une activité dépense plus que le repos assis (1 MET).</p>
       <div class="oc-ex"><b>kcal = MET × poids (kg) × durée (h)</b><br>On prend <b>70 kg pour tout le monde</b> : on ne pèse personne, on comprend un ordre de grandeur.</div>
-      <p>Exemple : kettlebell swing (8 MET), 40 s = 40 ÷ 3 600 h. 8 × 70 × 40 ÷ 3 600 ≈ <b>6 kcal</b>. Astuce pour 40 s : <b>kcal ≈ MET × 0,78</b>.</p>` +
+      <p>Exemple : kettlebell swing (8 MET), 1 min = 1 ÷ 60 h. 8 × 70 ÷ 60 ≈ <b>9 kcal</b>. Astuce pour 1 min à 70 kg : <b>kcal ≈ MET × 1,17</b>.</p>` +
       T(['Activité', 'MET', '10 min à 70 kg'], [['Assis au repos', '1', '≈ 12 kcal'], ['Marche normale', '3,5', '≈ 41 kcal'], ['Circuit training intense', '8', '≈ 93 kcal'], ['Nage crawl rapide', '10', '≈ 117 kcal']]) +
-      `<p>Dans l'onglet <b>« Ma dépense »</b>, appuie sur <b>+</b> à chaque passage sur un atelier.</p>`,
-    q: ['Un atelier à 4 MET pendant 40 s (kcal ≈ MET × 0,78) :', ['≈ 1 kcal', '≈ 3 kcal', '≈ 12 kcal', '≈ 30 kcal'], 1, '4 × 0,78 ≈ 3,1 kcal.'] },
-  { t: 'Comparer et conclure', h: `<p>3 tours du circuit, avec l'échauffement et les récupérations : environ <b>230 kcal</b>. Le petit-déjeuner de l'exemple : environ <b>600 kcal</b>.</p>
+      `<p>Dans l'onglet <b>« Ma dépense »</b>, coche chaque atelier fait, tour par tour : l'appli calcule pour toi.</p>`,
+    q: ['Un atelier à 4 MET pendant 1 min (kcal ≈ MET × 1,17) :', ['≈ 1 kcal', '≈ 5 kcal', '≈ 12 kcal', '≈ 30 kcal'], 1, '4 × 1,17 ≈ 4,7, soit environ 5 kcal.'] },
+  { t: 'Comparer et conclure', h: `<p>Les 4 tours du circuit, avec l'échauffement, les changements, les récupérations et le retour au calme : environ <b>300 kcal</b> (environ 220 sans le 4e tour). Le petit-déjeuner de l'exemple : environ <b>600 kcal</b>.</p>
       <p class="oc-cle">Le circuit brûle moins qu'on ne le croit. Le petit-déjeuner n'est pas une dette à « brûler » : c'est le carburant de toute la matinée. Ce qui compte, c'est sa qualité et le moment où on le prend.</p>
       <p><b>Au poste</b>, 8 h au soleil : petit-déjeuner complet, une collation le matin et l'après-midi, boire régulièrement sans attendre la soif, urines jaune pâle, et se protéger de la chaleur (boire ne suffit pas).</p>` }
 ];
@@ -86,11 +93,22 @@ const CSS = `.oc-bloc{font-size:.8rem;color:var(--muted)}.oc-cat{margin:14px 0 6
 .oc-l{margin:6px 0;padding-left:18px}.oc-l li{padding:2px 0}
 .oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .oc-at{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.oc-scroll{overflow-x:auto;margin:8px 0}.oc-circ td,.oc-circ th{padding:5px 3px}.oc-circ .c{text-align:center}.oc-circ tfoot td{border-bottom:none}
+.oc-atl{display:flex;align-items:center;gap:6px;min-width:0}.oc-atl .px{width:40px;flex:none;height:auto;background:linear-gradient(#16224A,#0E1730);border-radius:8px;padding:2px}.oc-atl b{display:block;font-weight:600;line-height:1.2}.oc-atl small{color:var(--muted)}
+.oc-case{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:var(--fg)}
+.oc-case small{font-size:.62rem;font-weight:400;color:var(--muted)}.oc-case.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.oc-mini{margin-top:4px;font-size:.66rem;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.oc-circ{min-width:0}.oc-circ td:first-child{max-width:130px}@media (max-width:420px){.oc-atl small{display:none}.oc-atl .px{width:32px}.oc-case{width:40px;height:40px}.oc-circ td,.oc-circ th{padding:4px 2px}.oc-atl b{font-size:.85rem}}
+.oc-pills{flex-wrap:wrap;overflow:visible}
+.oc-cmp{display:flex;justify-content:space-between;margin-top:8px}.oc-bar{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden;margin:4px 0 6px}.oc-bar i{display:block;height:100%;border-radius:7px}
 .oc-at .px{width:100%;padding:4px;height:auto;background:linear-gradient(#16224A,#0E1730);border-radius:10px}.oc-at b{font-weight:600;line-height:1.25}.oc-at small{color:var(--muted)}
 `;
 
 export function renderOutilCarburant(main, quitter) {
-  const etat = { onglet: 'calc', w: 0, etape: 0, rep: {}, q: {}, eau: false, moment: 'bon', passages: {}, duree: 40, forfaits: true };
+  const DEFAUT = () => ({ onglet: 'calc', w: 0, etape: 0, rep: {}, q: {}, eau: false, moment: 'bon', faits: {}, forfaits: true });
+  let etat = DEFAUT();
+  try { const sv = JSON.parse(localStorage.getItem(CLE) || 'null'); if (sv) etat = Object.assign(DEFAUT(), sv); } catch (e) { /* stockage indisponible */ }
+  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} };
   if (!document.getElementById('oc-css')) { const s = document.createElement('style'); s.id = 'oc-css'; s.textContent = CSS; document.head.appendChild(s); }
   const tous = D.portions.flatMap(c => c.items);
   const qte = n => etat.q[n] || 0;
@@ -108,10 +126,19 @@ export function renderOutilCarburant(main, quitter) {
     const score = Math.max(0, pts.filter(x => x[1]).length - (malus ? 1 : 0));
     return { pts, malus, score, zone: ZONES.find(z => score >= z[0]) };
   }
+  const fait = (nom, t) => !!(etat.faits[nom] || {})[t];
+  const kcalPassage = (met, sec) => met * POIDS * sec / 3600;
   function depense() {
-    const h = etat.duree / 3600;
-    const at = D.ateliers.reduce((s, x) => s + (etat.passages[x.nom] || 0) * x.met * POIDS * h, 0);
-    return { at, total: at + (etat.forfaits ? 140 : 0) };
+    let at = 0, tours = 0;
+    TOURS.forEach(([t, sec], i) => {
+      const n = D.ateliers.filter(x => fait(x.nom, t)).length;
+      at += D.ateliers.reduce((s, x) => s + (fait(x.nom, t) ? kcalPassage(x.met, sec) : 0), 0);
+      if (n) tours = i + 1;
+    });
+    const f = tours ? [['Échauffement (8 min)', F_ECHAUF], [`Changements d'atelier (${tours} tour${tours > 1 ? 's' : ''})`, F_CHANG * tours],
+      [`Récupérations en marchant (${Math.max(0, tours - 1)})`, F_RECUP * Math.max(0, tours - 1)], ['Retour au calme (5 min)', F_CALME]] : [];
+    const forf = etat.forfaits ? f.reduce((s, x) => s + x[1], 0) : 0;
+    return { at, tours, f, forf, total: at + forf };
   }
   function vueGuide() {
     const n = etat.etape, g = GUIDE[n], r = etat.rep[n];
@@ -168,24 +195,48 @@ export function renderOutilCarburant(main, quitter) {
       <div class="oc-nav"><button type="button" class="btn sec" data-a="raz">Recommencer</button><button type="button" class="btn gold" data-tab="dep">Ma dépense ›</button></div>`;
   }
   function vueDep() {
-    const d = depense(), t = totalDej(), kp = met => (met * POIDS * etat.duree / 3600).toFixed(1).replace('.', ',');
-    const cpt = x => `<div class="oc-n"><button type="button" data-dm="${esc(x.nom)}" aria-label="Retirer un passage sur ${esc(x.nom)}">−</button><span>${etat.passages[x.nom] || 0}</span><button type="button" data-dp="${esc(x.nom)}" aria-label="Ajouter un passage sur ${esc(x.nom)}">+</button></div>`;
-    return `<div class="oc-tot" aria-live="polite"><div><b>${Math.round(d.total)}</b><small>kcal dépensées</small></div><div><b>${Math.round(t.kcal / 10) * 10}</b><small>kcal du petit-déj</small></div></div>
-      <p class="note">kcal = MET × ${POIDS} kg × durée (h). Appuie sur + à chaque passage. Besoin d'aide ? Guide, étape 4.</p>
-      <div class="oc-q oc-j"><label for="oc-du">Durée d'un passage :</label><select id="oc-du">${[30, 40, 45, 60].map(s => `<option value="${s}" ${s === etat.duree ? 'selected' : ''}>${s} s</option>`).join('')}</select>
-        <label><input type="checkbox" id="oc-fo" ${etat.forfaits ? 'checked' : ''}> Ajouter l'échauffement, les changements, les récupérations et le retour au calme (≈ 140 kcal)</label></div>
-      <div class="oc-cat">Les 8 ateliers du circuit</div>
-      <div class="oc-grid">${D.ateliers.filter(x => !x.remplacant).map((x, i) => `<div class="oc-at">${pixelAtelier(x.nom)}<b>${i + 1}. ${esc(x.nom)}</b><small>${esc(x.zone)}<br>MET ${x.met} · ≈ ${kp(x.met)} kcal par passage</small>${cpt(x)}</div>`).join('')}</div>
-      <div class="oc-cat">Ateliers de remplacement</div>
-      ${D.ateliers.filter(x => x.remplacant).map(x => `<div class="oc-row"><div class="grow"><b>${esc(x.nom)}</b><small>${esc(x.zone)} · MET ${x.met} · ≈ ${kp(x.met)} kcal par passage</small></div>${cpt(x)}</div>`).join('')}
-      <div class="oc-j"><b>Ce qu'on en retient</b><p>Le circuit brûle moins qu'on ne le croit. Le petit-déjeuner n'est pas une dette à « brûler » : c'est le carburant de toute la matinée. Ce qui compte, c'est sa qualité et le moment où on le prend.</p></div>`;
+    const d = depense(), t = totalDej(), k1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
+    const tete = TOURS.map(([tt, sec]) => `<th class="c">${tt}<br><small>${FMT_T(sec)}</small></th>`).join('');
+    const lignesAt = D.ateliers.map((x, i) => `<tr><td><div class="oc-atl">${pixelAtelier(x.nom)}<div><b>${i + 1}. ${esc(x.nom)}</b><small>${esc(x.zone)} · ${x.met} MET</small></div></div></td>
+      ${TOURS.map(([tt, sec]) => `<td class="c"><button type="button" class="oc-case ${fait(x.nom, tt) ? 'on' : ''}" data-c="${esc(x.nom)}|${tt}" aria-pressed="${fait(x.nom, tt)}" aria-label="${esc(x.nom)}, tour ${tt.slice(1)}">${fait(x.nom, tt) ? '✓' : ''}<small>${k1(kcalPassage(x.met, sec))}</small></button></td>`).join('')}</tr>`).join('');
+    const totTour = TOURS.map(([tt, sec]) => `<td class="c"><b>${Math.round(D.ateliers.reduce((s, x) => s + (fait(x.nom, tt) ? kcalPassage(x.met, sec) : 0), 0))}</b><br><button type="button" class="oc-mini" data-tour="${tt}">tout ${tt}</button></td>`).join('');
+    return `<div class="oc-tot" aria-live="polite"><div><b>${Math.round(d.total)}</b><small>kcal dépensées</small></div><div><b>${Math.round(t.kcal / 10) * 10}</b><small>kcal du petit-déj</small></div><div><b>${d.tours}/4</b><small>tours</small></div></div>
+      <div class="oc-j"><p><b>Pendant l'effort, tu ne calcules rien.</b> Pendant les 2 min de récupération, avec ton binôme, coche les ateliers du tour qui vient de se terminer : l'appli fait le calcul. Le chiffre dans chaque case = les kcal de ce passage.</p>
+        <p class="note">kcal = MET × ${POIDS} kg × durée (h). Pour 1 min à 70 kg : kcal ≈ MET × 1,17. Base 70 kg pour tous : on ne pèse personne.</p></div>
+      <div class="oc-scroll"><table class="oc-t oc-circ"><thead><tr><th>Atelier</th>${tete}</tr></thead><tbody>${lignesAt}</tbody>
+        <tfoot><tr><td><b>Total du tour</b></td>${totTour}</tr></tfoot></table></div>
+      <div class="oc-q oc-j"><label><input type="checkbox" id="oc-fo" ${etat.forfaits ? 'checked' : ''}> Ajouter ce qui se passe autour des ateliers (forfaits du livret)</label>
+        ${etat.forfaits && d.f.length ? `<ul class="oc-l">${d.f.map(([n, v]) => `<li>${esc(n)} : ≈ ${Math.round(v)} kcal</li>`).join('')}</ul>` : ''}
+        <p>Ateliers : <b>≈ ${Math.round(d.at)} kcal</b>${etat.forfaits ? ` · forfaits : <b>≈ ${Math.round(d.forf)} kcal</b>` : ''} · total : <b>≈ ${Math.round(d.total)} kcal</b></p>
+        <p class="note">Repère : 4 tours complets ≈ 300 kcal, environ 220 sans le 4e tour. La méthode des MET a une marge d'erreur d'environ 25 %.</p></div>
+      <div class="oc-nav"><button type="button" class="btn sec" data-a="razdep">Effacer mes ateliers</button><button type="button" class="btn gold" data-tab="cmp">Je compare ›</button></div>`;
   }
-  const ONG = [['calc', 'Calcule avec moi'], ['guide', 'Guide'], ['dep', 'Ma dépense']];
+  function vueCmp() {
+    const t = totalDej(), d = depense(), j = jauge(), max = Math.max(t.kcal, d.total, 1);
+    const barre = (v, c) => `<div class="oc-bar"><i style="width:${Math.max(2, Math.round(100 * v / max))}%;background:${c}"></i></div>`;
+    const constats = [];
+    if (!t.kcal) constats.push('Ton réservoir était vide au départ : sur un effort intense, l’énergie manque vite et le risque de malaise augmente. Un petit-déjeuner, même léger, change tout.');
+    else if (t.kcal >= d.total) constats.push(`Ton petit-déjeuner (≈ ${Math.round(t.kcal / 50) * 50} kcal) couvre largement la séance (≈ ${Math.round(d.total)} kcal). Ce n'est pas une dette à « brûler » : c'est le carburant de toute la matinée.`);
+    else constats.push(`La séance (≈ ${Math.round(d.total)} kcal) dépasse ton petit-déjeuner (≈ ${Math.round(t.kcal / 50) * 50} kcal) : pour tenir toute la matinée, il faudrait un peu plus de carburant, ou une collation.`);
+    if (t.kcal && t.g < 50) constats.push(`Peu de glucides (${Math.round(t.g)} g) : c'est pourtant le carburant principal d'un circuit comme celui-ci.`);
+    if (t.kcal && t.p < 10) constats.push(`Peu de protéines (${Math.round(t.p)} g) : ajoute un laitage ou un œuf pour réparer le muscle.`);
+    const sug = suggestions(j).filter(x => !(t.kcal && t.p < 10 && x.startsWith('Ajoute une protéine')));
+    if (j.score < 5) constats.push(`Ta jauge est à ${j.score}/5${sug.length ? ` : ${sug[0]}` : '.'}`);
+    return `<h2>Ce que j'ai mangé, ce que j'ai dépensé</h2>
+      <div class="oc-j"><div class="oc-cmp"><span>Petit-déjeuner</span><b>≈ ${Math.round(t.kcal / 50) * 50} kcal</b></div>${barre(t.kcal, 'var(--ok)')}
+        <div class="oc-cmp"><span>Séance (ateliers + forfaits)</span><b>≈ ${Math.round(d.total)} kcal</b></div>${barre(d.total, 'var(--gold)')}
+        <p class="note">Glucides ${Math.round(t.g)} g · protéines ${Math.round(t.p)} g · jauge ${j.score}/5 · ${d.tours} tour${d.tours > 1 ? 's' : ''} de circuit</p></div>
+      ${!t.kcal && !d.total ? '<div class="oc-ex">Commence par <b>Calcule avec moi</b> (ton petit-déjeuner), puis <b>Ma dépense</b> (tes ateliers).</div>' : `<div class="oc-ex"><b>Ce que ça m'apprend</b><ul class="oc-l">${constats.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`}
+      <div class="oc-j"><b>Mon analyse en trois questions</b> (livret, page 4, avec ton binôme)<ul class="oc-l"><li><b>Qu'est-ce qui m'a manqué ?</b> Énergie, souffle, eau ?</li><li><b>Qu'est-ce qui était en trop ?</b> Lourdeur, sucre rapide seul, boisson énergisante ?</li><li><b>Que je change demain ?</b> Une seule chose, concrète et réaliste.</li></ul></div>
+      <p class="note">Ces chiffres sont des ordres de grandeur (±25 %). Ils ne disent rien de ta valeur : pas de classement, pas de comparaison entre stagiaires.</p>
+      <div class="oc-nav"><button type="button" class="btn sec" data-a="raztout">Tout effacer (nouveau calcul)</button><span></span></div>`;
+  }
+  const ONG = [['calc', '1 · Petit-déj'], ['dep', '2 · Dépense'], ['cmp', '3 · Compare'], ['guide', 'Guide']];
   function rendu() {
     main.innerHTML = `<div class="scr"><div class="act-top"><button type="button" class="round" data-a="quitter" aria-label="Quitter l'outil">‹</button><span class="act-titre">Compose ton petit-déj · Calcule ta dépense</span></div>
       <span class="oc-bloc">BC6 · 6.3 Hygiène de vie et préparation physique · Module M13 « Le carburant du surveillant »</span>
-      <div class="pills" role="tablist">${ONG.map(([k, l]) => `<button type="button" role="tab" class="pill ${etat.onglet === k ? 'on' : ''}" aria-selected="${etat.onglet === k}" data-tab="${k}">${l}</button>`).join('')}</div>
-      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'calc' ? vueCalc() : vueDep()}</div>`;
+      <div class="pills oc-pills" role="tablist">${ONG.map(([k, l]) => `<button type="button" role="tab" class="pill ${etat.onglet === k ? 'on' : ''}" aria-selected="${etat.onglet === k}" data-tab="${k}">${l}</button>`).join('')}</div>
+      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'calc' ? vueCalc() : etat.onglet === 'cmp' ? vueCmp() : vueDep()}</div>`;
   }
   function clic(e) {
     const b = e.target.closest('button'); if (!b) return;
@@ -199,20 +250,21 @@ export function renderOutilCarburant(main, quitter) {
     else if (d.r !== undefined) etat.rep[etat.etape] = +d.r;
     else if (d.p) etat.q[d.p] = qte(d.p) + 1;
     else if (d.m) etat.q[d.m] = Math.max(0, qte(d.m) - 1);
-    else if (d.dp) etat.passages[d.dp] = (etat.passages[d.dp] || 0) + 1;
-    else if (d.dm) etat.passages[d.dm] = Math.max(0, (etat.passages[d.dm] || 0) - 1);
+    else if (d.c) { const [nom, t] = d.c.split('|'); const m = etat.faits[nom] = etat.faits[nom] || {}; m[t] = !m[t]; }
+    else if (d.tour) { const tout = D.ateliers.every(x => fait(x.nom, d.tour)); D.ateliers.forEach(x => { (etat.faits[x.nom] = etat.faits[x.nom] || {})[d.tour] = !tout; }); }
     else if (d.a === 'raz') { etat.q = {}; etat.eau = false; etat.moment = 'bon'; etat.w = 0; haut = true; }
+    else if (d.a === 'razdep') { if (!confirm('Effacer les ateliers cochés ?')) return; etat.faits = {}; }
+    else if (d.a === 'raztout') { if (!confirm('Effacer ton petit-déjeuner et tes ateliers ?')) return; etat = DEFAUT(); haut = true; }
     else return;
-    const y = window.scrollY; rendu(); window.scrollTo(0, haut ? 0 : y);
+    sauver(); const y = window.scrollY; rendu(); window.scrollTo(0, haut ? 0 : y);
   }
   function change(e) {
     const t = e.target;
     if (t.id === 'oc-eau') etat.eau = t.checked;
     else if (t.id === 'oc-mom') etat.moment = t.value;
-    else if (t.id === 'oc-du') etat.duree = +t.value;
     else if (t.id === 'oc-fo') etat.forfaits = t.checked;
     else return;
-    const y = window.scrollY; rendu(); window.scrollTo(0, y);
+    sauver(); const y = window.scrollY; rendu(); window.scrollTo(0, y);
   }
   rendu();
   // Écouteurs posés après le clic d'ouverture (sinon il remonte jusqu'ici)

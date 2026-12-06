@@ -189,7 +189,7 @@
   "id": "M13-009",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 1,17 par minute.",
   "format": "qcm",
   "etiquette": "QCM",
   "enonce": "Le MET, c'est :",
@@ -214,20 +214,20 @@
   "id": "M13-010",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 1,17 par minute.",
   "format": "qcm",
   "etiquette": "Calcul",
-  "enonce": "Un atelier à 8 MET pendant 40 s, base 70 kg (kcal ≈ MET × 0,78). Combien de kcal ?",
+  "enonce": "Un atelier à 8 MET pendant 1 min, base 70 kg (kcal ≈ MET × 1,17). Combien de kcal ?",
   "choix": [
    "Environ 2 kcal",
-   "Environ 6 kcal",
-   "Environ 16 kcal",
-   "Environ 60 kcal"
+   "Environ 9 kcal",
+   "Environ 20 kcal",
+   "Environ 80 kcal"
   ],
   "reponse": [
    1
   ],
-  "explication": "8 × 0,78 ≈ 6 kcal. C'est le kettlebell swing, l'atelier le plus coûteux du circuit. Livret, page 3.",
+  "explication": "8 × 1,17 ≈ 9,4, soit environ 9 kcal. C'est le kettlebell swing ou l'échelle de rythme, les ateliers les plus coûteux du circuit. Livret, page 3.",
   "definitions": [
    [
     "MET",
@@ -239,15 +239,15 @@
   "id": "M13-011",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 1,17 par minute.",
   "format": "qcm",
   "etiquette": "Mini-cas",
-  "enonce": "La séance pratique a représenté environ 230 kcal, le petit-déjeuner type environ 600 kcal. Quelle conclusion est juste ?",
+  "enonce": "La séance pratique a représenté environ 300 kcal, le petit-déjeuner type environ 600 kcal. Quelle conclusion est juste ?",
   "choix": [
    "J'ai brûlé mon petit-déjeuner, je peux moins manger à midi",
    "Le petit-déjeuner couvre la séance : ce qui compte surtout, c'est sa composition et son moment",
    "Le circuit ne sert à rien",
-   "Il faudrait ne manger que 230 kcal le matin"
+   "Il faudrait ne manger que 300 kcal le matin"
   ],
   "reponse": [
    1
@@ -259,20 +259,20 @@
   "id": "M13-012",
   "lecon": "bc6-carburant",
   "notion": "L'effort et sa dépense",
-  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 0,78.",
+  "remediation": "Reprends la page 3 de ton livret : recalcule un atelier à 4, 6 et 8 MET avec kcal ≈ MET × 1,17 par minute.",
   "format": "qcm",
   "etiquette": "QCM",
-  "enonce": "Un circuit à 40 s d'effort intense et 20 s pour changer d'atelier fait surtout travailler la filière :",
+  "enonce": "Un circuit à 45 s à 1 min 30 d'effort intense et 30 s pour changer d'atelier fait travailler :",
   "choix": [
-   "Aérobie",
-   "Anaérobie alactique",
-   "Anaérobie lactique",
-   "Aucune"
+   "La filière aérobie seule",
+   "La filière anaérobie alactique seule",
+   "L'aérobie et le lactique ensemble, la part lactique augmentant quand l'effort s'allonge",
+   "Aucune filière"
   ],
   "reponse": [
    2
   ],
-  "explication": "Des efforts intenses de 30 s à 2 min, avec une récupération incomplète, sollicitent surtout la filière anaérobie lactique.",
+  "explication": "Des efforts intenses de 45 s à 1 min 30, avec seulement 30 s pour changer, font travailler l'aérobie et le lactique ensemble : la part lactique augmente quand l'effort s'allonge. Le muscle puise surtout dans les glucides.",
   "definitions": [
    [
     "Aérobie",
