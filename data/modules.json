@@ -1,5 +1,5 @@
 {
-  "version": "1.7.2",
+  "version": "1.7.4",
   "themes": [
     {
       "id": "surveillance",
@@ -412,7 +412,7 @@
       "niveau": {
         "bloc": "BC6",
         "libelle": "Législation, hygiène et prévention",
-        "faits": 10,
+        "faits": 9,
         "total": 21
       },
       "seances": [
@@ -731,7 +731,7 @@
       "niveau": {
         "bloc": "BC6",
         "libelle": "Législation, hygiène et prévention",
-        "faits": 9,
+        "faits": 8,
         "total": 15
       },
       "seances": [

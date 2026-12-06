@@ -6,7 +6,8 @@ const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 export const suivi = {
-  init(cfg, v) { endpoint = (cfg && cfg.endpoint) || ''; version = v; window.addEventListener('online', () => this.envoyer()); this.envoyer(); },
+  init(cfg, v) { endpoint = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '' : (cfg && cfg.endpoint) || ''; // pas d'envoi au formateur pendant les tests en local
+    version = v; window.addEventListener('online', () => this.envoyer()); this.envoyer(); },
   identite: () => lire(KEY_ID, null),
   setIdentite(id) { ecrire(KEY_ID, Object.assign({ depuis: new Date().toISOString(), appareil: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())) }, lire(KEY_ID, {}), id)); },
   // type : ouverture | activite | cours | temps

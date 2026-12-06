@@ -53,7 +53,7 @@ export function creerMonde(stage, canvas, { reduire = false, pixel = 0.5, cadre 
   function anime(duree, f, fin) {
     if (reduire) { f(1); render(); fin && fin(); return; }
     const t0 = performance.now();
-    (function step(t) { const k = Math.min(1, (t - t0) / duree); f(k); render(); if (k < 1 && !detruit) requestAnimationFrame(step); else fin && fin(); })(t0);
+    (function step(t) { if (detruit) return; const k = Math.min(1, (t - t0) / duree); f(k); render(); if (k < 1 && !detruit) requestAnimationFrame(step); else fin && fin(); })(t0);
   }
   let tourne = false;
   function quartDeTour() {

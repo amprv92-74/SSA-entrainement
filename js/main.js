@@ -100,7 +100,7 @@ function ordreSeances(p) {
   return [...p.seances].sort((x, y) => r[x.etat] - r[y.etat] || (x.etat === 'a-venir' ? x.date.localeCompare(y.date) : y.date.localeCompare(x.date)));
 }
 async function ecranGroupe(g) {
-  const p = M.parcours[g], niv = p.niveau, pct = Math.round(100 * niv.faits / niv.total);
+  const p = M.parcours[g], niv = { ...p.niveau, faits: p.seances.filter(s => s.bloc === p.niveau.bloc && s.etat === 'fait').length }, pct = Math.min(100, Math.round(100 * niv.faits / niv.total)); // compteur calculé depuis les séances
   const entree = arriveeAnimee; arriveeAnimee = false;
   main.innerHTML = `<div class="scr">
     <div class="terr-ban ${entree ? 'entree' : ''}"><a class="round" href="#accueil" aria-label="Retour à l'accueil">‹</a><span class="num" aria-hidden="true">${g}</span>
@@ -173,7 +173,7 @@ function syntheseHTML(y) {
   // Chaque partie se replie : la première est ouverte, les autres s'ouvrent d'un toucher
   const theorie = (y.t || []).map((b, i) => `<details ${i ? '' : 'open'}><summary><h3>${esc(b.h)}</h3></summary>${b.x ? `<p>${esc(b.x)}</p>` : ''}${b.l ? `<ul>${b.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.tb ? tableau(b.tb) : ''}${b.c ? `<a class="voir-atlas" href="#anatomie/${b.c}">Voir dans l'atlas 3D : séance ${b.c.slice(1)} du cours d'anatomie ›</a>` : ''}</details>`).join('');
   return `<div class="bloc-s syn"><span class="eyebrow">La synthèse du cours${fa ? ' · facile à lire' : ''}</span>
-    ${y.r ? `<div class="syn-ret"><b>Ce qu'il faut retenir</b><ul>${y.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${y.r ? `<div class="syn-ret"><b>Ce qu'il faut retenir</b><ul>${[].concat(y.r).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <div class="syn-ess"><b>L'essentiel</b><p>${esc(fa ? y.fe : y.e)}</p></div>
     <div class="syn-pts"><b>Les points importants</b><ul>${(fa ? y.fp : y.p).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     ${(y.s || []).map(id => `<figure class="schema" data-sch="${id}"></figure>`).join('')}

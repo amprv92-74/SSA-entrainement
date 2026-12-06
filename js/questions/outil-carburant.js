@@ -304,7 +304,11 @@ export function renderOutilCarburant(main, quitter) {
       navigator.clipboard ? navigator.clipboard.writeText(texteCarnet()).then(ok, () => {}) : 0; return; }
     else if (d.a === 'raz') { etat.q = {}; etat.eau = false; etat.moment = 'bon'; etat.w = 0; haut = true; }
     else if (d.a === 'razdep') { if (!confirm('Effacer les ateliers cochés ?')) return; etat.faits = {}; }
-    else if (d.a === 'raztout') { if (!confirm('Effacer ton petit-déjeuner et tes ateliers ?')) return; etat = DEFAUT(); haut = true; }
+    else if (d.a === 'raztout') {
+      // Depuis « Compare » (nouveau calcul) : le carnet écrit est gardé. Depuis le carnet : tout est effacé, et c'est annoncé.
+      const avecCarnet = etat.onglet === 'carnet';
+      if (!confirm(avecCarnet ? 'Effacer ton petit-déjeuner, tes ateliers et tout ce que tu as écrit dans ton carnet ?' : 'Effacer ton petit-déjeuner et tes ateliers ? Ton carnet est gardé.')) return;
+      const carnet = etat.carnet; etat = DEFAUT(); if (!avecCarnet) etat.carnet = carnet; haut = true; }
     else return;
     sauver(); const y = window.scrollY; rendu(); window.scrollTo(0, haut ? 0 : y);
   }
