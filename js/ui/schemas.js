@@ -1,5 +1,6 @@
 // Schémas des synthèses de cours. Chaque schéma se monte dans un <figure data-sch="id"> et renvoie une fonction de nettoyage.
 // Les schémas dynamiques respectent le réglage « animations réduites » : pas de lecture automatique, tout reste manipulable à la main.
+import { ISO } from './iso.js';
 const svgNS = 'http://www.w3.org/2000/svg';
 const $ = (el, s) => el.querySelector(s);
 
@@ -251,7 +252,7 @@ function bulletin(fig) {
   return () => {};
 }
 
-const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine, moments, bulletin };
+const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine, moments, bulletin, ...ISO };
 // Liste lisible des schémas dynamiques (pour l'aide)
 export const DYNAMIQUES = ['courbe', 'delais', 'horloges', 'filieres', 'sensations', 'circuit', 'curseurs', 'moments', 'bulletin'];
 export function monterSchemas(racine, reduit) {

@@ -1,0 +1,130 @@
+[
+ {
+  "id": "BC2-SAUNA-HAMMAM-001",
+  "lecon": "bc2-sauna-hammam",
+  "notion": "Le mécanisme",
+  "remediation": "Reprends la synthèse du cours « Accueil sauna et hammam » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le mécanisme",
+  "enonce": "Pourquoi le hammam est-il contraignant alors que l'air n'y est qu'à 45 °C ?",
+  "choix": [
+   "Parce que la vapeur est toxique",
+   "Parce que l'air saturé empêche la sueur de s'évaporer",
+   "Parce qu'il n'y a pas d'oxygène",
+   "Il ne l'est pas"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Seule la sueur qui s'évapore refroidit. À 100 % d'humidité, l'évaporation s'arrête.",
+  "definitions": [
+   [
+    "Évaporation",
+    "Passage de la sueur de l'état liquide à la vapeur : c'est ce qui refroidit la peau."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAUNA-HAMMAM-002",
+  "lecon": "bc2-sauna-hammam",
+  "notion": "Le moment critique",
+  "remediation": "Reprends la synthèse du cours « Accueil sauna et hammam » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le moment critique",
+  "enonce": "Quel est le moment le plus à risque d'un passage ?",
+  "choix": [
+   "L'entrée",
+   "La sortie, au moment de se lever",
+   "Le milieu du passage",
+   "Le repos après"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La vasodilatation fait chuter la tension au passage debout : on se redresse lentement.",
+  "definitions": [
+   [
+    "Vasodilatation",
+    "Les vaisseaux s'élargissent : le sang va vers la peau."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAUNA-HAMMAM-003",
+  "lecon": "bc2-sauna-hammam",
+  "notion": "L'accueil",
+  "remediation": "Reprends la synthèse du cours « Accueil sauna et hammam » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "L'accueil",
+  "enonce": "Un usager sent l'alcool et veut entrer au sauna. Que fais-tu ?",
+  "choix": [
+   "Je le laisse entrer 5 minutes",
+   "Je refuse l'accès",
+   "Je lui demande un certificat médical",
+   "Je l'envoie au hammam"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'alcool altère la perception de la chaleur et la régulation de la tension : c'est un facteur d'accident."
+ },
+ {
+  "id": "BC2-SAUNA-HAMMAM-004",
+  "lecon": "bc2-sauna-hammam",
+  "notion": "Ton rôle",
+  "remediation": "Reprends la synthèse du cours « Accueil sauna et hammam » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Ton rôle",
+  "enonce": "Une usagère enceinte te demande si elle peut aller au hammam. Que fais-tu ?",
+  "choix": [
+   "Je lui dis oui",
+   "Je lui dis non, c'est interdit",
+   "Je l'oriente vers un avis médical",
+   "Je lui conseille 5 minutes"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Grossesse : avis médical préalable. Tu informes et tu orientes, tu ne prescris pas."
+ },
+ {
+  "id": "BC2-SAUNA-HAMMAM-005",
+  "lecon": "bc2-sauna-hammam",
+  "notion": "Le protocole",
+  "remediation": "Reprends la synthèse du cours « Accueil sauna et hammam » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le protocole",
+  "enonce": "Dans quel ordre se refroidir sous la douche après le sauna ?",
+  "choix": [
+   "Le tronc d'abord",
+   "Des pieds vers le tronc",
+   "La tête d'abord",
+   "Peu importe"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Un refroidissement brutal du tronc provoque une réaction cardiovasculaire inutile."
+ },
+ {
+  "id": "BC2-SAUNA-HAMMAM-006",
+  "lecon": "bc2-sauna-hammam",
+  "notion": "Contre-indications",
+  "remediation": "Reprends la synthèse du cours « Accueil sauna et hammam » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Contre-indications",
+  "enonce": "Quelles situations imposent de refuser l'accès ? (plusieurs réponses)",
+  "choix": [
+   "Fièvre ou infection en cours",
+   "Infarctus récent",
+   "Peau sèche",
+   "Consommation d'alcool"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Ce premier niveau est documenté dans la littérature : on refuse."
+ }
+]

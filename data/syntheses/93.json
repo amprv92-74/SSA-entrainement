@@ -1,4 +1,152 @@
 {
+ "2026-10-22": {
+  "r": [
+   "Le seul mot du droit, c'est « éducateur sportif ». « Coach » n'est ni un titre ni un droit.",
+   "Ton certificat SSA te permet de prévenir, surveiller et sauver. Il ne te permet pas d'enseigner ni d'animer contre rémunération (code du sport, L. 212-1).",
+   "Avec un adulte, on donne le pourquoi, on laisse un choix et on part de son expérience : c'est l'andragogie.",
+   "Le sport-santé n'est pas une spécialité en plus : c'est la posture d'accompagnement poussée jusqu'au bout."
+  ],
+  "e": "Première séance à Sevran. On a d'abord démêlé les mots du métier, parce que la différence entre eux est juridique : elle dit ce que ton titre t'autorise à faire contre rémunération. Puis on a opposé deux postures, la performance et l'accompagnement, et deux façons de parler, à l'enfant et à l'adulte. La séance s'est terminée sur le sport-santé : pourquoi il se développe et où s'arrête le rôle de chacun.",
+  "p": [
+   "Éducateur sportif : il vise l'autonomie, sa réussite c'est que le pratiquant n'ait plus besoin de lui. Entraîneur : il vise une performance mesurable. Animateur : il vise l'engagement et le plaisir. Secouriste : il agit dans l'urgence, selon des protocoles.",
+   "Encadrer contre rémunération exige un diplôme, un titre ou un CQP enregistré au RNCP (L. 212-1), puis une déclaration d'activité qui donne la carte professionnelle (L. 212-11). Sans cela : un an de prison et 15 000 € d'amende (L. 212-8), et l'employeur est exposé lui aussi.",
+   "Un brevet fédéral permet d'encadrer bénévolement, dans sa fédération, pas contre rémunération.",
+   "Ton SSA est un certificat de compétences de sécurité civile. Pour enseigner la natation contre rémunération, l'étage suivant est le BPJEPS « natation et activités aquatiques ».",
+   "Performance ou accompagnement : ce n'est pas une hiérarchie, c'est une question de cohérence. L'erreur, c'est de viser la performance avec quelqu'un qui n'est pas venu pour ça.",
+   "Knowles (1970) pose quatre hypothèses sur l'adulte qui apprend : le concept de soi, l'expérience, la disposition à apprendre, l'orientation vers un problème. La motivation interne est ajoutée en 1984.",
+   "Sport-santé : 9 % des décès en France sont attribués à l'inactivité, 22,2 % de la population a 65 ans ou plus, 17 % des adultes sont en situation d'obésité, 15 millions de personnes sont en affection de longue durée (ANSES, INSEE, Obépi, DREES).",
+   "Le critère de partage entre éducateur sport-santé et enseignant en activité physique adaptée n'est pas la maladie : c'est la sévérité de la limitation fonctionnelle.",
+   "Les limites qui ne se négocient pas : pas de diagnostic, pas de soin, pas de modification de prescription, pas de conseil alimentaire ou médicamenteux, pas de test médical."
+  ],
+  "s": [
+   "iso-titres"
+  ],
+  "t": [
+   {
+    "h": "La même consigne, à un enfant puis à un adulte",
+    "tb": [
+     [
+      "",
+      "Enfant (pédagogie)",
+      "Adulte (andragogie)"
+     ],
+     [
+      "Le pourquoi",
+      "Une image et une règle du jeu.",
+      "La raison de l'exercice."
+     ],
+     [
+      "Le choix",
+      "La règle est la même pour tous.",
+      "Une marge : profondeur, durée, rythme."
+     ],
+     [
+      "L'expérience",
+      "On découvre.",
+      "« Vous l'avez sans doute déjà senti. »"
+     ],
+     [
+      "S'arrêter",
+      "« Tu lèves le bras. »",
+      "S'arrêter est une bonne décision, pas un échec."
+     ]
+    ]
+   },
+   {
+    "h": "Qui peut se voir prescrire une activité physique adaptée (décret du 30 mars 2023)",
+    "tb": [
+     [
+      "La porte d'entrée",
+      "Exemple"
+     ],
+     [
+      "Une affection de longue durée",
+      "Diabète, cancer, maladie cardiovasculaire suivie."
+     ],
+     [
+      "Une maladie chronique",
+      "Qui affecte la vie quotidienne et demande un suivi."
+     ],
+     [
+      "Un facteur de risque",
+      "Surpoids, obésité, hypertension."
+     ],
+     [
+      "Une perte d'autonomie",
+      "Aide à domicile, carte mobilité inclusion."
+     ],
+     [
+      "Une fragilité dépistée",
+      "Capacités fonctionnelles fragiles repérées lors d'un dépistage."
+     ]
+    ]
+   }
+  ],
+  "v": [
+   [
+    "Éducateur sportif",
+    "La seule appellation que le code du sport emploie pour celui qui encadre une activité physique ou sportive."
+   ],
+   [
+    "Prérogative",
+    "Ce qu'un titre t'autorise à faire, de droit."
+   ],
+   [
+    "Carte professionnelle",
+    "Document qui atteste la déclaration d'activité et le contrôle de la qualification. Valable cinq ans."
+   ],
+   [
+    "RNCP",
+    "Répertoire national des certifications professionnelles. Y être inscrit est une condition pour encadrer contre rémunération."
+   ],
+   [
+    "CQP",
+    "Certificat de qualification professionnelle. Il peut ouvrir l'encadrement rémunéré, dans des limites précises."
+   ],
+   [
+    "Brevet fédéral",
+    "Titre d'une fédération : encadrement bénévole seulement."
+   ],
+   [
+    "Pédagogie",
+    "Méthodes pour éduquer les enfants et les adolescents."
+   ],
+   [
+    "Andragogie",
+    "Science et pratique de l'éducation des adultes."
+   ],
+   [
+    "Concept de soi",
+    "Chez Knowles : l'adulte se perçoit comme responsable de lui-même."
+   ],
+   [
+    "Accompagnement",
+    "Posture qui met la personne et ses besoins au centre, au lieu du résultat."
+   ],
+   [
+    "Sport-santé",
+    "Démarche qui vise la santé par l'activité physique, adaptée aux besoins et aux limites de la personne."
+   ],
+   [
+    "Activité physique adaptée (APA)",
+    "Activité prescrite par un médecin, adaptée à la maladie ou aux limites de la personne."
+   ],
+   [
+    "Maison Sport-Santé",
+    "Structure labellisée par les ministères des Sports et de la Santé, qui accueille, évalue et oriente."
+   ]
+  ],
+  "fe": "Les mots du métier n'ont pas tous la même valeur. Le seul mot de la loi, c'est « éducateur sportif ». Ton SSA te permet de surveiller et de sauver, pas d'enseigner contre de l'argent. Avec un adulte, on explique pourquoi et on laisse un choix. Le sport-santé, c'est mettre la personne et sa santé au centre.",
+  "fp": [
+   "« Coach » n'est pas un titre.",
+   "Ton SSA : prévenir, surveiller, sauver.",
+   "Enseigner contre de l'argent demande un autre diplôme.",
+   "Avec un adulte : tu dis pourquoi.",
+   "Avec un adulte : tu laisses un choix.",
+   "Le sport-santé met la personne au centre.",
+   "Tu ne fais pas de diagnostic."
+  ]
+ },
  "2026-11-12": {
   "r": [
    "Cinq capacités physiques de base : endurance, force, vitesse, coordination, souplesse. Elles dépendent les unes des autres.",

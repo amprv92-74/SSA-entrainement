@@ -1,0 +1,121 @@
+[
+ {
+  "id": "BC6-ANALYSE-PRATIQUE-001",
+  "lecon": "bc6-analyse-pratique",
+  "notion": "La règle",
+  "remediation": "Reprends la synthèse du cours « Présenter et analyser une séance d'étirements » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "La règle",
+  "enonce": "À partir de quoi analyse-t-on la séance d'un autre groupe ?",
+  "choix": [
+   "De ce qu'on aurait fait soi-même",
+   "De l'objectif annoncé par le groupe",
+   "De l'avis du formateur",
+   "Du nombre d'exercices"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La bonne question : ce qui est proposé sert-il l'objectif annoncé ?"
+ },
+ {
+  "id": "BC6-ANALYSE-PRATIQUE-002",
+  "lecon": "bc6-analyse-pratique",
+  "notion": "Les registres",
+  "remediation": "Reprends la synthèse du cours « Présenter et analyser une séance d'étirements » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les registres",
+  "enonce": "« C'est trop long. » De quel registre s'agit-il ?",
+  "choix": [
+   "Décrire",
+   "Interpréter",
+   "Juger",
+   "Questionner"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le jugement ferme la discussion : à bannir en analyse de pratique.",
+  "definitions": [
+   [
+    "Analyse de pratique",
+    "Examiner une séance à partir de son objectif, pour comprendre et améliorer, sans juger."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-ANALYSE-PRATIQUE-003",
+  "lecon": "bc6-analyse-pratique",
+  "notion": "Les questions",
+  "remediation": "Reprends la synthèse du cours « Présenter et analyser une séance d'étirements » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les questions",
+  "enonce": "Quelle question ouvre la discussion ?",
+  "choix": [
+   "« Pourquoi tu as mis ça là ? »",
+   "« C'est pas un peu long ? »",
+   "« Qu'est-ce qui t'a fait choisir cette durée ? »",
+   "« Tu as oublié les débutants ? »"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Une question ouverte appelle une explication, pas une défense."
+ },
+ {
+  "id": "BC6-ANALYSE-PRATIQUE-004",
+  "lecon": "bc6-analyse-pratique",
+  "notion": "La chaîne",
+  "remediation": "Reprends la synthèse du cours « Présenter et analyser une séance d'étirements » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "La chaîne",
+  "enonce": "Quel est le premier maillon de la chaîne de cohérence ?",
+  "choix": [
+   "La méthode",
+   "L'objectif",
+   "Le dosage",
+   "Les consignes"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Objectif, public, moment, méthode, dosage, consignes, sécurité.",
+  "definitions": [
+   [
+    "Dosage",
+    "La quantité de travail : durée de tenue, répétitions, temps total."
+   ],
+   [
+    "Consigne",
+    "La phrase exacte que l'on dit au pratiquant pour lancer l'exercice."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-ANALYSE-PRATIQUE-005",
+  "lecon": "bc6-analyse-pratique",
+  "notion": "Cohérence",
+  "remediation": "Reprends la synthèse du cours « Présenter et analyser une séance d'étirements » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Cohérence",
+  "enonce": "Que vérifie-t-on dans la grille ? (plusieurs réponses)",
+  "choix": [
+   "Que le moment est cohérent avec l'objectif",
+   "Que le dosage tient dans le créneau",
+   "Que l'exercice est à la mode",
+   "Que la sécurité est traitée"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "On remonte la chaîne de décisions, maillon par maillon.",
+  "definitions": [
+   [
+    "Dosage",
+    "La quantité de travail : durée de tenue, répétitions, temps total."
+   ]
+  ]
+ }
+]

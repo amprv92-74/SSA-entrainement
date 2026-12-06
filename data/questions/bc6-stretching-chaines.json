@@ -1,0 +1,135 @@
+[
+ {
+  "id": "BC6-STRETCHING-CHAINES-001",
+  "lecon": "bc6-stretching-chaines",
+  "notion": "Prévention",
+  "remediation": "Reprends la synthèse du cours « Apprendre à s'étirer : stretching et chaînes musculaires » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Prévention",
+  "enonce": "Qu'est-ce qui réduit le plus le risque de blessure ?",
+  "choix": [
+   "Les étirements",
+   "Le renforcement musculaire",
+   "Le repos complet",
+   "Les massages"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Renforcement : environ 68 % de risque en moins. Étirements : aucun effet mesuré (Lauersen, 2014)."
+ },
+ {
+  "id": "BC6-STRETCHING-CHAINES-002",
+  "lecon": "bc6-stretching-chaines",
+  "notion": "Avant l'effort",
+  "remediation": "Reprends la synthèse du cours « Apprendre à s'étirer : stretching et chaînes musculaires » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Avant l'effort",
+  "enonce": "Quel type d'étirement juste avant une mise à l'eau exigeante ?",
+  "choix": [
+   "Statique long, plus de 60 s",
+   "Dynamique",
+   "Contracté-relâché maximal",
+   "Aucun mouvement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le dynamique améliore un peu la performance. Le statique long fait perdre de la force."
+ },
+ {
+  "id": "BC6-STRETCHING-CHAINES-003",
+  "lecon": "bc6-stretching-chaines",
+  "notion": "Mécanisme",
+  "remediation": "Reprends la synthèse du cours « Apprendre à s'étirer : stretching et chaînes musculaires » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Mécanisme",
+  "enonce": "Quand tu gagnes de l'amplitude, qu'est-ce qui a changé ?",
+  "choix": [
+   "Ton muscle s'est allongé",
+   "Ta tolérance à l'étirement a augmenté",
+   "Tes os ont bougé",
+   "Tes ligaments se sont détendus"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La longueur des fibres ne change pas : c'est la tolérance du système nerveux qui progresse.",
+  "definitions": [
+   [
+    "Tolérance à l'étirement",
+    "Ce que le système nerveux accepte. C'est elle qui progresse quand on gagne de l'amplitude."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-STRETCHING-CHAINES-004",
+  "lecon": "bc6-stretching-chaines",
+  "notion": "Vocabulaire",
+  "remediation": "Reprends la synthèse du cours « Apprendre à s'étirer : stretching et chaînes musculaires » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "Amplitude passive ou active : laquelle est obtenue par ta propre contraction ?",
+  "choix": [
+   "Passive",
+   "Active",
+   "Les deux",
+   "Aucune"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Active : par ta contraction. Passive : avec une aide extérieure, elle est toujours plus grande.",
+  "definitions": [
+   [
+    "Amplitude passive",
+    "Amplitude obtenue avec une aide extérieure : gravité, sangle, partenaire."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-STRETCHING-CHAINES-005",
+  "lecon": "bc6-stretching-chaines",
+  "notion": "Chaînes",
+  "remediation": "Reprends la synthèse du cours « Apprendre à s'étirer : stretching et chaînes musculaires » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Chaînes",
+  "enonce": "Que faut-il dire d'une chaîne musculaire ? (plusieurs réponses)",
+  "choix": [
+   "C'est un modèle utile pour organiser une séance",
+   "C'est une pièce d'anatomie démontrée partout",
+   "La chaîne postérieure est retrouvée à la dissection",
+   "Elle prouve qu'une tension se transmet d'un bout à l'autre"
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "Certains segments sont démontrés, d'autres non. On l'enseigne parce qu'elle est utile.",
+  "definitions": [
+   [
+    "Chaîne musculaire",
+    "Ensemble de muscles et de tissus reliés, vus comme un tout fonctionnel. C'est un modèle."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-STRETCHING-CHAINES-006",
+  "lecon": "bc6-stretching-chaines",
+  "notion": "Le nageur",
+  "remediation": "Reprends la synthèse du cours « Apprendre à s'étirer : stretching et chaînes musculaires » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le nageur",
+  "enonce": "Quelle zone du nageur est d'abord à stabiliser plutôt qu'à assouplir ?",
+  "choix": [
+   "La cheville",
+   "L'épaule",
+   "Le cou",
+   "Le poignet"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Jusqu'à 62 % des nageurs ont une épaule trop lâche."
+ }
+]

@@ -1,0 +1,159 @@
+[
+ {
+  "id": "BC2-QUI-SUIS-JE-001",
+  "lecon": "bc2-qui-suis-je",
+  "notion": "La réforme",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je, et après ? Ton titre et ses suites » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "La réforme",
+  "enonce": "À quelle date le SSA remplace-t-il le BNSSA ?",
+  "choix": [
+   "1er janvier 2026",
+   "15 juin 2024",
+   "1er octobre 2026",
+   "1er septembre 2027"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le SSA se substitue au BNSSA le 1er octobre 2026. C'est la date d'application, à ne pas confondre avec la date de publication des textes.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-QUI-SUIS-JE-002",
+  "lecon": "bc2-qui-suis-je",
+  "notion": "Le POSS",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je, et après ? Ton titre et ses suites » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le POSS",
+  "enonce": "Qui établit le POSS d'une piscine ?",
+  "choix": [
+   "Le surveillant SSA",
+   "L'exploitant de l'établissement",
+   "Le préfet",
+   "La fédération de natation"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le POSS est établi par l'exploitant. Toi, tu le connais et tu l'appliques : c'est une obligation.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ],
+   [
+    "POSS",
+    "Plan d'organisation de la surveillance et des secours : il fixe pour chaque créneau le nombre de surveillants et leurs qualifications."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-QUI-SUIS-JE-003",
+  "lecon": "bc2-qui-suis-je",
+  "notion": "Ton champ",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je, et après ? Ton titre et ses suites » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Ton champ",
+  "enonce": "Lesquels de ces actes sont possibles au titre du seul SSA ? (plusieurs réponses)",
+  "choix": [
+   "Assister un maître-nageur sauveteur",
+   "Enseigner la natation contre rémunération",
+   "Surveiller une baignade gratuite aménagée et autorisée",
+   "Porter le titre de maître-nageur sauveteur"
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "Le SSA ouvre la surveillance et l'assistance. L'enseignement rémunéré et le titre de MNS demandent le BPJEPS.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ],
+   [
+    "POSS",
+    "Plan d'organisation de la surveillance et des secours : il fixe pour chaque créneau le nombre de surveillants et leurs qualifications."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-QUI-SUIS-JE-004",
+  "lecon": "bc2-qui-suis-je",
+  "notion": "La surveillance",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je, et après ? Ton titre et ses suites » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "La surveillance",
+  "enonce": "Que veut dire une surveillance « exclusive » ?",
+  "choix": [
+   "Un seul surveillant par bassin",
+   "Surveiller sans rien faire d'autre en même temps",
+   "Surveiller seulement les nageurs inscrits",
+   "Surveiller depuis une chaise haute"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Exclusive : quand un maître-nageur enseigne, il surveille ses élèves, pas le bassin pour les autres."
+ },
+ {
+  "id": "BC2-QUI-SUIS-JE-005",
+  "lecon": "bc2-qui-suis-je",
+  "notion": "Les suites",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je, et après ? Ton titre et ses suites » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les suites",
+  "enonce": "Quel étage te donne le droit d'enseigner la natation contre rémunération ?",
+  "choix": [
+   "Le SSA L",
+   "Le BPJEPS « natation et activités aquatiques »",
+   "Le PSE2",
+   "Le brevet fédéral"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le BPJEPS NAA apporte les prérogatives pédagogiques et le titre de maître-nageur sauveteur.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : certificat de secourisme exigé pour le SSA."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-QUI-SUIS-JE-006",
+  "lecon": "bc2-qui-suis-je",
+  "notion": "Méthode",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je, et après ? Ton titre et ses suites » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Méthode",
+  "enonce": "Une plaquette écrit « SSA, diplôme reconnu RNCP ». Qu'en penses-tu ?",
+  "choix": [
+   "C'est exact",
+   "C'est inexact : le SSA est un certificat de sécurité civile, pas au RNCP",
+   "C'est exact depuis 2024",
+   "Ça dépend de la piscine"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le SSA est un certificat de compétences de sécurité civile. On vérifie dans les textes, pas sur une plaquette.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ]
+  ]
+ }
+]

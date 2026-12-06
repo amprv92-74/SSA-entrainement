@@ -1,0 +1,143 @@
+[
+ {
+  "id": "BC6-POSITIONNEMENT-001",
+  "lecon": "bc6-positionnement",
+  "notion": "Le titre",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je ? Ton titre, ta posture, et le sport-santé » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le titre",
+  "enonce": "Quel est le seul mot que le code du sport emploie pour celui qui encadre une activité physique ?",
+  "choix": [
+   "Coach",
+   "Éducateur sportif",
+   "Entraîneur",
+   "Moniteur"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le code du sport ne connaît que l'éducateur sportif. « Coach » n'a aucun contenu juridique.",
+  "definitions": [
+   [
+    "Éducateur sportif",
+    "La seule appellation que le code du sport emploie pour celui qui encadre une activité physique ou sportive."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-POSITIONNEMENT-002",
+  "lecon": "bc6-positionnement",
+  "notion": "Ton champ",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je ? Ton titre, ta posture, et le sport-santé » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Ton champ",
+  "enonce": "Que te permet ton certificat SSA ?",
+  "choix": [
+   "Enseigner la natation contre rémunération",
+   "Prévenir, surveiller et sauver",
+   "Animer l'aquagym contre rémunération",
+   "Porter le titre de maître-nageur sauveteur"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le SSA est un certificat de sécurité civile : prévention, surveillance, sauvetage. L'enseignement rémunéré relève de L. 212-1."
+ },
+ {
+  "id": "BC6-POSITIONNEMENT-003",
+  "lecon": "bc6-positionnement",
+  "notion": "La règle",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je ? Ton titre, ta posture, et le sport-santé » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "La règle",
+  "enonce": "Un club te propose 2 séances payées d'aquagym, tu n'as que ton SSA et un brevet fédéral. Que fais-tu ?",
+  "choix": [
+   "J'accepte, le brevet fédéral suffit",
+   "Je refuse l'encadrement payé et je propose une solution conforme",
+   "J'accepte si je me présente comme coach",
+   "J'accepte en bénévole mais je suis payé en liquide"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Ni le SSA ni le brevet fédéral n'ouvrent l'encadrement rémunéré. La sanction : 1 an de prison et 15 000 € d'amende.",
+  "definitions": [
+   [
+    "Brevet fédéral",
+    "Titre d'une fédération : encadrement bénévole seulement."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-POSITIONNEMENT-004",
+  "lecon": "bc6-positionnement",
+  "notion": "Andragogie",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je ? Ton titre, ta posture, et le sport-santé » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Andragogie",
+  "enonce": "Quelles consignes sont pensées pour un adulte ? (plusieurs réponses)",
+  "choix": [
+   "« L'objectif est de maîtriser l'expiration. Choisissez votre profondeur. »",
+   "« Celui qui remonte sans bulle rejoue ! »",
+   "« Vous l'avez sans doute déjà senti : sortir la tête casse l'alignement. »",
+   "« Si tu sors la tête, le crocodile te voit ! »"
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "Avec un adulte on donne le pourquoi, on laisse un choix et on part de son expérience."
+ },
+ {
+  "id": "BC6-POSITIONNEMENT-005",
+  "lecon": "bc6-positionnement",
+  "notion": "Posture",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je ? Ton titre, ta posture, et le sport-santé » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Posture",
+  "enonce": "En accompagnement, si ça ne marche pas, on change…",
+  "choix": [
+   "le pratiquant",
+   "la méthode",
+   "d'objectif de performance",
+   "de groupe"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'entraîneur change le pratiquant, l'éducateur en accompagnement change la méthode.",
+  "definitions": [
+   [
+    "Accompagnement",
+    "Posture qui met la personne et ses besoins au centre, au lieu du résultat."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-POSITIONNEMENT-006",
+  "lecon": "bc6-positionnement",
+  "notion": "Sport-santé",
+  "remediation": "Reprends la synthèse du cours « Qui suis-je ? Ton titre, ta posture, et le sport-santé » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Sport-santé",
+  "enonce": "Quelles sont des limites du rôle de l'éducateur en sport-santé ? (plusieurs réponses)",
+  "choix": [
+   "Pas de diagnostic",
+   "Pas de modification de prescription",
+   "Pas d'adaptation de l'exercice",
+   "Pas de conseil médicamenteux"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Adapter l'exercice, c'est le cœur du métier. Diagnostiquer, soigner ou modifier une prescription, non.",
+  "definitions": [
+   [
+    "Sport-santé",
+    "Démarche qui vise la santé par l'activité physique, adaptée aux besoins et aux limites de la personne."
+   ]
+  ]
+ }
+]

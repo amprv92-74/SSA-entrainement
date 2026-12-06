@@ -1,0 +1,140 @@
+[
+ {
+  "id": "BC6-ETIREMENTS-001",
+  "lecon": "bc6-etirements",
+  "notion": "Vocabulaire",
+  "remediation": "Reprends la synthèse du cours « Les étirements : construire un cours, pas une routine » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Vocabulaire",
+  "enonce": "Quelle différence entre souplesse et mobilité ?",
+  "choix": [
+   "Aucune",
+   "La mobilité ajoute le contrôle actif de l'amplitude",
+   "La souplesse concerne seulement les jambes",
+   "La mobilité ne concerne que les articulations"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "On peut avoir beaucoup d'amplitude passive sans pouvoir y aller seul : souple mais peu mobile.",
+  "definitions": [
+   [
+    "Mobilité",
+    "L'amplitude disponible et la capacité à la contrôler activement."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-ETIREMENTS-002",
+  "lecon": "bc6-etirements",
+  "notion": "Le corps",
+  "remediation": "Reprends la synthèse du cours « Les étirements : construire un cours, pas une routine » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le corps",
+  "enonce": "Quel capteur explique qu'on entre lentement dans la position ?",
+  "choix": [
+   "L'organe de Golgi",
+   "Le fuseau neuromusculaire",
+   "La rétine",
+   "Le cœur"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le fuseau détecte la vitesse d'allongement : trop vite, le réflexe myotatique contracte le muscle.",
+  "definitions": [
+   [
+    "Fuseau neuromusculaire",
+    "Capteur dans le muscle qui détecte sa longueur et la vitesse de son allongement."
+   ],
+   [
+    "Réflexe myotatique",
+    "Contraction réflexe d'un muscle étiré trop vite."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-ETIREMENTS-003",
+  "lecon": "bc6-etirements",
+  "notion": "Méthodes",
+  "remediation": "Reprends la synthèse du cours « Les étirements : construire un cours, pas une routine » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Méthodes",
+  "enonce": "Quelle méthode convient à l'échauffement ?",
+  "choix": [
+   "Le stretching lourd",
+   "L'actif dynamique lent",
+   "Le postural de 3 minutes",
+   "Le passif avec partenaire"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "8 à 15 répétitions contrôlées, sans rebond : on prépare sans perdre de force."
+ },
+ {
+  "id": "BC6-ETIREMENTS-004",
+  "lecon": "bc6-etirements",
+  "notion": "Agoniste",
+  "remediation": "Reprends la synthèse du cours « Les étirements : construire un cours, pas une routine » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Agoniste",
+  "enonce": "Tu étires les ischio-jambiers en contractant le quadriceps. Quel est l'antagoniste ?",
+  "choix": [
+   "Les ischio-jambiers",
+   "Le quadriceps",
+   "Les mollets",
+   "Les abdominaux"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'antagoniste est celui dont la contraction amène la position d'étirement."
+ },
+ {
+  "id": "BC6-ETIREMENTS-005",
+  "lecon": "bc6-etirements",
+  "notion": "Sécurité",
+  "remediation": "Reprends la synthèse du cours « Les étirements : construire un cours, pas une routine » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Sécurité",
+  "enonce": "Quelles règles valent pour toutes les méthodes ? (plusieurs réponses)",
+  "choix": [
+   "Entrer lentement dans la position",
+   "Ne jamais étirer contre une butée osseuse",
+   "Aller jusqu'à la douleur pour progresser",
+   "Respirer pendant l'étirement"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "La douleur n'a aucune place dans un étirement.",
+  "definitions": [
+   [
+    "Butée osseuse",
+    "Limite fixée par la forme des os : on n'étire jamais contre elle."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-ETIREMENTS-006",
+  "lecon": "bc6-etirements",
+  "notion": "Le contracté-relâché",
+  "remediation": "Reprends la synthèse du cours « Les étirements : construire un cours, pas une routine » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le contracté-relâché",
+  "enonce": "Que faut-il savoir du contracté-relâché ?",
+  "choix": [
+   "C'est la méthode la plus douce",
+   "Il demande une contraction maximale",
+   "Ce n'est pas une méthode douce : contraction légère, encadrée",
+   "Il se fait juste avant une course"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "6 s de contraction sans forcer, puis 20 s d'étirement, en séance dédiée."
+ }
+]

@@ -1,0 +1,123 @@
+[
+ {
+  "id": "BC6-FILIERES-94-001",
+  "lecon": "bc6-filieres-94",
+  "notion": "Le mécanisme",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le mécanisme",
+  "enonce": "Où se déroule la filière aérobie ?",
+  "choix": [
+   "Dans le sang",
+   "Dans la mitochondrie",
+   "Dans l'estomac",
+   "Dans les poumons"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le pyruvate et les graisses entrent dans la mitochondrie, le cycle de Krebs tourne, l'oxygène termine la chaîne.",
+  "definitions": [
+   [
+    "Pyruvate",
+    "Produit du découpage du glucose. Il entre dans la mitochondrie, sinon il devient du lactate."
+   ],
+   [
+    "Mitochondrie",
+    "La centrale de la cellule, où l'énergie est produite avec de l'oxygène."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-FILIERES-94-002",
+  "lecon": "bc6-filieres-94",
+  "notion": "Puissance",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Puissance",
+  "enonce": "La puissance d'une filière, c'est…",
+  "choix": [
+   "sa réserve totale",
+   "son débit : combien d'énergie par seconde",
+   "sa durée",
+   "son besoin en oxygène"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Puissance = débit (le tuyau). Capacité = réserve (le réservoir)."
+ },
+ {
+  "id": "BC6-FILIERES-94-003",
+  "lecon": "bc6-filieres-94",
+  "notion": "Reconnaître",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Reconnaître",
+  "enonce": "Trois heures de surveillance debout sollicitent surtout…",
+  "choix": [
+   "la filière alactique",
+   "la filière lactique",
+   "la filière aérobie",
+   "aucune filière"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Effort long et à bas régime : aérobie. L'alactique reste prête pour un départ."
+ },
+ {
+  "id": "BC6-FILIERES-94-004",
+  "lecon": "bc6-filieres-94",
+  "notion": "Le lactate",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le lactate",
+  "enonce": "Que devient le pyruvate quand il ne peut pas entrer dans la mitochondrie ?",
+  "choix": [
+   "Du glycogène",
+   "Du lactate",
+   "De l'oxygène",
+   "De la phosphocréatine"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Ce lactate n'est pas un déchet : il est recyclé comme carburant.",
+  "definitions": [
+   [
+    "Phosphocréatine",
+    "Réserve qui reforme très vite de l'ATP."
+   ],
+   [
+    "Pyruvate",
+    "Produit du découpage du glucose. Il entre dans la mitochondrie, sinon il devient du lactate."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-FILIERES-94-005",
+  "lecon": "bc6-filieres-94",
+  "notion": "Calibrer",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Calibrer",
+  "enonce": "Pour travailler la vitesse pure, quelle récupération ?",
+  "choix": [
+   "Très courte, 10 s",
+   "Longue et complète, 1 à 3 min",
+   "Aucune",
+   "Incomplète, 20 s"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La phosphocréatine doit se reconstituer. Sinon, le travail glisse vers le lactique.",
+  "definitions": [
+   [
+    "Phosphocréatine",
+    "Réserve qui reforme très vite de l'ATP."
+   ]
+  ]
+ }
+]

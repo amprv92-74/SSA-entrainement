@@ -309,6 +309,9 @@ html[data-mouvement="reduit"] *{animation:none!important;transition:none!importa
 .schema[data-v=warn] .sch-pt,.schema[data-v=warn] .sch-rep{fill:var(--warn);stroke:var(--warn)}
 .sch-rep{fill:none!important}
 .sch-leg{margin:0;color:var(--muted);font-size:.8rem}
+.sch-svg.iso{max-height:340px}.iso-dessus{font-size:7px;font-weight:700;text-anchor:middle}
+.iso-lien{stroke:var(--muted);stroke-width:.7}.iso-point{fill:var(--text)}.iso-fleche{stroke:#0B1D3A;stroke-width:1.4}.iso-fleche.pointille{stroke-dasharray:3 2}
+.iso-carte rect{fill:var(--surface,#fff);stroke:var(--border,#C9D3E6);stroke-width:.8}.iso-carte text{fill:var(--text);font-size:8px}.iso-carte.fort rect{stroke:var(--accent,#1B57D4);stroke-width:1.4}.iso-carte.fort text{font-weight:600}
 .sch-lab{display:flex;flex-direction:column;gap:6px;font-size:.9rem}
 .sch-lab input{width:100%;accent-color:var(--gold);min-height:32px}
 .sch-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:-8px}

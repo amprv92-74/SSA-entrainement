@@ -1,0 +1,111 @@
+[
+ {
+  "id": "BC6-LITTERATIE-001",
+  "lecon": "bc6-litteratie",
+  "notion": "Définition",
+  "remediation": "Reprends la synthèse du cours « La littératie sportive et les origines de la natation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Définition",
+  "enonce": "Que désigne la littératie sportive ?",
+  "choix": [
+   "Savoir lire un règlement sportif",
+   "Savoir se servir du mouvement dans sa vie, durablement",
+   "Le niveau technique d'un sportif",
+   "La culture générale sportive"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Non pas savoir faire un geste, mais savoir se servir du mouvement toute sa vie.",
+  "definitions": [
+   [
+    "Littératie",
+    "Savoir lire et écrire, et surtout savoir se servir de l'écrit dans sa vie."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-LITTERATIE-002",
+  "lecon": "bc6-litteratie",
+  "notion": "Composantes",
+  "remediation": "Reprends la synthèse du cours « La littératie sportive et les origines de la natation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Composantes",
+  "enonce": "Lesquelles sont des composantes de la littératie sportive ? (plusieurs réponses)",
+  "choix": [
+   "La motivation",
+   "La confiance",
+   "Le chronomètre",
+   "La compréhension"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Cinq composantes : motivation, confiance, compétence physique, savoir, compréhension.",
+  "definitions": [
+   [
+    "Littératie",
+    "Savoir lire et écrire, et surtout savoir se servir de l'écrit dans sa vie."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-LITTERATIE-003",
+  "lecon": "bc6-litteratie",
+  "notion": "Confiance",
+  "remediation": "Reprends la synthèse du cours « La littératie sportive et les origines de la natation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Confiance",
+  "enonce": "Un pratiquant débutant échoue à chaque exercice. Que fais-tu ?",
+  "choix": [
+   "J'augmente la difficulté pour le motiver",
+   "Je le fais réussir avant de le faire progresser",
+   "Je le laisse seul",
+   "Je change de pratiquant"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le sentiment d'être capable précède la capacité réelle."
+ },
+ {
+  "id": "BC6-LITTERATIE-004",
+  "lecon": "bc6-litteratie",
+  "notion": "Le but",
+  "remediation": "Reprends la synthèse du cours « La littératie sportive et les origines de la natation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le but",
+  "enonce": "Quelle réponse tient face à « pourquoi tu me fais faire ça ? »",
+  "choix": [
+   "« Parce que ça fait du bien »",
+   "« Parce que c'est au programme »",
+   "Une explication du but de l'exercice",
+   "« Fais-moi confiance »"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Un exercice dont on ne sait pas dire le but ne se transpose pas."
+ },
+ {
+  "id": "BC6-LITTERATIE-005",
+  "lecon": "bc6-litteratie",
+  "notion": "L'éducateur",
+  "remediation": "Reprends la synthèse du cours « La littératie sportive et les origines de la natation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "L'éducateur",
+  "enonce": "À quoi se mesure la réussite de l'éducateur ?",
+  "choix": [
+   "Au nombre de séances",
+   "Au fait que le pratiquant n'ait plus besoin de lui",
+   "Aux chronos",
+   "À la difficulté des exercices"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est la définition de l'éducateur posée en début de parcours."
+ }
+]

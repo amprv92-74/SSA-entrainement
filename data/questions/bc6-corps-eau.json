@@ -1,0 +1,130 @@
+[
+ {
+  "id": "BC6-CORPS-EAU-001",
+  "lecon": "bc6-corps-eau",
+  "notion": "Les sensations",
+  "remediation": "Reprends la synthèse du cours « Mon corps, et le milieu : le corps dans l'eau » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les sensations",
+  "enonce": "Pendant un étirement, tu dois retenir ta respiration. Que fais-tu ?",
+  "choix": [
+   "Je tiens encore 10 secondes",
+   "Je relâche d'un cran",
+   "J'accentue pour passer le cap",
+   "J'arrête la séance"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Retenir son souffle, c'est la tension : tu es allé trop loin. On relâche d'un cran, on ne force pas."
+ },
+ {
+  "id": "BC6-CORPS-EAU-002",
+  "lecon": "bc6-corps-eau",
+  "notion": "Le réflexe",
+  "remediation": "Reprends la synthèse du cours « Mon corps, et le milieu : le corps dans l'eau » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le réflexe",
+  "enonce": "Pourquoi n'étire-t-on pas vite ?",
+  "choix": [
+   "Ça fatigue le cœur",
+   "Le réflexe myotatique fait contracter le muscle qu'on veut allonger",
+   "On perd de la souplesse",
+   "Ce n'est pas réglementaire"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le réflexe myotatique est plus rapide que ta volonté : on installe la position lentement.",
+  "definitions": [
+   [
+    "Réflexe myotatique",
+    "Contraction d'un muscle en réponse à son propre étirement, surtout s'il est rapide."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CORPS-EAU-003",
+  "lecon": "bc6-corps-eau",
+  "notion": "L'épaule",
+  "remediation": "Reprends la synthèse du cours « Mon corps, et le milieu : le corps dans l'eau » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "L'épaule",
+  "enonce": "Un nageur a une épaule très lâche. Que lui faut-il d'abord ?",
+  "choix": [
+   "Plus de souplesse",
+   "De la stabilité et du renforcement",
+   "Des étirements forcés",
+   "Rien"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Une épaule hyperlaxe a déjà trop d'amplitude : elle demande de la stabilité."
+ },
+ {
+  "id": "BC6-CORPS-EAU-004",
+  "lecon": "bc6-corps-eau",
+  "notion": "L'eau",
+  "remediation": "Reprends la synthèse du cours « Mon corps, et le milieu : le corps dans l'eau » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "L'eau",
+  "enonce": "Quelle propriété de l'eau masque la fatigue du nageur ?",
+  "choix": [
+   "La poussée d'Archimède",
+   "La couleur de l'eau",
+   "Le chlore",
+   "La température de l'air"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "En allégeant le corps, la poussée d'Archimède fait travailler le corps sans que le poids rappelle la fatigue.",
+  "definitions": [
+   [
+    "Poussée d'Archimède",
+    "Force verticale de l'eau vers le haut : elle allège le corps immergé."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CORPS-EAU-005",
+  "lecon": "bc6-corps-eau",
+  "notion": "Surveiller",
+  "remediation": "Reprends la synthèse du cours « Mon corps, et le milieu : le corps dans l'eau » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Surveiller",
+  "enonce": "Quels signes doivent t'alerter depuis ton poste ? (plusieurs réponses)",
+  "choix": [
+   "Un nageur qui se redresse sans raison",
+   "Des respirations courtes et fréquentes",
+   "Un nageur qui fait des longueurs régulières",
+   "Des lèvres bleues et des tremblements"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Les signes qui précèdent l'accident sont silencieux : trajectoire, respiration, froid."
+ },
+ {
+  "id": "BC6-CORPS-EAU-006",
+  "lecon": "bc6-corps-eau",
+  "notion": "Le milieu",
+  "remediation": "Reprends la synthèse du cours « Mon corps, et le milieu : le corps dans l'eau » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Le milieu",
+  "enonce": "« L'eau facilite autant qu'elle expose. » Qu'est-ce que ça veut dire ?",
+  "choix": [
+   "L'eau est toujours dangereuse",
+   "Chaque propriété de l'eau a une face utile et une face dangereuse",
+   "L'eau est sans risque pour un bon nageur",
+   "Il faut éviter l'eau froide"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Exemple : la résistance permet de doser l'effort, mais elle rend l'effort maximal accessible d'un coup."
+ }
+]

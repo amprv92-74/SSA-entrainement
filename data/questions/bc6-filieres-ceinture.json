@@ -1,0 +1,156 @@
+[
+ {
+  "id": "BC6-FILIERES-CEINTURE-001",
+  "lecon": "bc6-filieres-ceinture",
+  "notion": "L'énergie",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques et la ceinture abdominale » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "L'énergie",
+  "enonce": "Quelle est la seule forme d'énergie directement utilisée par le muscle ?",
+  "choix": [
+   "Le glucose",
+   "L'ATP",
+   "Le lactate",
+   "L'oxygène"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "L'ATP est la monnaie. Les trois filières servent à la refabriquer.",
+  "definitions": [
+   [
+    "ATP",
+    "Adénosine triphosphate : la seule monnaie d'énergie que le muscle utilise."
+   ],
+   [
+    "Lactate",
+    "Produit de la filière lactique, recyclé comme carburant. C'est un marqueur, pas la cause de la fatigue."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-FILIERES-CEINTURE-002",
+  "lecon": "bc6-filieres-ceinture",
+  "notion": "Les filières",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques et la ceinture abdominale » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les filières",
+  "enonce": "Un départ plongé et 15 m de sprint sollicitent surtout…",
+  "choix": [
+   "la filière aérobie",
+   "la filière anaérobie alactique",
+   "la filière lactique uniquement",
+   "aucune filière"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Effort de 3 à 20 s, très intense : alactique, à partir de la phosphocréatine.",
+  "definitions": [
+   [
+    "Phosphocréatine (PCr)",
+    "Réserve qui reforme très vite de l'ATP. Elle alimente la filière alactique."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-FILIERES-CEINTURE-003",
+  "lecon": "bc6-filieres-ceinture",
+  "notion": "Chevauchement",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques et la ceinture abdominale » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Chevauchement",
+  "enonce": "Comment travaillent les trois filières ?",
+  "choix": [
+   "L'une après l'autre",
+   "Ensemble, dès la première seconde, en proportions variables",
+   "Seulement l'aérobie après 3 minutes",
+   "Une seule à la fois"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Elles se chevauchent. L'aérobie devient majoritaire vers 75 s."
+ },
+ {
+  "id": "BC6-FILIERES-CEINTURE-004",
+  "lecon": "bc6-filieres-ceinture",
+  "notion": "Lactate",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques et la ceinture abdominale » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Lactate",
+  "enonce": "Que faut-il dire du lactate ?",
+  "choix": [
+   "C'est un déchet qui brûle les muscles",
+   "C'est un marqueur, recyclé comme carburant",
+   "C'est la cause directe des crampes",
+   "Il n'existe pas"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La baisse du pH vient d'ailleurs. On dit lactate, pas acide lactique.",
+  "definitions": [
+   [
+    "Lactate",
+    "Produit de la filière lactique, recyclé comme carburant. C'est un marqueur, pas la cause de la fatigue."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-FILIERES-CEINTURE-005",
+  "lecon": "bc6-filieres-ceinture",
+  "notion": "Sauvetage",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques et la ceinture abdominale » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Sauvetage",
+  "enonce": "Pourquoi gérer son allure d'approche vers une victime ?",
+  "choix": [
+   "Pour être vu",
+   "Pour ne pas arriver au contact épuisé avec un remorquage à faire",
+   "Parce que le règlement l'impose",
+   "Pour économiser de l'oxygène dans l'eau"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Tout donner sur l'approche, c'est arriver en acidose avant le remorquage.",
+  "definitions": [
+   [
+    "Acidose",
+    "Baisse du pH dans le muscle : c'est elle qui limite l'effort lactique."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-FILIERES-CEINTURE-006",
+  "lecon": "bc6-filieres-ceinture",
+  "notion": "Le caisson",
+  "remediation": "Reprends la synthèse du cours « Les filières énergétiques et la ceinture abdominale » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Le caisson",
+  "enonce": "Quels éléments ferment le caisson abdominal ? (plusieurs réponses)",
+  "choix": [
+   "Le diaphragme",
+   "Le plancher pelvien",
+   "Le biceps",
+   "Le transverse de l'abdomen"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Six parois : transverse, obliques, droit, diaphragme, plancher pelvien, muscles du dos.",
+  "definitions": [
+   [
+    "Transverse de l'abdomen",
+    "Muscle abdominal le plus profond, en ceinture horizontale."
+   ],
+   [
+    "Plancher pelvien",
+    "Muscles qui ferment le bassin par le bas."
+   ]
+  ]
+ }
+]

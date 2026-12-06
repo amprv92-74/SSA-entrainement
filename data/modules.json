@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "themes": [
     {
       "id": "surveillance",
@@ -17,6 +17,20 @@
       ]
     },
     {
+      "id": "metier",
+      "titre": "Le métier",
+      "sous": "Cadre, parcours, accueil",
+      "couleur": "navy",
+      "icone": "bouee",
+      "lecons": [
+        "bc2-qui-suis-je",
+        "bc6-positionnement",
+        "bc2-sauna-hammam",
+        "bc6-litteratie",
+        "bc6-histoire"
+      ]
+    },
+    {
       "id": "prepa",
       "titre": "Prépa physique",
       "sous": "Filières, VMA, muscu",
@@ -25,6 +39,14 @@
       "bloc": "BC6",
       "lecons": [
         "tous-les-cours",
+        "bc6-gainage-schema",
+        "bc6-filieres-94",
+        "bc6-filieres-ceinture",
+        "bc6-step",
+        "bc6-analyse-pratique",
+        "bc6-etirements",
+        "bc6-stretching-chaines",
+        "bc6-corps-eau",
         "bc6-surcompensation",
         "bc6-filieres-suite",
         "bc6-filieres-stretching",
@@ -238,6 +260,97 @@
       "format": "fiche",
       "lien": "cours",
       "desc": "Les synthèses de tous les cours déjà faits"
+    },
+    "bc6-positionnement": {
+      "titre": "Qui suis-je ? Ton titre, ta posture, et le sport-santé",
+      "fichier": "bc6-positionnement",
+      "desc": "Éducateur, entraîneur, coach, andragogie, sport-santé",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc2-qui-suis-je": {
+      "titre": "Qui suis-je, et après ? Ton titre et ses suites",
+      "fichier": "bc2-qui-suis-je",
+      "desc": "Ce que le SSA autorise, la réforme, la fusée à étages",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-corps-eau": {
+      "titre": "Mon corps, et le milieu : le corps dans l'eau",
+      "fichier": "bc6-corps-eau",
+      "desc": "Stretching du surveillant, propriétés de l'eau, risques",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-stretching-chaines": {
+      "titre": "Apprendre à s'étirer : stretching et chaînes musculaires",
+      "fichier": "bc6-stretching-chaines",
+      "desc": "Souplesse, ce que l'étirement fait vraiment, chaînes musculaires",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-etirements": {
+      "titre": "Les étirements : construire un cours, pas une routine",
+      "fichier": "bc6-etirements",
+      "desc": "Six méthodes, agoniste/antagoniste, construire sa séquence",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-step": {
+      "titre": "Le step comme support, et le QCM de réglementation",
+      "fichier": "bc6-step",
+      "desc": "Les variables d'un support, préparer n'est pas assouplir",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-filieres-ceinture": {
+      "titre": "Les filières énergétiques et la ceinture abdominale",
+      "fichier": "bc6-filieres-ceinture",
+      "desc": "ATP, trois filières, le caisson abdominal",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-gainage-schema": {
+      "titre": "Le gainage et le schéma corporel",
+      "fichier": "bc6-gainage-schema",
+      "desc": "Programme G-A-I-N-E, 11 axes de progression, ce que l'eau retire",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-histoire": {
+      "titre": "Histoire de la natation : une enquête collective",
+      "fichier": "bc6-histoire",
+      "desc": "Cinq âges de la natation, la querelle brasse / crawl, l'exposé",
+      "difficulte": 1,
+      "nb": 5
+    },
+    "bc2-sauna-hammam": {
+      "titre": "Accueil sauna et hammam",
+      "fichier": "bc2-sauna-hammam",
+      "desc": "Chaleur sèche ou humide, contre-indications, protocoles",
+      "difficulte": 1,
+      "nb": 6
+    },
+    "bc6-litteratie": {
+      "titre": "La littératie sportive et les origines de la natation",
+      "fichier": "bc6-litteratie",
+      "desc": "Les cinq composantes de la littératie, savoir et faire",
+      "difficulte": 1,
+      "nb": 5
+    },
+    "bc6-analyse-pratique": {
+      "titre": "Présenter et analyser une séance d'étirements",
+      "fichier": "bc6-analyse-pratique",
+      "desc": "Décrire, interpréter, ne pas juger ; la chaîne de cohérence",
+      "difficulte": 1,
+      "nb": 5
+    },
+    "bc6-filieres-94": {
+      "titre": "Les filières énergétiques",
+      "fichier": "bc6-filieres-94",
+      "desc": "ATP, trois filières, puissance et capacité, mitochondrie",
+      "difficulte": 1,
+      "nb": 5
     }
   },
   "examen": {
@@ -303,6 +416,156 @@
         "total": 21
       },
       "seances": [
+        {
+          "date": "2026-10-15",
+          "bloc": "BC2",
+          "titre": "Qui suis-je, et après ? Ton titre et ses suites",
+          "etat": "fait",
+          "lecons": [
+            "bc2-qui-suis-je"
+          ],
+          "vu": [
+            "Les cinq mots du milieu et ce qu'ils veulent dire",
+            "Ce que ton titre autorise, et ce qu'il n'autorise pas",
+            "Le BNSSA devient le SSA au 1er octobre 2026",
+            "La fusée à plusieurs étages : tes suites possibles"
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "bloc": "BC6",
+          "titre": "Mon corps, et le milieu : le corps dans l'eau",
+          "etat": "fait",
+          "lecons": [
+            "bc6-corps-eau"
+          ],
+          "vu": [
+            "Pourquoi la prévention commence par ton propre corps",
+            "Une séance de stretching du haut vers le bas",
+            "Étirement, tension, douleur : trois sensations",
+            "Les cinq propriétés de l'eau et les risques qu'elles créent"
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "bloc": "BC6",
+          "titre": "Apprendre à s'étirer : stretching et chaînes musculaires",
+          "etat": "fait",
+          "lecons": [
+            "bc6-stretching-chaines"
+          ],
+          "vu": [
+            "Souplesse, amplitude, extensibilité, étirement : quatre mots à distinguer",
+            "Ce que l'étirement fait, et ce qu'il ne fait pas",
+            "L'épaule du nageur : la stabiliser avant de l'assouplir",
+            "La chaîne musculaire : un modèle utile, pas une pièce d'anatomie"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "bloc": "BC6",
+          "titre": "Les étirements : construire un cours, pas une routine",
+          "etat": "fait",
+          "lecons": [
+            "bc6-etirements"
+          ],
+          "vu": [
+            "Souplesse, mobilité, amplitude : le vocabulaire juste",
+            "Fuseau, organe de Golgi, système nerveux : ce qui se passe dans le corps",
+            "Les six méthodes d'étirement et leur durée",
+            "Construire et justifier une séquence d'étirements"
+          ]
+        },
+        {
+          "date": "2026-10-26",
+          "bloc": "BC4",
+          "titre": "Mettre en forme ta séquence d'étirements",
+          "etat": "fait",
+          "lecons": [
+            "bc6-etirements"
+          ],
+          "vu": [
+            "Souplesse, mobilité, amplitude : le vocabulaire juste",
+            "Fuseau, organe de Golgi, système nerveux : ce qui se passe dans le corps",
+            "Les six méthodes d'étirement et leur durée",
+            "Construire et justifier une séquence d'étirements"
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "bloc": "BC6",
+          "titre": "Le step comme support, et le QCM de réglementation",
+          "etat": "fait",
+          "lecons": [
+            "bc6-step"
+          ],
+          "vu": [
+            "Des étirements vécus sur step, pour préparer une journée de natation",
+            "Les variables d'un support : hauteur, orientation, appui, bassin",
+            "Du step au renforcement : fessiers et grand pectoral",
+            "Un QCM collectif de réglementation"
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "bloc": "BC6",
+          "titre": "Les filières énergétiques et la ceinture abdominale",
+          "etat": "fait",
+          "lecons": [
+            "bc6-filieres-ceinture"
+          ],
+          "vu": [
+            "Retour sur le QCM : ce que le passage au SSA a changé",
+            "D'où vient l'énergie : l'ATP et les trois filières",
+            "Puissance et capacité : le tuyau et le réservoir",
+            "La ceinture abdominale : un caisson à six parois"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "bloc": "BC6",
+          "titre": "Le gainage et le schéma corporel",
+          "etat": "fait",
+          "lecons": [
+            "bc6-gainage-schema"
+          ],
+          "vu": [
+            "Le concept : stabiliser le complexe abdomino-lombo-pelvien",
+            "Les cinq règles d'or G-A-I-N-E",
+            "Les onze axes de progression",
+            "Le schéma corporel : ce que l'eau retire au pratiquant"
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "bloc": "BC6",
+          "titre": "Histoire de la natation : une enquête collective",
+          "etat": "fait",
+          "lecons": [
+            "bc6-histoire"
+          ],
+          "vu": [
+            "Une enquête en quatre temps : lire, analyser, problématiser, exposer",
+            "Les cinq âges de la natation",
+            "La querelle brasse / crawl : deux finalités",
+            "Les piscines : une histoire de territoires"
+          ]
+        },
+        {
+          "date": "2026-11-04",
+          "bloc": "BC2",
+          "titre": "Accueil sauna et hammam",
+          "etat": "fait",
+          "lecons": [
+            "bc2-sauna-hammam"
+          ],
+          "vu": [
+            "Sauna et hammam : deux ambiances opposées",
+            "Pourquoi le hammam contraint plus qu'il n'y paraît",
+            "Ce que la chaleur fait au corps",
+            "Publics, contre-indications et protocoles de passage"
+          ]
+        },
         {
           "date": "2026-11-10",
           "bloc": "BC2",
@@ -383,6 +646,21 @@
       },
       "seances": [
         {
+          "date": "2026-10-22",
+          "bloc": "BC6",
+          "titre": "Qui suis-je ? Ton titre, ta posture, et le sport-santé",
+          "etat": "fait",
+          "lecons": [
+            "bc6-positionnement"
+          ],
+          "vu": [
+            "Éducateur, entraîneur, animateur, secouriste, coach : ce que chaque mot veut dire",
+            "Ce que ton titre t'autorise contre rémunération, et ce qu'il ne t'autorise pas",
+            "Pédagogie et andragogie : parler à un enfant, parler à un adulte",
+            "Pourquoi le sport-santé se développe, et où s'arrête ton rôle"
+          ]
+        },
+        {
           "date": "2026-11-12",
           "bloc": "BC6",
           "titre": "Les cinq capacités physiques et l'étirement",
@@ -453,10 +731,116 @@
       "niveau": {
         "bloc": "BC6",
         "libelle": "Législation, hygiène et prévention",
-        "faits": 7,
+        "faits": 9,
         "total": 15
       },
       "seances": [
+        {
+          "date": "2026-10-14",
+          "bloc": "BC4",
+          "titre": "Mon corps, et le milieu : le corps dans l'eau",
+          "etat": "fait",
+          "lecons": [
+            "bc6-corps-eau"
+          ],
+          "vu": [
+            "Pourquoi la prévention commence par ton propre corps",
+            "Une séance de stretching du haut vers le bas",
+            "Étirement, tension, douleur : trois sensations",
+            "Les cinq propriétés de l'eau et les risques qu'elles créent"
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "bloc": "BC6",
+          "titre": "La littératie sportive et les origines de la natation",
+          "etat": "fait",
+          "lecons": [
+            "bc6-litteratie"
+          ],
+          "vu": [
+            "La littératie sportive : sa définition et ses cinq composantes",
+            "L'écart entre ce qu'on sait et ce qu'on fait",
+            "Cas travaillé : les étirements, et dans quel but",
+            "Les origines de la natation"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "bloc": "BC6",
+          "titre": "Les étirements : construire un cours, pas une routine",
+          "etat": "fait",
+          "lecons": [
+            "bc6-etirements"
+          ],
+          "vu": [
+            "Souplesse, mobilité, amplitude : le vocabulaire juste",
+            "Fuseau, organe de Golgi, système nerveux : ce qui se passe dans le corps",
+            "Les six méthodes d'étirement et leur durée",
+            "Construire et justifier une séquence d'étirements"
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "bloc": "BC6",
+          "titre": "Théorie du stretching : les étirements",
+          "etat": "fait",
+          "lecons": [
+            "bc6-etirements"
+          ],
+          "vu": [
+            "Souplesse, mobilité, amplitude : le vocabulaire juste",
+            "Fuseau, organe de Golgi, système nerveux : ce qui se passe dans le corps",
+            "Les six méthodes d'étirement et leur durée",
+            "Construire et justifier une séquence d'étirements"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "bloc": "BC6",
+          "titre": "Présenter et analyser une séance d'étirements",
+          "etat": "fait",
+          "lecons": [
+            "bc6-analyse-pratique"
+          ],
+          "vu": [
+            "Chaque sous-groupe finalise sa fiche de préparation",
+            "Présentation des séquences d'étirements",
+            "L'analyse de pratique : décrire, interpréter, pas juger",
+            "La grille de cohérence d'une séance"
+          ]
+        },
+        {
+          "date": "2026-11-03",
+          "bloc": "BC6",
+          "titre": "Les filières énergétiques",
+          "etat": "fait",
+          "lecons": [
+            "bc6-filieres-94"
+          ],
+          "vu": [
+            "Les mots nouveaux : ATP, phosphocréatine, mitochondrie, cycle de Krebs",
+            "Les trois filières appliquées à la nage",
+            "Puissance et capacité",
+            "Comprendre, reconnaître, calibrer, transférer"
+          ]
+        },
+        {
+          "date": "2026-11-05",
+          "bloc": "BC2",
+          "titre": "Filières : vérification à distance, et accueil sauna et hammam",
+          "etat": "fait",
+          "lecons": [
+            "bc2-sauna-hammam",
+            "bc6-filieres-94"
+          ],
+          "vu": [
+            "Sauna et hammam : deux ambiances opposées",
+            "Pourquoi le hammam contraint plus qu'il n'y paraît",
+            "Ce que la chaleur fait au corps",
+            "Publics, contre-indications et protocoles de passage"
+          ]
+        },
         {
           "date": "2026-11-09",
           "bloc": "BC2",
@@ -486,7 +870,7 @@
           "date": "2026-12-03",
           "bloc": "BC6",
           "titre": "Découverte de l'app et théorie du circuit training",
-          "etat": "prochaine",
+          "etat": "fait",
           "lecons": [
             "mon-circuit",
             "bc6-circuit-training"
@@ -508,7 +892,7 @@
           "date": "2026-12-04",
           "bloc": "BC6",
           "titre": "Le circuit en conditions réelles",
-          "etat": "a-venir",
+          "etat": "fait",
           "vu": [
             "Le matin : chaque binôme installe et anime l'atelier de sa fiche, par vagues pratiquants et animateurs-observateurs",
             "Relever les répétitions et le RPE à chaque tour (aérobie général, 40/20, 3 tours, RPE 6 à 7)",

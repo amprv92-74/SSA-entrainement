@@ -1,0 +1,136 @@
+[
+ {
+  "id": "BC6-STEP-001",
+  "lecon": "bc6-step",
+  "notion": "Variantes",
+  "remediation": "Reprends la synthèse du cours « Le step comme support, et le QCM de réglementation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Variantes",
+  "enonce": "Qu'est-ce qu'une variante d'exercice ?",
+  "choix": [
+   "Un nouvel exercice",
+   "Le même exercice avec une variable modifiée",
+   "Un exercice plus dur",
+   "Un exercice sans matériel"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "On ne collectionne pas cinquante exercices : on sait décliner ceux qu'on maîtrise.",
+  "definitions": [
+   [
+    "Variable",
+    "Un paramètre que l'on change sans changer d'exercice."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-STEP-002",
+  "lecon": "bc6-step",
+  "notion": "Adapter",
+  "remediation": "Reprends la synthèse du cours « Le step comme support, et le QCM de réglementation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Adapter",
+  "enonce": "Quelle est la première adaptation pour un débutant ou une personne âgée ?",
+  "choix": [
+   "Augmenter la durée",
+   "Baisser la hauteur du step",
+   "Fermer les yeux",
+   "Ajouter une charge"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La hauteur règle l'amplitude demandée : on la baisse d'abord."
+ },
+ {
+  "id": "BC6-STEP-003",
+  "lecon": "bc6-step",
+  "notion": "Avant de nager",
+  "remediation": "Reprends la synthèse du cours « Le step comme support, et le QCM de réglementation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Avant de nager",
+  "enonce": "Avant une journée de natation, que fais-tu ?",
+  "choix": [
+   "Des étirements statiques de 2 minutes",
+   "Des mouvements dynamiques et des tenues courtes",
+   "Rien",
+   "Un contracté-relâché maximal"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Au-delà de 60 s de tenue, la force baisse. Une préparation ne doit pas désarmer le nageur."
+ },
+ {
+  "id": "BC6-STEP-004",
+  "lecon": "bc6-step",
+  "notion": "Les muscles",
+  "remediation": "Reprends la synthèse du cours « Le step comme support, et le QCM de réglementation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les muscles",
+  "enonce": "Quel muscle tient le bassin horizontal quand tu es sur une jambe ?",
+  "choix": [
+   "Le grand pectoral",
+   "Le moyen fessier",
+   "Le biceps",
+   "Le mollet"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Critère de réussite : le bassin ne chute pas du côté de la jambe libre.",
+  "definitions": [
+   [
+    "Moyen fessier",
+    "Muscle sur le côté de la hanche qui tient le bassin horizontal sur un pied."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-STEP-005",
+  "lecon": "bc6-step",
+  "notion": "Méthode",
+  "remediation": "Reprends la synthèse du cours « Le step comme support, et le QCM de réglementation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Méthode",
+  "enonce": "Ton corrigé de QCM et un article du code du sport se contredisent. Qui a raison ?",
+  "choix": [
+   "Le corrigé",
+   "L'article du texte en vigueur",
+   "Le plus récent des deux sites",
+   "Personne"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Un corrigé n'est pas une source : le texte en vigueur l'est."
+ },
+ {
+  "id": "BC6-STEP-006",
+  "lecon": "bc6-step",
+  "notion": "Le support",
+  "remediation": "Reprends la synthèse du cours « Le step comme support, et le QCM de réglementation » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Le support",
+  "enonce": "Quelles variables du step change-t-on sans changer d'exercice ? (plusieurs réponses)",
+  "choix": [
+   "La hauteur",
+   "La position du bassin",
+   "Le nom de l'exercice",
+   "L'appui des mains"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Hauteur, orientation, appui, bassin, jambe d'appui, mains, vitesse : autant de réglages.",
+  "definitions": [
+   [
+    "Variable",
+    "Un paramètre que l'on change sans changer d'exercice."
+   ]
+  ]
+ }
+]

@@ -1,0 +1,111 @@
+[
+ {
+  "id": "BC6-HISTOIRE-001",
+  "lecon": "bc6-histoire",
+  "notion": "La querelle",
+  "remediation": "Reprends la synthèse du cours « Histoire de la natation : une enquête collective » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "La querelle",
+  "enonce": "La querelle brasse / crawl oppose surtout…",
+  "choix": [
+   "deux techniques de bras",
+   "deux finalités : l'utilitaire et la performance",
+   "deux fédérations",
+   "deux pays"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Brasse : on voit, on respire, on sauve. Crawl : on va vite, on ne voit rien."
+ },
+ {
+  "id": "BC6-HISTOIRE-002",
+  "lecon": "bc6-histoire",
+  "notion": "Chronologie",
+  "remediation": "Reprends la synthèse du cours « Histoire de la natation : une enquête collective » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Chronologie",
+  "enonce": "Remets dans l'ordre : l'armée et l'hygiène, nager pour survivre, le sport.",
+  "choix": [
+   "Survivre, armée et hygiène, sport",
+   "Sport, survivre, armée",
+   "Armée, sport, survivre",
+   "Survivre, sport, armée"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Les âges se recouvrent, mais leur ordre d'apparition est celui-là."
+ },
+ {
+  "id": "BC6-HISTOIRE-003",
+  "lecon": "bc6-histoire",
+  "notion": "Pédagogie",
+  "remediation": "Reprends la synthèse du cours « Histoire de la natation : une enquête collective » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Pédagogie",
+  "enonce": "Qu'a apporté Raymond Catteau ?",
+  "choix": [
+   "La méthode militaire",
+   "L'équilibre, la respiration et la propulsion comme objets d'apprentissage",
+   "Le crawl australien",
+   "Les piscines couvertes"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "On cesse de décomposer des mouvements : on travaille ce qui résiste chez le débutant.",
+  "definitions": [
+   [
+    "Propulsion",
+    "Ce qui fait avancer le nageur dans l'eau."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-HISTOIRE-004",
+  "lecon": "bc6-histoire",
+  "notion": "Méthode",
+  "remediation": "Reprends la synthèse du cours « Histoire de la natation : une enquête collective » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Méthode",
+  "enonce": "Qu'est-ce qu'une problématique ?",
+  "choix": [
+   "Une liste de dates",
+   "Une question qui ne se résout pas par une simple liste de faits",
+   "Un résumé du texte",
+   "Un titre d'exposé"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "C'est le premier acte professionnel : dire ce qui fait problème dans ce qu'on lit.",
+  "definitions": [
+   [
+    "Problématique",
+    "Question qui organise une recherche et ne se résout pas par une simple liste de faits."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-HISTOIRE-005",
+  "lecon": "bc6-histoire",
+  "notion": "Le métier",
+  "remediation": "Reprends la synthèse du cours « Histoire de la natation : une enquête collective » dans l'appli (rubrique Tous les cours), puis refais la question.",
+  "format": "multi",
+  "etiquette": "Le métier",
+  "enonce": "Quelles étapes de l'enquête se retrouvent dans ton métier ? (plusieurs réponses)",
+  "choix": [
+   "Dégager le problème d'une situation",
+   "S'organiser avec les autres",
+   "Apprendre des dates par cœur",
+   "Rendre compte"
+  ],
+  "reponse": [
+   0,
+   1,
+   3
+  ],
+  "explication": "Le surveillant reçoit une situation, en dégage le problème, s'organise et rend compte."
+ }
+]
