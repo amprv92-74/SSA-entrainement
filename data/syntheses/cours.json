@@ -3317,5 +3317,126 @@
     "Une étape de ton projet doit avoir une date."
    ]
   }
+ },
+ {
+  "id": "carburant",
+  "bloc": "BC6",
+  "titre": "Le carburant du surveillant",
+  "syn": {
+   "r": "Le petit-déjeuner n'est pas une dette à « brûler » : c'est le carburant de toute la matinée. Ce qui compte, c'est la qualité et le moment, pas seulement le total.",
+   "e": "Tu calcules ce que tu as mangé (portions × kcal), tu juges sa qualité avec la jauge du réservoir sur 5, tu mesures ta dépense sur le circuit avec les MET, puis tu compares et tu construis ton carburant pour une journée de surveillance.",
+   "p": [
+    "1 kcal = l'énergie qui chauffe 1 litre d'eau de 1 °C. Glucides et protéines apportent 4 kcal par gramme, les lipides 9.",
+    "Trois carburants, trois rôles : les glucides pour l'effort intense, les lipides pour les efforts longs et modérés, les protéines pour construire et réparer.",
+    "Calculer : je cherche la portion type, je compte combien j'en ai pris, je multiplie par les kcal d'une portion. Aliment absent ? Valeur pour 100 g × poids ÷ 100.",
+    "La jauge du réservoir : 1 point pour un féculent, une protéine, un fruit entier, de l'eau, le bon moment (1 à 4 h avant). −1 pour un soda, une boisson énergisante ou plus de 2 produits très sucrés ou gras.",
+    "La dépense : kcal = MET × poids (kg) × durée (h). Pour 1 min à 70 kg, kcal ≈ MET × 1,17. Le calcul donne un ordre de grandeur (±25 %).",
+    "Le circuit du jour (4 tours complets) représente environ 300 kcal pour 70 kg, forfaits compris.",
+    "Pour une journée de surveillance au soleil : petites gorgées régulières sans attendre la soif, urines jaune pâle, pas d'alcool ni de boisson énergisante. Boire ne protège pas seul du coup de chaleur : chapeau, lunettes, crème, ombre, rotation."
+   ],
+   "s": [
+    "iso-reservoirs"
+   ],
+   "t": [
+    {
+     "h": [
+      "Repère",
+      "Chiffre",
+      "Source"
+     ],
+     "tb": [
+      [
+       "Glucides avant l'effort",
+       "1 à 4 g par kg, 1 à 4 h avant",
+       "ACSM 2016"
+      ],
+      [
+       "Eau avant l'effort",
+       "5 à 7 ml par kg, environ 4 h avant",
+       "ACSM 2016"
+      ],
+      [
+       "Protéines chez le sportif",
+       "1,2 à 2 g par kg et par jour",
+       "ACSM 2016, ANSES"
+      ],
+      [
+       "Effort de moins de 45 min",
+       "L'eau suffit",
+       "ACSM 2016"
+      ],
+      [
+       "Sueur",
+       "0,3 à 2,4 L par heure",
+       "NATA 2017"
+      ],
+      [
+       "Perte d'eau",
+       "Au-delà de 2 % du poids : endurance et concentration baissent",
+       "ACSM 2016, NATA 2017"
+      ],
+      [
+       "Besoin en eau par jour",
+       "Environ 2,5 L (hommes), 2 L (femmes), aliments compris",
+       "EFSA 2010"
+      ],
+      [
+       "Circuit training intense",
+       "Environ 8 MET",
+       "Compendium 2011"
+      ]
+     ]
+    }
+   ],
+   "v": [
+    [
+     "kcal",
+     "Kilocalorie : unité d'énergie des aliments et de l'effort. 1 kcal = 4,18 kJ."
+    ],
+    [
+     "MET",
+     "Équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET)."
+    ],
+    [
+     "Glucides",
+     "Sucres rapides ou lents : carburant principal de l'effort intense. 4 kcal par gramme."
+    ],
+    [
+     "Lipides",
+     "Graisses : carburant des efforts longs et modérés. 9 kcal par gramme."
+    ],
+    [
+     "Protéines",
+     "Matériaux de construction et de réparation des muscles. 4 kcal par gramme."
+    ],
+    [
+     "Glycogène",
+     "Réserve de glucides stockée dans les muscles et le foie."
+    ],
+    [
+     "Hypoglycémie",
+     "Manque de sucre dans le sang : sueurs, tremblements, faiblesse, malaise."
+    ],
+    [
+     "Coup de chaleur",
+     "Hausse dangereuse de la température du corps, possible même en ayant bu."
+    ],
+    [
+     "Hyponatrémie",
+     "Manque de sodium dans le sang, lié au fait de boire beaucoup trop d'eau : peut être grave."
+    ],
+    [
+     "Ciqual",
+     "Table officielle française de composition des aliments, publiée par l'ANSES."
+    ]
+   ],
+   "fe": "Tu comptes ce que tu as mangé. Tu regardes si ton petit-déjeuner est complet. Tu comptes ce que tu dépenses sur le circuit. Tu compares. Manger le matin, c'est faire le plein pour toute la matinée.",
+   "fp": [
+    "Un petit-déjeuner complet : du pain ou des céréales, un laitage, un fruit, de l'eau.",
+    "Mange 1 à 4 heures avant l'effort.",
+    "Au soleil, bois souvent, par petites gorgées, sans attendre d'avoir soif.",
+    "Évite les sodas et les boissons énergisantes."
+   ]
+  }
  }
 ]

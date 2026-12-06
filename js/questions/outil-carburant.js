@@ -7,6 +7,14 @@ import { pixelAtelier } from '../ui/pixel.js';
 
 const D = {"portions": [{"cat": "Pains et céréales", "items": [{"nom": "Baguette", "portion": "1 tartine (1/6 de baguette, 40 g)", "kcal": 110, "g": 23, "p": 3.5}, {"nom": "Pain complet", "portion": "1 tranche (40 g)", "kcal": 95, "g": 17, "p": 3.5}, {"nom": "Pain de mie", "portion": "1 tranche (25 g)", "kcal": 70, "g": 12, "p": 2}, {"nom": "Biscotte", "portion": "1 biscotte (8 g)", "kcal": 30, "g": 6, "p": 1}, {"nom": "Céréales type pétales de maïs", "portion": "1 bol (40 g)", "kcal": 150, "g": 33, "p": 3}, {"nom": "Céréales chocolatées ou fourrées", "portion": "1 bol (40 g)", "kcal": 170, "g": 30, "p": 3}, {"nom": "Muesli", "portion": "1 bol (50 g)", "kcal": 180, "g": 33, "p": 5}, {"nom": "Flocons d'avoine", "portion": "4 c. à soupe (40 g)", "kcal": 150, "g": 24, "p": 5}, {"nom": "Barre de céréales", "portion": "1 barre (25 g)", "kcal": 100, "g": 17, "p": 1.5}]}, {"cat": "Viennoiseries", "items": [{"nom": "Croissant", "portion": "1 (55 g)", "kcal": 230, "g": 25, "p": 4.5}, {"nom": "Pain au chocolat", "portion": "1 (65 g)", "kcal": 280, "g": 30, "p": 5}, {"nom": "Brioche", "portion": "2 tranches (40 g)", "kcal": 150, "g": 20, "p": 3}]}, {"cat": "À tartiner et à sucrer", "items": [{"nom": "Beurre", "portion": "1 noisette (10 g)", "kcal": 75, "g": 0, "p": 0}, {"nom": "Confiture", "portion": "1 c. à soupe (20 g)", "kcal": 50, "g": 12, "p": 0}, {"nom": "Pâte à tartiner chocolat-noisette", "portion": "1 c. à soupe (20 g)", "kcal": 110, "g": 11, "p": 1}, {"nom": "Miel", "portion": "1 c. à café (10 g)", "kcal": 30, "g": 8, "p": 0}, {"nom": "Sucre", "portion": "1 morceau ou 1 c. à café (5 g)", "kcal": 20, "g": 5, "p": 0}, {"nom": "Chocolat en poudre", "portion": "2 c. à soupe (15 g)", "kcal": 60, "g": 12, "p": 1}]}, {"cat": "Produits laitiers, œufs, jambon", "items": [{"nom": "Lait demi-écrémé", "portion": "1 bol (250 ml)", "kcal": 115, "g": 12, "p": 8}, {"nom": "Yaourt nature", "portion": "1 pot (125 g)", "kcal": 70, "g": 6, "p": 5}, {"nom": "Fromage blanc", "portion": "1 portion (100 g)", "kcal": 75, "g": 4, "p": 7}, {"nom": "Fromage", "portion": "1 portion (30 g)", "kcal": 110, "g": 0, "p": 7}, {"nom": "Œuf", "portion": "1 œuf (50 g)", "kcal": 75, "g": 0, "p": 6.5}, {"nom": "Jambon blanc", "portion": "1 tranche (40 g)", "kcal": 45, "g": 0, "p": 8}]}, {"cat": "Fruits et boissons", "items": [{"nom": "Banane", "portion": "1 moyenne", "kcal": 110, "g": 25, "p": 1}, {"nom": "Pomme", "portion": "1 moyenne", "kcal": 80, "g": 18, "p": 0}, {"nom": "Orange", "portion": "1 moyenne", "kcal": 60, "g": 12, "p": 1}, {"nom": "Jus d'orange", "portion": "1 verre (200 ml)", "kcal": 90, "g": 18, "p": 1}, {"nom": "Soda sucré", "portion": "1 canette (33 cl)", "kcal": 140, "g": 35, "p": 0}, {"nom": "Boisson énergisante", "portion": "1 canette (25 cl)", "kcal": 115, "g": 28, "p": 0}, {"nom": "Café, thé, eau (sans sucre)", "portion": "1 tasse ou 1 verre", "kcal": 0, "g": 0, "p": 0}]}], "ateliers": [{"nom": "Kettlebell swing", "zone": "Fessiers, ischio-jambiers, dos", "met": 8}, {"nom": "Pont fessier", "zone": "Fessiers, ischio-jambiers", "met": 4}, {"nom": "Gainage", "zone": "Ventre, obliques, dos", "met": 4}, {"nom": "Pompes entre deux steps", "zone": "Pectoraux, triceps, épaules", "met": 6}, {"nom": "Tirage élastique horizontal", "zone": "Entre les omoplates, grand dorsal", "met": 4}, {"nom": "Échelle de rythme", "zone": "Mollets, jambes, coordination", "met": 8}]};
 const POIDS = 70;
+const JOURNEE = [['pdj', 'Petit-déjeuner'], ['mimat', 'Mi-matinée'], ['dej', 'Déjeuner'], ['miap', 'Mi-après-midi'], ['fin', 'Fin de poste']];
+const REPERES = [['Énergie par gramme', 'Glucides 4 kcal · protéines 4 kcal · lipides 9 kcal', 'Valeurs de référence'],
+  ["Répartition de l'énergie (adulte)", 'Glucides 40 à 55 % · lipides 35 à 40 % · protéines 10 à 20 %', 'ANSES 2016'],
+  ["Glucides avant l'effort", '1 à 4 g par kg, 1 à 4 h avant', 'ACSM 2016'], ["Eau avant l'effort", '5 à 7 ml par kg, environ 4 h avant', 'ACSM 2016'],
+  ['Dernier vrai repas', 'Environ 3 h avant (1 à 4 h)', 'ACSM 2016'], ['Protéines chez le sportif', '1,2 à 2 g par kg et par jour (0,83 g si sédentaire)', 'ACSM 2016, ANSES'],
+  ["Effort de moins de 45 min", "L'eau suffit", 'ACSM 2016'], ['Sueur', '0,3 à 2,4 L par heure selon la chaleur et l\'effort', 'NATA 2017'],
+  ["Perte d'eau", 'Au-delà de 2 % du poids du corps : endurance et concentration baissent', 'ACSM 2016, NATA 2017'],
+  ['Besoin en eau par jour', 'Environ 2,5 L (hommes) et 2 L (femmes), aliments compris', 'EFSA 2010'], ['Circuit training intense', 'Environ 8 MET', 'Compendium 2011']];
 // Circuit du 7/12 : 4 tours, durée d'effort qui augmente à chaque tour, 30 s pour changer, 2 min de récupération entre deux tours
 const TOURS = [['T1', 45], ['T2', 60], ['T3', 75], ['T4', 90]];
 const FMT_T = s => s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60}` : `${s / 60} min`;
@@ -100,12 +108,14 @@ const CSS = `.oc-bloc{font-size:.8rem;color:var(--muted)}.oc-cat{margin:14px 0 6
 .oc-mini{margin-top:4px;font-size:.66rem;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .oc-circ{min-width:0}.oc-circ td:first-child{max-width:130px}@media (max-width:420px){.oc-atl small{display:none}.oc-atl .px{width:32px}.oc-case{width:40px;height:40px}.oc-circ td,.oc-circ th{padding:4px 2px}.oc-atl b{font-size:.85rem}}
 .oc-pills{flex-wrap:wrap;overflow:visible}
+.oc-champ{display:flex;flex-direction:column;gap:3px;margin:10px 0 0}.oc-champ small{color:var(--muted)}.oc-champ textarea{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);resize:vertical;width:100%;box-sizing:border-box}
+.oc-jour{border-top:1px solid var(--line);padding:8px 0}.oc-jour summary,details.oc-j summary{cursor:pointer;font-weight:600}.oc-j+.oc-j,.oc-j+details{margin-top:10px}
 .oc-cmp{display:flex;justify-content:space-between;margin-top:8px}.oc-bar{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden;margin:4px 0 6px}.oc-bar i{display:block;height:100%;border-radius:7px}
 .oc-at .px{width:100%;padding:4px;height:auto;background:linear-gradient(#16224A,#0E1730);border-radius:10px}.oc-at b{font-weight:600;line-height:1.25}.oc-at small{color:var(--muted)}
 `;
 
 export function renderOutilCarburant(main, quitter) {
-  const DEFAUT = () => ({ onglet: 'calc', w: 0, etape: 0, rep: {}, q: {}, eau: false, moment: 'bon', faits: {}, forfaits: true });
+  const DEFAUT = () => ({ onglet: 'calc', w: 0, etape: 0, rep: {}, q: {}, eau: false, moment: 'bon', faits: {}, forfaits: true, carnet: {} });
   let etat = DEFAUT();
   try { const sv = JSON.parse(localStorage.getItem(CLE) || 'null'); if (sv) etat = Object.assign(DEFAUT(), sv); } catch (e) { /* stockage indisponible */ }
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} };
@@ -192,6 +202,7 @@ export function renderOutilCarburant(main, quitter) {
         <ul>${j.pts.map(p => `<li>${p[1] ? '✓' : '○'} ${esc(p[0])}</li>`).join('')}${j.malus ? '<li class="oc-ko">−1 soda, boisson énergisante ou plus de 2 produits très sucrés ou gras</li>' : ''}</ul></div>
       ${sug.length ? `<div class="oc-ex"><b>Pour remonter ta jauge</b><ul class="oc-l">${sug.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '<div class="oc-ex"><b>Plein complet</b> : rien à changer.</div>'}
       <p class="note">La jauge ne juge pas la personne : elle dit si le réservoir est prêt pour l'effort.</p>
+      <div class="oc-j">${champ('ajout', "La seule chose que j'ajouterais")}</div>
       <div class="oc-nav"><button type="button" class="btn sec" data-a="raz">Recommencer</button><button type="button" class="btn gold" data-tab="dep">Ma dépense ›</button></div>`;
   }
   function vueDep() {
@@ -205,7 +216,7 @@ export function renderOutilCarburant(main, quitter) {
         <p class="note">kcal = MET × ${POIDS} kg × durée (h). Pour 1 min à 70 kg : kcal ≈ MET × 1,17. Base 70 kg pour tous : on ne pèse personne.</p></div>
       <div class="oc-scroll"><table class="oc-t oc-circ"><thead><tr><th>Atelier</th>${tete}</tr></thead><tbody>${lignesAt}</tbody>
         <tfoot><tr><td><b>Total du tour</b></td>${totTour}</tr></tfoot></table></div>
-      <div class="oc-q oc-j"><label><input type="checkbox" id="oc-fo" ${etat.forfaits ? 'checked' : ''}> Ajouter ce qui se passe autour des ateliers (forfaits du livret)</label>
+      <div class="oc-q oc-j"><label><input type="checkbox" id="oc-fo" ${etat.forfaits ? 'checked' : ''}> Ajouter ce qui se passe autour des ateliers (forfaits)</label>
         ${etat.forfaits && d.f.length ? `<ul class="oc-l">${d.f.map(([n, v]) => `<li>${esc(n)} : ≈ ${Math.round(v)} kcal</li>`).join('')}</ul>` : ''}
         <p>Ateliers : <b>≈ ${Math.round(d.at)} kcal</b>${etat.forfaits ? ` · forfaits : <b>≈ ${Math.round(d.forf)} kcal</b>` : ''} · total : <b>≈ ${Math.round(d.total)} kcal</b></p>
         <p class="note">Repère : 4 tours complets ≈ 300 kcal, environ 220 sans le 4e tour. La méthode des MET a une marge d'erreur d'environ 25 %.</p></div>
@@ -227,16 +238,53 @@ export function renderOutilCarburant(main, quitter) {
         <div class="oc-cmp"><span>Séance (ateliers + forfaits)</span><b>≈ ${Math.round(d.total)} kcal</b></div>${barre(d.total, 'var(--gold)')}
         <p class="note">Glucides ${Math.round(t.g)} g · protéines ${Math.round(t.p)} g · jauge ${j.score}/5 · ${d.tours} tour${d.tours > 1 ? 's' : ''} de circuit</p></div>
       ${!t.kcal && !d.total ? '<div class="oc-ex">Commence par <b>Calcule avec moi</b> (ton petit-déjeuner), puis <b>Ma dépense</b> (tes ateliers).</div>' : `<div class="oc-ex"><b>Ce que ça m'apprend</b><ul class="oc-l">${constats.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`}
-      <div class="oc-j"><b>Mon analyse en trois questions</b> (livret, page 4, avec ton binôme)<ul class="oc-l"><li><b>Qu'est-ce qui m'a manqué ?</b> Énergie, souffle, eau ?</li><li><b>Qu'est-ce qui était en trop ?</b> Lourdeur, sucre rapide seul, boisson énergisante ?</li><li><b>Que je change demain ?</b> Une seule chose, concrète et réaliste.</li></ul></div>
+      <div class="oc-j"><b>Mon analyse en trois questions</b> (avec ton binôme, à écrire dans l'onglet 4 · Carnet)<ul class="oc-l"><li><b>Qu'est-ce qui m'a manqué ?</b> Énergie, souffle, eau ?</li><li><b>Qu'est-ce qui était en trop ?</b> Lourdeur, sucre rapide seul, boisson énergisante ?</li><li><b>Que je change demain ?</b> Une seule chose, concrète et réaliste.</li></ul></div>
       <p class="note">Ces chiffres sont des ordres de grandeur (±25 %). Ils ne disent rien de ta valeur : pas de classement, pas de comparaison entre stagiaires.</p>
-      <div class="oc-nav"><button type="button" class="btn sec" data-a="raztout">Tout effacer (nouveau calcul)</button><span></span></div>`;
+      <div class="oc-nav"><button type="button" class="btn sec" data-a="raztout">Tout effacer (nouveau calcul)</button><button type="button" class="btn gold" data-tab="carnet">Mon carnet ›</button></div>`;
   }
-  const ONG = [['calc', '1 · Petit-déj'], ['dep', '2 · Dépense'], ['cmp', '3 · Compare'], ['guide', 'Guide']];
+  // ---------- Carnet numérique : ce que le stagiaire écrit (remplace le livret papier) ----------
+  function champ(k, label, aide = '', lignes = 2) {
+    const v = esc((etat.carnet || {})[k] || '');
+    return `<label class="oc-champ"><b>${esc(label)}</b>${aide ? `<small>${esc(aide)}</small>` : ''}<textarea rows="${lignes}" data-k="${k}">${v}</textarea></label>`;
+  }
+  function vueCarnet() {
+    const t = totalDej(), d = depense(), j = jauge(), arr = Math.round(t.kcal / 50) * 50, dif = arr - Math.round(d.total);
+    const mom = MOMENTS.find(m => m[0] === etat.moment)[1];
+    return `<h2>Mon carnet du 7 décembre</h2>
+      <p class="note">Ton carnet reste sur ton téléphone. Personne ne le lit sans ton accord. Tu peux le copier pour le garder ou l'envoyer.</p>
+      <div class="oc-j"><b>1 · Mon petit-déjeuner</b><p>≈ <b>${arr} kcal</b> · glucides ${Math.round(t.g)} g · protéines ${Math.round(t.p)} g · mangé : ${esc(mom.toLowerCase())}</p>
+        <p><b>2 · Ma jauge</b> : ${j.score}/5 · ${esc(j.zone[1])}</p>${champ('ajout', "La seule chose que j'ajouterais")}
+        ${t.kcal ? '' : '<p class="note">Pas encore calculé : onglet <b>1 · Petit-déj</b>.</p>'}</div>
+      <div class="oc-j"><b>3 · Apports et dépense côte à côte</b>
+        <table class="oc-t"><thead><tr><th>Petit-déjeuner</th><th>Dépense sur le circuit</th><th>Différence</th></tr></thead><tbody><tr><td>≈ ${arr} kcal</td><td>≈ ${Math.round(d.total)} kcal</td><td>${dif > 0 ? '+' : ''}${dif} kcal</td></tr></tbody></table>
+        <p class="note">Attention au piège : le petit-déjeuner n'est pas une dette à « brûler ». C'est le carburant de toute la matinée, pas seulement du circuit.</p></div>
+      <div class="oc-j"><b>4 · Mon analyse</b> (avec ton binôme)
+        ${champ('manque', "Qu'est-ce qui m'a manqué pendant l'effort ?", 'Énergie, souffle, eau')}
+        ${champ('trop', "Qu'est-ce qui était en trop ?", 'Lourdeur, sucre seul, boisson énergisante')}
+        ${champ('c1', 'Constat 1')}${champ('c2', 'Constat 2')}
+        ${champ('demain', 'La chose que je change demain', 'Une seule, concrète')}</div>
+      <div class="oc-j"><b>5 · Ma journée de surveillance de 8 h au soleil</b>
+        ${JOURNEE.map(([k, m]) => `<details class="oc-jour" ${['mange', 'boit', 'pourquoi'].some(x => (etat.carnet || {})[k + '-' + x]) ? 'open' : ''}><summary>${esc(m)}</summary>
+          ${champ(k + '-mange', 'Ce que je mange', '', 1)}${champ(k + '-boit', 'Ce que je bois', '', 1)}${champ(k + '-pourquoi', 'Pourquoi', '', 1)}</details>`).join('')}
+        <p class="note">Repères : petites gorgées régulières sans attendre la soif · urines jaune pâle · pas d'alcool ni de boisson énergisante · chapeau, lunettes, crème, ombre, rotation : boire ne protège pas seul du coup de chaleur.</p></div>
+      <details class="oc-j"><summary><b>À garder : les repères de la séance</b></summary>${T(['Repère', 'Chiffre', 'Source'], REPERES)}</details>
+      <div class="oc-nav"><button type="button" class="btn sec" data-a="raztout">Tout effacer</button><button type="button" class="btn gold" data-a="copier">Copier mon carnet</button></div>
+      <p class="note" id="oc-copie" role="status"></p>`;
+  }
+  function texteCarnet() {
+    const t = totalDej(), d = depense(), j = jauge(), c = etat.carnet || {}, v = k => (c[k] || '').trim() || '—';
+    return ['Mon carnet · Le carburant du surveillant · 7/12',
+      `Petit-déjeuner : ≈ ${Math.round(t.kcal / 50) * 50} kcal (glucides ${Math.round(t.g)} g, protéines ${Math.round(t.p)} g) · jauge ${j.score}/5`,
+      `Ce que j'ajouterais : ${v('ajout')}`, `Dépense sur le circuit : ≈ ${Math.round(d.total)} kcal (${d.tours} tour${d.tours > 1 ? 's' : ''})`,
+      `Ce qui m'a manqué : ${v('manque')}`, `Ce qui était en trop : ${v('trop')}`, `Constat 1 : ${v('c1')}`, `Constat 2 : ${v('c2')}`, `Je change demain : ${v('demain')}`,
+      'Ma journée de surveillance :', ...JOURNEE.map(([k, m]) => `- ${m} : ${v(k + '-mange')} / ${v(k + '-boit')} / ${v(k + '-pourquoi')}`)].join('\n');
+  }
+  const ONG = [['calc', '1 · Petit-déj'], ['dep', '2 · Dépense'], ['cmp', '3 · Compare'], ['carnet', '4 · Carnet'], ['guide', 'Guide']];
   function rendu() {
     main.innerHTML = `<div class="scr"><div class="act-top"><button type="button" class="round" data-a="quitter" aria-label="Quitter l'outil">‹</button><span class="act-titre">Compose ton petit-déj · Calcule ta dépense</span></div>
       <span class="oc-bloc">BC6 · 6.3 Hygiène de vie et préparation physique · Module M13 « Le carburant du surveillant »</span>
       <div class="pills oc-pills" role="tablist">${ONG.map(([k, l]) => `<button type="button" role="tab" class="pill ${etat.onglet === k ? 'on' : ''}" aria-selected="${etat.onglet === k}" data-tab="${k}">${l}</button>`).join('')}</div>
-      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'calc' ? vueCalc() : etat.onglet === 'cmp' ? vueCmp() : vueDep()}</div>`;
+      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'carnet' ? vueCarnet() : etat.onglet === 'calc' ? vueCalc() : etat.onglet === 'cmp' ? vueCmp() : vueDep()}</div>`;
   }
   function clic(e) {
     const b = e.target.closest('button'); if (!b) return;
@@ -252,6 +300,8 @@ export function renderOutilCarburant(main, quitter) {
     else if (d.m) etat.q[d.m] = Math.max(0, qte(d.m) - 1);
     else if (d.c) { const [nom, t] = d.c.split('|'); const m = etat.faits[nom] = etat.faits[nom] || {}; m[t] = !m[t]; }
     else if (d.tour) { const tout = D.ateliers.every(x => fait(x.nom, d.tour)); D.ateliers.forEach(x => { (etat.faits[x.nom] = etat.faits[x.nom] || {})[d.tour] = !tout; }); }
+    else if (d.a === 'copier') { const ok = () => { const p = main.querySelector('#oc-copie'); if (p) p.textContent = 'Carnet copié : colle-le dans tes notes ou un message.'; };
+      navigator.clipboard ? navigator.clipboard.writeText(texteCarnet()).then(ok, () => {}) : 0; return; }
     else if (d.a === 'raz') { etat.q = {}; etat.eau = false; etat.moment = 'bon'; etat.w = 0; haut = true; }
     else if (d.a === 'razdep') { if (!confirm('Effacer les ateliers cochés ?')) return; etat.faits = {}; }
     else if (d.a === 'raztout') { if (!confirm('Effacer ton petit-déjeuner et tes ateliers ?')) return; etat = DEFAUT(); haut = true; }
@@ -268,6 +318,9 @@ export function renderOutilCarburant(main, quitter) {
   }
   rendu();
   // Écouteurs posés après le clic d'ouverture (sinon il remonte jusqu'ici)
-  const tm = setTimeout(() => { main.addEventListener('click', clic); main.addEventListener('change', change); }, 0);
-  return () => { clearTimeout(tm); main.removeEventListener('click', clic); main.removeEventListener('change', change); };
+  // Saisie du carnet : enregistrée à chaque frappe, sans redessiner l'écran
+  const saisie = e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; etat.carnet = etat.carnet || {}; etat.carnet[k] = e.target.value; sauver();
+    main.querySelectorAll(`textarea[data-k="${k}"]`).forEach(x => { if (x !== e.target) x.value = e.target.value; }); };
+  const tm = setTimeout(() => { main.addEventListener('click', clic); main.addEventListener('change', change); main.addEventListener('input', saisie); }, 0);
+  return () => { clearTimeout(tm); main.removeEventListener('click', clic); main.removeEventListener('change', change); main.removeEventListener('input', saisie); };
 }
