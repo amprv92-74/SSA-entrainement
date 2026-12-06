@@ -83,7 +83,7 @@
   "lecon": "bc6-gainage",
   "notion": "Les muscles de la gaine",
   "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
-  "format": "qcm",
+  "format": "multi",
   "etiquette": "Anatomie",
   "enonce": "Lesquels font partie des muscles de la gaine ? (plusieurs réponses)",
   "choix": [
@@ -168,7 +168,7 @@
   "lecon": "bc6-gainage",
   "notion": "Le métier",
   "remediation": "Reprends la synthèse du 2/12 dans l'app (rubrique « Le gainage en détail » et « Le circuit du jour ») et refais l'exercice en changeant un seul levier à la fois.",
-  "format": "qcm",
+  "format": "multi",
   "etiquette": "Mini-cas",
   "enonce": "En quoi le gainage aide-t-il le surveillant-sauveteur ? (plusieurs réponses)",
   "choix": [
