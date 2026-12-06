@@ -153,18 +153,25 @@ function sensations(fig, red) {
 
 // ---------- 6 · Le circuit du jour : 6 ateliers, 4 tours, en rotation ----------
 const ATELIERS = [['Kettlebell swing', 'Force'], ['La flèche debout', 'Force, gainage'], ['Vitesse avec ballon', 'Vitesse'], ['Coordination droite / gauche', 'Coordination'], ['Corde à sauter', 'Endurance'], ['Tirage horizontal et vertical', 'Force']];
-function circuit(fig, red) {
-  fig.innerHTML = `<figcaption>Le circuit du jour · 6 ateliers, 4 tours</figcaption>
-    <div class="sch-ronde">${ATELIERS.map(([n, c], i) => `<div class="st" style="--a:${i * 60 - 90}deg"><b>${i + 1}</b><span>${n}<small>${c}</small></span></div>`).join('')}
-      <div class="sch-centre"><b class="tour">Tour 1 / 4</b><small class="etat">Prêt</small></div></div>
+// Deux circuits réels : groupe 75 (18/11, lactique, 6 ateliers, 4 tours) et groupe 93 (02/12, aérobie général, 5 ateliers, 3 tours en 40/20)
+const CIRCUITS = {
+  lactique: { ateliers: ATELIERS, tours: 4, cap: 'Le circuit du jour · 6 ateliers, 4 tours', fin: 'Après le 4e tour : retour au calme en stretching.' },
+  aerobie: { ateliers: [['Squat', 'Quadriceps, fessiers'], ['Pompes', 'Pectoraux, triceps'], ['Pont fessier', 'Fessiers, ischios'], ['Mountain climber', 'Gainage en mouvement'], ['Dips', 'Triceps, épaules']], tours: 3,
+    cap: 'Le circuit du jour · 5 ateliers, 3 tours en 40/20', fin: '40 s d\'effort, 20 s pour changer, 2 min entre les tours, RPE 6 à 7.' }
+};
+const circuitDe = cfg => function (fig, red) {
+  const A = cfg.ateliers, n = A.length, T = cfg.tours;
+  fig.innerHTML = `<figcaption>${cfg.cap}</figcaption>
+    <div class="sch-ronde">${A.map(([nom, c], i) => `<div class="st" style="--a:${i * 360 / n - 90}deg"><b>${i + 1}</b><span>${nom}<small>${c}</small></span></div>`).join('')}
+      <div class="sch-centre"><b class="tour">Tour 1 / ${T}</b><small class="etat">Prêt</small></div></div>
     <div class="sch-actions"><button type="button" class="sch-btn" data-a="go">▶ Faire tourner</button><button type="button" class="sch-btn sec" data-a="pas">Atelier suivant</button></div>
-    <p class="sch-leg">Rotation accélérée pour la démonstration. Après le 4e tour : retour au calme en stretching.</p>`;
+    <p class="sch-leg">Rotation accélérée pour la démonstration. ${cfg.fin}</p>`;
   const st = [...fig.querySelectorAll('.st')], tour = $(fig, '.tour'), etat = $(fig, '.etat'), go = $(fig, '[data-a="go"]');
   let i = -1, t = 1, tm = 0;
   const avancer = () => {
-    i++; if (i === 6) { i = 0; t++; }
-    if (t > 4) { clearInterval(tm); tm = 0; st.forEach(x => x.classList.remove('on')); tour.textContent = 'Retour au calme'; etat.textContent = 'Stretching'; i = -1; t = 1; go.textContent = '▶ Recommencer'; return; }
-    st.forEach((x, k) => x.classList.toggle('on', k === i)); tour.textContent = `Tour ${t} / 4`; etat.textContent = ATELIERS[i][0];
+    i++; if (i === n) { i = 0; t++; }
+    if (t > T) { clearInterval(tm); tm = 0; st.forEach(x => x.classList.remove('on')); tour.textContent = 'Retour au calme'; etat.textContent = 'Stretching'; i = -1; t = 1; go.textContent = '▶ Recommencer'; return; }
+    st.forEach((x, k) => x.classList.toggle('on', k === i)); tour.textContent = `Tour ${t} / ${T}`; etat.textContent = A[i][0];
   };
   go.addEventListener('click', () => {
     if (tm) { clearInterval(tm); tm = 0; go.textContent = '▶ Reprendre'; return; }
@@ -173,30 +180,36 @@ function circuit(fig, red) {
   });
   $(fig, '[data-a="pas"]').addEventListener('click', () => { clearInterval(tm); tm = 0; go.textContent = '▶ Faire tourner'; avancer(); });
   return () => clearInterval(tm);
-}
+};
+const circuit = circuitDe(CIRCUITS.lactique), circuitAerobie = circuitDe(CIRCUITS.aerobie);
 
 // ---------- 7 · Les curseurs : durée d'effort et récupération décident de la filière ----------
+// jour : le réglage réel de la séance (curseur de départ et message « c'est le réglage du circuit du jour »)
 const EFF = [5, 10, 15, 20, 30, 40, 60, 90, 120, 180, 300];
-function curseurs(fig) {
+const curseursDe = jour => function (fig) {
   fig.innerHTML = `<figcaption>Tes réglages décident de la filière</figcaption>
-    <label class="sch-lab">Durée d'effort par atelier : <b class="sch-t-out"></b><input type="range" min="0" max="${EFF.length - 1}" value="5" aria-label="Durée d'effort par atelier"></label>
+    <label class="sch-lab">Durée d'effort par atelier : <b class="sch-t-out"></b><input type="range" min="0" max="${EFF.length - 1}" value="${EFF.indexOf(jour.e)}" aria-label="Durée d'effort par atelier"></label>
     <div class="sch-chips" role="group" aria-label="Récupération"><button type="button" data-r="c" class="on">Récupération courte</button><button type="button" data-r="l">Récupération longue, complète</button></div>
+    ${jour.intensite ? `<div class="sch-chips" role="group" aria-label="Intensité"><button type="button" data-i="m" class="on">Intensité modérée (RPE 6-7)</button><button type="button" data-i="x">Intensité maximale</button></div>` : ''}
     <div class="sch-jauge"><span class="fa">Alactique</span><span class="fl">Lactique</span><span class="fo">Aérobie</span><i></i></div>
     <p class="sch-verdict" aria-live="polite"></p>`;
   const inp = $(fig, 'input'), out = $(fig, '.sch-verdict'), tOut = $(fig, '.sch-t-out'), cur = $(fig, '.sch-jauge i');
-  let rec = 'c';
+  let rec = 'c', int = 'm';
   const maj = () => {
     const e = EFF[+inp.value]; tOut.textContent = sec(e);
     let pos, txt;
     if (e <= 15) { pos = 16; txt = rec === 'l' ? '<b>Anaérobie alactique.</b> Efforts très courts et récupération longue : tu travailles la vitesse. Place ces ateliers en début de circuit.' : '<b>Attention.</b> La vitesse demande une récupération complète : avec une récupération courte, la fatigue l\'annule.'; }
-    else if (e <= 90) { pos = 50; txt = rec === 'c' ? '<b>Anaérobie lactique.</b> Efforts de 30 s à 1 min 30 et récupération courte : c\'est le réglage du circuit du jour.' : '<b>Filière lactique</b> pendant l\'effort, mais la récupération longue te fait repartir frais à chaque atelier.'; }
+    else if (e <= 90 && jour.intensite && int === 'm' && rec === 'c') { pos = 72; txt = '<b>Aérobie général.</b> Ateliers enchaînés à intensité modérée, sans vraie pause : le cœur reste haut tout le circuit, tu travailles l\'endurance.' + (e === jour.e ? ' <b>C\'est le réglage du circuit du jour (40/20).</b>' : ''); }
+    else if (e <= 90) { pos = 50; txt = rec === 'c' ? '<b>Anaérobie lactique.</b> Efforts de 30 s à 1 min 30 à forte intensité et récupération courte' + (jour.lactique ? ' : c\'est le réglage du circuit du jour.' : '.') : '<b>Filière lactique</b> pendant l\'effort, mais la récupération longue te fait repartir frais à chaque atelier.'; }
     else { pos = 84; txt = '<b>Aérobie.</b> Efforts longs et modérés : tu travailles l\'endurance.'; }
     cur.style.left = pos + '%'; out.innerHTML = txt;
   };
   fig.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { rec = b.dataset.r; fig.querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b)); maj(); }));
+  fig.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { int = b.dataset.i; fig.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', x === b)); maj(); }));
   inp.addEventListener('input', maj); maj();
   return () => {};
-}
+};
+const curseurs = curseursDe({ e: 40, lactique: true }), curseursAerobie = curseursDe({ e: 40, intensite: true });
 
 // ---------- 8 · Une semaine construite (statique) ----------
 const SEM = [['Lun', 'd', 'Dure en bassin'], ['Mar', 'm', 'Muscu haut du corps, gainage'], ['Mer', 'f', 'Endurance facile ou repos'], ['Jeu', 'f', 'Technique, mobilité'],
@@ -253,9 +266,9 @@ function bulletin(fig) {
   return () => {};
 }
 
-const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine, moments, bulletin, ...ISO, ...ILLUS };
+const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine, moments, bulletin, 'circuit-aerobie': circuitAerobie, 'curseurs-aerobie': curseursAerobie, ...ISO, ...ILLUS };
 // Liste lisible des schémas dynamiques (pour l'aide)
-export const DYNAMIQUES = ['courbe', 'delais', 'horloges', 'filieres', 'sensations', 'circuit', 'curseurs', 'moments', 'bulletin'];
+export const DYNAMIQUES = ['courbe', 'delais', 'horloges', 'filieres', 'sensations', 'circuit', 'curseurs', 'moments', 'bulletin', 'circuit-aerobie', 'curseurs-aerobie'];
 export function monterSchemas(racine, reduit) {
   const fins = [...racine.querySelectorAll('[data-sch]')].map(f => (SCHEMAS[f.dataset.sch] || (() => () => {}))(f, reduit));
   return () => fins.forEach(f => f());
