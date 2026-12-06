@@ -208,7 +208,7 @@ export function renderOutilCarburant(main, quitter) {
   function vueDep() {
     const d = depense(), t = totalDej(), k1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
     const tete = TOURS.map(([tt, sec]) => `<th class="c">${tt}<br><small>${FMT_T(sec)}</small></th>`).join('');
-    const lignesAt = D.ateliers.map((x, i) => `<tr><td><div class="oc-atl">${pixelAtelier(x.nom)}<div><b>${i + 1}. ${esc(x.nom)}</b><small>${esc(x.zone)} · ${x.met} MET</small></div></div></td>
+    const lignesAt = D.ateliers.map((x, i) => `<tr><td><div class="oc-atl">${pixelAtelier(({ 'Gainage': 'Planche', 'Gainage flèche debout': 'Planche', 'Tirage élastique horizontal': 'Tirage horizontal' })[x.nom] || x.nom)}<div><b>${i + 1}. ${esc(x.nom)}</b><small>${esc(x.zone)} · ${x.met} MET</small></div></div></td>
       ${TOURS.map(([tt, sec]) => `<td class="c"><button type="button" class="oc-case ${fait(x.nom, tt) ? 'on' : ''}" data-c="${esc(x.nom)}|${tt}" aria-pressed="${fait(x.nom, tt)}" aria-label="${esc(x.nom)}, tour ${tt.slice(1)}">${fait(x.nom, tt) ? '✓' : ''}<small>${k1(kcalPassage(x.met, sec))}</small></button></td>`).join('')}</tr>`).join('');
     const totTour = TOURS.map(([tt, sec]) => `<td class="c"><b>${Math.round(D.ateliers.reduce((s, x) => s + (fait(x.nom, tt) ? kcalPassage(x.met, sec) : 0), 0))}</b><br><button type="button" class="oc-mini" data-tour="${tt}">tout ${tt}</button></td>`).join('');
     return `<div class="oc-tot" aria-live="polite"><div><b>${Math.round(d.total)}</b><small>kcal dépensées</small></div><div><b>${Math.round(t.kcal / 10) * 10}</b><small>kcal du petit-déj</small></div><div><b>${d.tours}/4</b><small>tours</small></div></div>
