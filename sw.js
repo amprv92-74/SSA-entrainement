@@ -1,9 +1,9 @@
 // Service worker : met l'application en cache pour l'usage hors ligne.
 // À chaque ajout de questions, augmenter VERSION pour que les téléphones récupèrent la mise à jour.
-const VERSION = 'ssa-1.7.3';
+const VERSION = 'ssa-1.7.4';
 const FICHIERS = ['./', 'index.html', 'css/app.css', 'vendor/three.min.js', 'manifest.webmanifest', 'icon.svg',
   'js/main.js', 'js/core/store.js', 'js/core/data.js', 'js/core/suivi.js', 'js/pedagogy/engine.js', 'js/questions/qcm.js', 'js/questions/reperage3d.js', 'js/questions/outil-carburant.js',
-  'js/3d/engine.js', 'js/3d/scenes/bassin.js', 'js/ui/icons.js', 'js/ui/pixel.js', 'js/ui/schemas.js', 'js/ui/iso.js', 'js/ui/plongee.js', 'data/modules.json',
+  'js/3d/engine.js', 'js/3d/scenes/bassin.js', 'js/ui/icons.js', 'js/ui/pixel.js', 'js/ui/schemas.js', 'js/ui/iso.js', 'js/ui/illus.js', 'js/ui/plongee.js', 'data/modules.json',
   'data/questions/examen.json', 'data/questions/bassin-danger.json', 'data/questions/bc6-surcompensation.json',
   'data/questions/bc6-filieres-suite.json', 'data/questions/bc6-filieres-stretching.json', 'data/questions/bc6-circuit-training.json', 'data/questions/bc6-gainage.json',
   'data/questions/bc6-revision.json', 'data/questions/bc6-carburant.json',

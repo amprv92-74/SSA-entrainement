@@ -50,10 +50,6 @@ const S = {
     blocs: [{ x: 0, y: 0, w: 10, d: 6, h: 1, c: 'gris' }, { x: .5, y: .5, w: 9, d: 5, h: .9, z: .4, c: 'ciel' }, { x: 4, y: 2.5, w: 1, d: 1, h: 1.6, z: .4, c: 'orange' }],
     fleches: [{ de: [4.5, 3, .9], a: [4.5, 3, 3.6] }],
     etiquettes: [{ a: [4.5, 3, 3.3], txt: 'Poussée d\'Archimède\nallège, masque la fatigue', dx: -20, dy: -30, fort: 1 }, { a: [2, 5, .9], txt: 'Pression : gêne\nrespiratoire tardive', dx: -24, dy: 22 }, { a: [8, 1, 1.3], txt: 'Résistance : effort\nmaximal immédiat', dx: 24, dy: -18 }, { a: [9, 5, 1.2], txt: 'Froid et déshydratation\nsilencieux', dx: 22, dy: 22 }, { a: [5, 5.5, 1.3], txt: 'Repères brouillés', dx: 0, dy: 34 }] },
-  'iso-chaine': { cap: 'Une chaîne musculaire : un modèle, vérifié en partie', leg: 'La chaîne postérieure est retrouvée à la dissection. La chaîne antérieure superficielle ne l\'a été dans aucune étude.',
-    aria: 'Colonne de cinq blocs reliés : pied, mollet, ischio-jambiers, dos, crâne ; à côté une colonne en pointillés non vérifiée',
-    blocs: ['Pied', 'Mollet', 'Ischios', 'Dos', 'Crâne'].map((t, i) => ({ x: 0, y: 0, w: 2.4, d: 2.4, h: 1.1, z: i * 1.5, c: i % 2 ? 'teal' : 'bleu', t, encre: i % 2 ? '#0B1D3A' : '#fff' })).concat([{ x: 5, y: 0, w: 2.4, d: 2.4, h: 6.9, c: 'gris', verre: 1 }]),
-    etiquettes: [{ a: [2.4, 1.2, 3.5], txt: 'Postérieure : 3 transitions\nvérifiées sur 3', dx: 24, dy: 32, fort: 1 }, { a: [7.4, 1.2, 6], txt: 'Antérieure superficielle :\n0 sur 4', dx: 22, dy: -10 }] },
   'iso-methodes': { cap: 'Six méthodes, trois moments', leg: 'Ce qui sépare les méthodes : le principe, la durée et le moment. On précise toujours son protocole.',
     aria: "Trois plateaux : avant l'effort, séance dédiée, retour au calme, avec les méthodes posées dessus",
     blocs: [{ x: 0, y: 0, w: 4, d: 4, h: .6, c: 'orange' }, { x: 5, y: 0, w: 4, d: 4, h: .6, c: 'navy' }, { x: 10, y: 0, w: 4, d: 4, h: .6, c: 'teal' },
@@ -91,6 +87,7 @@ const S = {
     blocs: ['Objectif', 'Public', 'Moment', 'Méthode', 'Dosage', 'Consigne', 'Sécurité'].map((t, i) => ({ x: i * 2, y: 0, w: 2, d: 3, h: 4.2 - i * .5, c: i ? 'bleu' : 'navy', t: String(i + 1) })),
     etiquettes: [{ a: [1, 0, 4.2], txt: "1 · L'objectif, en une phrase", dx: -14, dy: -22, fort: 1 }, { a: [5, 3, 3.2], txt: '2 public · 3 moment · 4 méthode', dx: -40, dy: 40 }, { a: [12, 3, 1.4], txt: '5 dosage · 6 consigne\n7 sécurité', dx: 20, dy: 26 }] },
 };
+
 
 export const ISO = Object.fromEntries(Object.entries(S).map(([id, def]) => [id, fig => {
   fig.innerHTML = `<figcaption>${esc(def.cap)}</figcaption>${dessiner(def)}<p class="sch-leg">${esc(def.leg)}</p>`;

@@ -1,6 +1,7 @@
 // Schémas des synthèses de cours. Chaque schéma se monte dans un <figure data-sch="id"> et renvoie une fonction de nettoyage.
 // Les schémas dynamiques respectent le réglage « animations réduites » : pas de lecture automatique, tout reste manipulable à la main.
 import { ISO } from './iso.js';
+import { ILLUS } from './illus.js';
 const svgNS = 'http://www.w3.org/2000/svg';
 const $ = (el, s) => el.querySelector(s);
 
@@ -242,7 +243,7 @@ function bulletin(fig) {
       <div class="pied"><span>Net à payer</span><em>ce qui arrive sur ton compte</em></div>
     </div>
     <p class="sch-verdict" aria-live="polite"></p>
-    <p class="sch-leg">Bulletin simplifié, sans montants. Le coût total pour l'employeur (brut + cotisations patronales) n'y figure presque jamais.</p>`;
+    <p class="sch-leg">Bulletin simplifié, sans montants. Le bulletin clarifié indique aussi le « total versé par l'employeur » : ton brut plus ses cotisations patronales.</p>`;
   const out = $(fig, '.sch-verdict');
   const choisir = i => {
     fig.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
@@ -252,7 +253,7 @@ function bulletin(fig) {
   return () => {};
 }
 
-const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine, moments, bulletin, ...ISO };
+const SCHEMAS = { courbe, delais, horloges, filieres, sensations, circuit, curseurs, semaine, moments, bulletin, ...ISO, ...ILLUS };
 // Liste lisible des schémas dynamiques (pour l'aide)
 export const DYNAMIQUES = ['courbe', 'delais', 'horloges', 'filieres', 'sensations', 'circuit', 'curseurs', 'moments', 'bulletin'];
 export function monterSchemas(racine, reduit) {
