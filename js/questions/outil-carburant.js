@@ -11,11 +11,11 @@ const PORTIONS = [{"cat":"Pains et céréales","items":[{"nom":"Baguette","porti
 // Circuit validé : 6 ateliers, 3 par atelier, 4 tours à durée croissante, 30 s pour changer, 2 min entre deux tours
 const ATELIERS = [
   { nom: 'Kettlebell swing', zone: 'Fessiers, ischio-jambiers, dos', met: 8, px: 'Kettlebell swing' },
-  { nom: 'Pont fessier', zone: 'Fessiers, ischio-jambiers', met: 4 },
+  { nom: 'Pont fessier', zone: 'Fessiers, ischio-jambiers', met: 4, px: 'Pont fessier' },
   { nom: 'Gainage', zone: 'Ceinture abdominale', met: 4, px: 'Planche' },
-  { nom: 'Pompes entre deux steps', zone: 'Pectoraux, triceps, épaules', met: 6 },
+  { nom: 'Pompes entre deux steps', zone: 'Pectoraux, triceps, épaules', met: 6, px: 'Pompes entre deux steps' },
   { nom: 'Tirage élastique horizontal', zone: 'Dos, fixateurs des omoplates', met: 4, px: 'Tirage horizontal' },
-  { nom: 'Échelle de rythme', zone: 'Jambes, coordination, cœur', met: 8 }];
+  { nom: 'Échelle de rythme', zone: 'Jambes, coordination, cœur', met: 8, px: 'Échelle de rythme' }];
 const TOURS = [[45, '45 s'], [60, '1 min'], [75, '1 min 15'], [90, '1 min 30']];
 const POIDS = 70;
 const kcal = (met, s) => met * POIDS * s / 3600;
