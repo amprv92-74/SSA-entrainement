@@ -3341,12 +3341,13 @@
    ],
    "t": [
     {
-     "h": [
-      "Repère",
-      "Chiffre",
-      "Source"
-     ],
+     "h": "Les repères chiffrés de la séance",
      "tb": [
+      [
+       "Repère",
+       "Chiffre",
+       "Source"
+      ],
       [
        "Glucides avant l'effort",
        "1 à 4 g par kg, 1 à 4 h avant",
