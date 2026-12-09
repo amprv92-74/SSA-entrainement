@@ -1,5 +1,5 @@
 {
-  "version": "1.7.6",
+  "version": "1.7.7",
   "themes": [
     {
       "id": "surveillance",
@@ -25,6 +25,7 @@
       "lecons": [
         "bc2-qui-suis-je",
         "bc6-positionnement",
+        "bc2-la-saison",
         "bc2-sauna-hammam",
         "bc6-litteratie",
         "bc6-histoire"
@@ -351,6 +352,13 @@
       "desc": "ATP, trois filières, puissance et capacité, mitochondrie",
       "difficulte": 1,
       "nb": 5
+    },
+    "bc2-la-saison": {
+      "titre": "La Saison : puis-je travailler ici ?",
+      "fichier": "bc2-la-saison",
+      "desc": "Où le SSA te permet de travailler, les dossiers en règle, les échéances",
+      "difficulte": 1,
+      "nb": 20
     }
   },
   "examen": {
@@ -632,6 +640,21 @@
             "Calculer la valeur calorique de ton petit-déjeuner",
             "Évaluer sa qualité avec la jauge du réservoir",
             "Comparer à la dépense du circuit (MET)"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "bloc": "BC2",
+          "titre": "La Saison : puis-je travailler ici ?",
+          "etat": "fait",
+          "lecons": [
+            "bc2-la-saison"
+          ],
+          "vu": [
+            "Où le SSA te permet de travailler, et où il ne suffit pas",
+            "Surveiller oui, enseigner non",
+            "Les unités en plus : eaux intérieures, littoral, bateau",
+            "Mon dossier est-il en règle ? Les trois échéances"
           ]
         }
       ]
