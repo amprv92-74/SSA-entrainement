@@ -38,8 +38,9 @@ nav{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px
 </style></head><body>
 <header><h1>« La Saison » · SSA · BC2 module 2.1</h1><a href="../index.html" style="color:var(--gold);text-decoration:none">‹ Appli</a><span class="sp"></span>
 <button id="b1">Manche 1</button><button id="b2">Manche 2</button>
-<button id="bc" title="Touche C">Correction (C)</button></header>
+<button id="bc" title="Touche C">🔒 Correction</button></header>
 <main><div class="stage" id="stage"></div><aside id="cor" class="hide"></aside></main>
+<div id="lock" style="display:none;position:fixed;inset:0;background:rgba(10,20,40,.85);align-items:center;justify-content:center;z-index:9;padding:16px"><form id="lockf" style="background:#fff;border-radius:14px;padding:22px;max-width:360px;width:100%;border-top:6px solid var(--gold)"><h3 style="margin:0 0 8px;font-family:Cambria,Georgia,serif;color:var(--navy)">Correction verrouillée</h3><p style="margin:0 0 12px">Elle sera ouverte à la fin du jeu. Code formateur :</p><input id="lockin" autocomplete="off" style="font:inherit;font-size:16px;width:100%;padding:10px;border:1px solid #bbb;border-radius:8px"><p id="lockmsg" style="color:#c8372d;font-size:14px;min-height:1.2em;margin:8px 0"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="lockx" style="color:var(--navy)">Fermer</button><button type="submit" style="background:var(--navy)">Ouvrir</button></div></form></div>
 <nav><button id="prev">◀ Précédente</button><span id="pos"></span><button id="next">Suivante ▶</button></nav>
 <script>
 // Données des cartes : manche 1 (situations) et manche 2 (personnages), avec corrigé formateur
@@ -67,8 +68,12 @@ function render(){
 }
 function go(d){n=Math.max(0,Math.min(S.length-1,n+d));render()}
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
-$("bc").onclick=()=>{showC=!showC;render()};
+const CODE="SAISON75";let ok=false;try{ok=localStorage.getItem("ssa-saison-ok")==="1"}catch(e){}
+function toggleC(){if(!ok){const f=$("lock");f.style.display="flex";$("lockin").value="";$("lockin").focus();return}showC=!showC;render()}
+$("bc").onclick=toggleC;
+$("lockf").onsubmit=e=>{e.preventDefault();if($("lockin").value.trim().toUpperCase()===CODE){ok=true;try{localStorage.setItem("ssa-saison-ok","1")}catch(e){}$("lock").style.display="none";showC=true;render()}else{$("lockmsg").textContent="Code incorrect. La correction sera ouverte par ton formateur à la fin du jeu."}};
+$("lockx").onclick=()=>{$("lock").style.display="none"};
 $("b1").onclick=()=>{n=0;render()};$("b2").onclick=()=>{n=D.m1.length+1;render()};
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" ")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key.toLowerCase()==="c"){showC=!showC;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" ")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key.toLowerCase()==="c"&&e.target.tagName!=="INPUT"){toggleC()}});
 render();
 </script></body></html>
