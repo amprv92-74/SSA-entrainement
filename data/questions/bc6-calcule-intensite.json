@@ -1,0 +1,264 @@
+[
+ {
+  "id": "BC6-CTI-001",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "FC max",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "FC max",
+  "enonce": "Avec la formule simple, la FC max estimée à 30 ans est :",
+  "choix": [
+   "250 bpm",
+   "190 bpm",
+   "220 bpm",
+   "160 bpm"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "220 − 30 = 190 bpm. On retire l'âge.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-002",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "FC max",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "FC max",
+  "enonce": "Un stagiaire de 22 ans écrit « FC max = 220 + 22 = 242 ». Où est l'erreur ?",
+  "choix": [
+   "Il fallait diviser par 2",
+   "Rien, c'est juste",
+   "Il fallait multiplier par 4",
+   "On retire l'âge : 220 − 22 = 198 bpm"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "La FC max baisse avec l'âge : on soustrait l'âge de 220.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-003",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "FC max",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "FC max",
+  "enonce": "Pourquoi parle-t-on d'une FC max « estimée » ?",
+  "choix": [
+   "Parce que la formule donne une moyenne : la vraie FC max varie d'une personne à l'autre",
+   "Parce qu'on ne peut jamais la mesurer",
+   "Parce qu'elle change chaque jour de 50 bpm",
+   "Parce qu'elle dépend de la taille"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "220 − âge est une moyenne : deux personnes du même âge peuvent avoir 10 à 20 bpm d'écart.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-004",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "Pouls",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Pouls",
+  "enonce": "Tu comptes 20 battements en 15 secondes. Ta FC est de :",
+  "choix": [
+   "35 bpm",
+   "20 bpm",
+   "80 bpm",
+   "60 bpm"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "15 s × 4 = 1 minute : 20 × 4 = 80 bpm.",
+  "definitions": [
+   [
+    "FC",
+    "Fréquence cardiaque : nombre de battements du cœur par minute (bpm)."
+   ],
+   [
+    "bpm",
+    "Battements par minute."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-005",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "Pouls",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Pouls",
+  "enonce": "Pourquoi multiplie-t-on par 4 un pouls compté sur 15 secondes ?",
+  "choix": [
+   "Parce que le cœur bat 4 fois plus vite à l'effort",
+   "Parce qu'une minute contient 4 fois 15 secondes",
+   "Parce qu'il y a 4 cavités dans le cœur",
+   "Parce que c'est la règle RAMP"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La FC s'exprime par minute : 60 s = 4 × 15 s.",
+  "definitions": [
+   [
+    "FC",
+    "Fréquence cardiaque : nombre de battements du cœur par minute (bpm)."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-006",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "Pouls",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Pouls",
+  "enonce": "Juste après un effort, pourquoi compter sur 15 s plutôt que sur 1 minute ?",
+  "choix": [
+   "Parce que c'est plus précis sur une minute",
+   "Parce que la FC redescend vite : sur une minute, on mesurerait surtout la récupération",
+   "Parce que le chrono ne va pas jusqu'à 60",
+   "Ce n'est pas autorisé"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "La FC baisse dès l'arrêt de l'effort : une mesure courte capte l'intensité réelle.",
+  "definitions": [
+   [
+    "FC",
+    "Fréquence cardiaque : nombre de battements du cœur par minute (bpm)."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-007",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "Zones",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Zones",
+  "enonce": "FC max 200 bpm, FC mesurée 170 bpm. Quel pourcentage de FC max ?",
+  "choix": [
+   "70 %",
+   "85 %",
+   "95 %",
+   "17 %"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "170 ÷ 200 × 100 = 85 % : zone Seuil, Borg 7 à 8.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-008",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "Zones",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Zones",
+  "enonce": "Au circuit, on vise un Borg de 7 à 8 (80 à 90 % de FC max). Avec une FC max de 190 bpm, la cible est :",
+  "choix": [
+   "152 à 171 bpm",
+   "133 à 152 bpm",
+   "171 à 190 bpm",
+   "120 à 140 bpm"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "190 × 0,8 = 152 ; 190 × 0,9 = 171.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ],
+   [
+    "Échelle de Borg",
+    "Note de 0 à 10 de l'effort ressenti (version CR10), du nom du physiologiste suédois Gunnar Borg."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-009",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "Zones",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Zones",
+  "enonce": "Un stagiaire est à 95 % de sa FC max dès le premier tour du circuit. Que lui dis-tu ?",
+  "choix": [
+   "C'est parfait, il faut toujours être au maximum",
+   "Il part trop vite : il doit baisser pour tenir les tours et garder de la réserve",
+   "Il doit accélérer",
+   "Il doit arrêter l'entraînement définitivement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "À 9-10 de Borg dès le départ, il ne tiendra pas les tours suivants. Un surveillant garde toujours une réserve pour intervenir.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ],
+   [
+    "Échelle de Borg",
+    "Note de 0 à 10 de l'effort ressenti (version CR10), du nom du physiologiste suédois Gunnar Borg."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-CTI-010",
+  "lecon": "bc6-calcule-intensite",
+  "notion": "RAMP",
+  "remediation": "Refais l'outil « Calcule ton intensité » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "RAMP",
+  "enonce": "Dans RAMP, que veut dire le R ?",
+  "choix": [
+   "Récupérer",
+   "Respirer",
+   "Élever (Raise) : faire monter progressivement la température, la FC et la respiration",
+   "Relâcher"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Raise : on élève progressivement, par un effort léger qui monte.",
+  "definitions": [
+   [
+    "RAMP",
+    "Méthode d'échauffement en quatre temps : Raise (élever), Activate (activer), Mobilise (mobiliser), Potentiate (potentialiser : préparer à l'intensité de la séance)."
+   ]
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 {
-  "version": "1.8.2",
+  "version": "1.8.3",
   "themes": [
     {
       "id": "surveillance",
@@ -60,6 +60,8 @@
         "support-echauffement",
         "bc6-echauffement-intensite",
         "echauffement-profil",
+        "outil-intensite",
+        "bc6-calcule-intensite",
         "bc6-revision",
         "bc6-carburant",
         "outil-carburant",
@@ -388,6 +390,19 @@
       "format": "fiche",
       "url": "jeux/mon-echauffement.html",
       "desc": "Choisis un profil (âge, public, pathologie) ou le tien, construis un échauffement RAMP et envoie-le"
+    },
+    "outil-intensite": {
+      "titre": "Calcule ton intensité",
+      "format": "fiche",
+      "url": "jeux/calcule-ton-intensite.html",
+      "desc": "Ta FC max, ton pouls sur 15 s, ta zone d'effort, ton Borg et ta cible pour le circuit : tu calcules, l'appli vérifie"
+    },
+    "bc6-calcule-intensite": {
+      "titre": "QCM · Calcule ton intensité",
+      "fichier": "bc6-calcule-intensite",
+      "desc": "FC max, pouls sur 15 s, pourcentage de FC max, zones, RAMP",
+      "difficulte": 1,
+      "nb": 10
     }
   },
   "examen": {
@@ -694,6 +709,8 @@
             "Produire un échauffement adapté à un profil : public, âge, pathologie"
           ],
           "plus": [
+            "outil-intensite",
+            "bc6-calcule-intensite",
             "jeu-la-saison",
             "mon-circuit"
           ]

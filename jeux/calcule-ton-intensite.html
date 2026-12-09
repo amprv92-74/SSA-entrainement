@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcule ton intensité</title>
+<style>
+:root{--navy:#1F3864;--gold:#C9A84C;--bg:#F3F7FF;--ok:#2e9e5b;--ko:#c8372d}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);font:16px/1.5 Calibri,"Segoe UI",system-ui,sans-serif;color:#1b1b1b}
+header{background:var(--navy);color:#fff;padding:12px 16px;border-bottom:3px solid var(--gold);display:flex;gap:10px;align-items:center}
+header a{color:var(--gold);text-decoration:none}header h1{font:700 18px Cambria,Georgia,serif;margin:0}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h2{font:700 22px Cambria,Georgia,serif;color:var(--navy);margin:24px 0 8px;display:flex;gap:10px;align-items:center}
+h2 .n{background:var(--gold);color:var(--navy);border-radius:50%;width:32px;height:32px;display:inline-grid;place-items:center;font-size:17px;flex:none}
+.box{background:#fff;border-radius:12px;padding:14px;margin:10px 0;border-left:5px solid var(--gold)}
+label{display:block;font-size:15px;margin-top:8px;color:#333}
+input,select{font:inherit;font-size:18px;width:100%;max-width:220px;padding:9px;border:1px solid #b8c0d0;border-radius:8px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:var(--navy);color:#fff;cursor:pointer;min-height:44px}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:600}
+.fb.ok{background:#e4f4ea;color:#1d6b3c}.fb.ko{background:#fbe7e5;color:#8a2219}
+.def{font-size:14px;color:#555}
+.chrono{font:700 64px/1 Cambria,Georgia,serif;color:var(--navy);text-align:center;margin:10px 0}
+.chrono.fin{color:var(--ko)}
+.ex{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.ex input{max-width:110px}
+.zones{margin-top:10px}.z{display:grid;grid-template-columns:120px 1fr 110px;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;margin:3px 0;color:#fff;font-size:15px;opacity:.5}
+.z.on{opacity:1;outline:3px solid var(--navy);outline-offset:1px;font-weight:700}
+.hint{background:#f4efe1;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
+.bilan{background:var(--navy);color:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.bilan b{color:var(--gold)}
+dialog{border:0;border-radius:14px;max-width:420px;padding:20px}
+</style></head><body>
+<header><a href="../index.html">‹ Appli</a><h1>Calcule ton intensité</h1></header>
+<div class="w">
+<p>Quatre étapes pour savoir <b>à quelle intensité tu travailles</b>, sans appareil. Tu fais le calcul toi-même, l'appli vérifie.</p>
+<p class="def"><b>FC</b> (fréquence cardiaque) : nombre de battements du cœur par minute, en <b>bpm</b> (battements par minute). <b>FC max</b> : le plus haut que ton cœur puisse atteindre ; estimation simple : <b>220 − ton âge</b>. <b>Échelle de Borg</b> : note de 0 à 10 de l'effort que tu ressens (version dite CR10).</p>
+
+<h2><span class="n">1</span>Ta FC max</h2>
+<div class="box">
+  <div class="row"><label>Ton âge<input id="age" type="number" min="14" max="80" inputmode="numeric"></label>
+  <label>Ta FC max, d'après ton calcul (bpm)<input id="fcm" type="number" inputmode="numeric"></label>
+  <button class="btn" id="v1">Vérifier</button></div>
+  <div id="f1"></div>
+</div>
+
+<h2><span class="n">2</span>Ton pouls sur 15 secondes</h2>
+<div class="box">
+  <p><b>Entraîne-toi d'abord.</b> Tu comptes un nombre de battements en 15 s : combien de bpm ?</p>
+  <div id="exos"></div>
+  <div id="f2a"></div>
+</div>
+<div class="box">
+  <p><b>Maintenant, ton vrai pouls.</b> Pose deux doigts sur le côté du cou ou à l'intérieur du poignet. Lance le chrono et compte les battements jusqu'au signal.</p>
+  <label>Tu mesures<select id="moment"><option value="repos">au repos</option><option value="effort">juste après un effort (30 s de montées de genoux, par exemple)</option></select></label>
+  <div class="chrono" id="chrono">15</div>
+  <div class="row"><button class="btn alt" id="go">Lancer les 15 s</button></div>
+  <div class="row"><label>Battements comptés en 15 s<input id="bat" type="number" inputmode="numeric"></label>
+  <label>Ta FC, d'après ton calcul (bpm)<input id="bpm" type="number" inputmode="numeric"></label>
+  <button class="btn" id="v2">Vérifier</button></div>
+  <div id="f2"></div>
+</div>
+
+<h2><span class="n">3</span>Ta zone et ton ressenti</h2>
+<div class="box">
+  <p>Ton pourcentage de FC max = ta FC ÷ ta FC max × 100. Il te place dans une zone d'effort.</p>
+  <div class="zones" id="zones"></div>
+  <label>Quelle note de Borg (0 à 10) donnerais-tu à ce que tu ressens maintenant ?<select id="borg"><option value="">—</option></select></label>
+  <button class="btn" id="v3">Comparer</button>
+  <div id="f3"></div>
+</div>
+
+<h2><span class="n">4</span>Ta cible pour le circuit</h2>
+<div class="box">
+  <p>Au circuit training, on vise un <b>Borg de 7 à 8</b>, soit la zone <b>Seuil</b> : 80 à 90 % de ta FC max. Calcule ta fourchette.</p>
+  <div class="row"><label>De (bpm)<input id="c1" type="number" inputmode="numeric"></label><label>À (bpm)<input id="c2" type="number" inputmode="numeric"></label><button class="btn" id="v4">Vérifier</button></div>
+  <div id="f4"></div>
+  <div class="hint">Sur le bord du bassin, c'est le même réflexe : un sauveteur qui finit un circuit à 95 % de sa FC max n'a plus de réserve pour un sauvetage. Savoir où tu en es, c'est garder de la marge.</div>
+</div>
+
+<div id="bilan"></div>
+<p style="margin-top:16px"><button class="btn" id="env" disabled>Envoyer mon résultat au formateur</button> <span id="msg" class="def"></span></p>
+<p class="def">Ensuite, retourne dans l'appli et fais le QCM « Calcule ton intensité » (10 questions), dans la séance du 9 décembre ou dans Prépa physique.</p>
+</div>
+<dialog id="dlg"><p><b>Envoyer ton résultat ?</b><br>Une fois envoyé, il ne sera plus modifiable.</p><button class="btn" id="ok">Envoyer</button> <button class="btn alt" id="no">Revenir</button></dialog>
+<script type="module">
+import { suivi } from '../js/core/suivi.js';
+const $=id=>document.getElementById(id), K='ssa-intensite';
+// Zones identiques au support du 9 décembre : [nom, % bas, % haut, couleur, Borg]
+const Z=[["Z1 · Récup",.5,.6,"#4a90c2",[1,2]],["Z2 · Endurance",.6,.7,"#2e9e5b",[3,4]],["Z3 · Tempo",.7,.8,"#c9a84c",[5,6]],["Z4 · Seuil",.8,.9,"#e08a1e",[7,8]],["Z5 · Max",.9,1.01,"#c8372d",[9,10]]];
+let st; try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const fb=(id,ok,t)=>{$(id).innerHTML=`<div class="fb ${ok?'ok':'ko'}">${t}</div>`};
+const fcmax=()=>220-(+st.age||0);
+
+// Étape 1
+$("v1").onclick=()=>{const a=+$("age").value,r=+$("fcm").value;if(!a||!r)return fb('f1',false,"Indique ton âge et ton calcul.");
+  st.age=a;st.ok1=r===220-a;save();
+  st.ok1?fb('f1',true,`Juste : 220 − ${a} = ${220-a} bpm. C'est une estimation : la vraie FC max varie d'une personne à l'autre.`)
+       :fb('f1',false,`Pas tout à fait. La formule simple est 220 − âge : 220 − ${a} = ${220-a} bpm. On retire l'âge, on ne l'ajoute pas.`);
+  draw()};
+
+// Étape 2 : trois exercices tirés au hasard
+const ex=st.ex||[13,18,25].map(b=>b+Math.floor(Math.random()*5));st.ex=ex;save();
+$("exos").innerHTML=ex.map((n,i)=>`<div class="ex">${n} battements en 15 s → <input id="e${i}" type="number" inputmode="numeric"> bpm</div>`).join('')+'<button class="btn alt" id="ve">Vérifier</button>';
+$("ve").onclick=()=>{const bons=ex.filter((n,i)=>+$("e"+i).value===n*4).length;st.okEx=bons;save();
+  bons===3?fb('f2a',true,"3 sur 3. Le réflexe : 15 s × 4 = 60 s, donc on multiplie par 4.")
+          :fb('f2a',false,`${bons} sur 3. Une minute = 4 fois 15 secondes : on multiplie par 4. Corrigé : ${ex.map(n=>n+' × 4 = '+n*4).join(' ; ')}.`)};
+let t=null;
+$("go").onclick=()=>{if(t)return;let s=15;$("chrono").textContent=s;$("chrono").classList.remove('fin');
+  t=setInterval(()=>{s--;$("chrono").textContent=s;if(s<=0){clearInterval(t);t=null;$("chrono").textContent="Stop !";$("chrono").classList.add('fin');try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}},1000)};
+$("v2").onclick=()=>{const b=+$("bat").value,r=+$("bpm").value;if(!b||!r)return fb('f2',false,"Indique tes battements et ton calcul.");
+  st.bat=b;st.fc=b*4;st.moment=$("moment").value;st.ok2=r===b*4;save();
+  st.ok2?fb('f2',true,`Juste : ${b} × 4 = ${b*4} bpm.`):fb('f2',false,`${b} battements en 15 s, c'est ${b} × 4 = ${b*4} bpm (et non ${r}).`);draw()};
+
+// Étape 3
+for(let i=0;i<=10;i++)$("borg").insertAdjacentHTML('beforeend',`<option>${i}</option>`);
+function zoneDe(p){return Z.findIndex(z=>p>=z[1]&&p<z[2])}
+function draw(){const m=fcmax();
+  $("zones").innerHTML=Z.map((z,i)=>`<div class="z" id="z${i}" style="background:${z[3]}"><span>${z[0]}</span><span>${Math.round(z[1]*100)}-${Math.min(100,Math.round(z[2]*100))} % · Borg ${z[4][0]}-${z[4][1]}</span><span>${st.age?Math.round(m*z[1])+'-'+Math.round(m*Math.min(1,z[2]))+' bpm':''}</span></div>`).join('');
+  if(st.age&&st.fc){const p=st.fc/m,zi=zoneDe(p);st.pct=Math.round(p*100);st.zone=zi;save();
+    if(zi>=0)$("z"+zi).classList.add('on');
+    $("zones").insertAdjacentHTML('beforeend',`<p class="def">${st.fc} ÷ ${m} × 100 = <b>${st.pct} %</b> de ta FC max${zi<0?' : en dessous de la zone 1, c\'est le repos.':' → '+Z[zi][0]+'.'}</p>`)}
+  bilan()}
+$("v3").onclick=()=>{const b=$("borg").value;if(b===''||!st.fc||!st.age)return fb('f3',false,"Fais d'abord les étapes 1 et 2, puis choisis une note.");
+  st.borg=+b;save();const zi=st.zone;
+  if(zi<0){fb('f3',st.borg<=2,st.borg<=2?"Cohérent : tu es au repos, ton ressenti est bas.":"Ton cœur dit repos, ton ressenti dit plus. Stress, chaleur, fatigue ou café peuvent jouer.");return bilan()}
+  const [lo,hi]=Z[zi][4];
+  st.borg>=lo&&st.borg<=hi?fb('f3',true,`Cohérent : ta zone attend un Borg de ${lo} à ${hi}.`)
+   :fb('f3',false,`Écart : ta zone attend un Borg de ${lo} à ${hi}, tu dis ${st.borg}. Le ressenti et la FC se complètent : retiens les deux, et refais la mesure après un vrai effort.`);
+  bilan()};
+
+// Étape 4
+$("v4").onclick=()=>{const a=+$("c1").value,b=+$("c2").value,m=fcmax();if(!st.age)return fb('f4',false,"Fais d'abord l'étape 1.");
+  const A=Math.round(m*.8),B=Math.round(m*.9);st.ok4=Math.abs(a-A)<=2&&Math.abs(b-B)<=2;save();
+  st.ok4?fb('f4',true,`Juste : ${m} × 0,8 = ${A} et ${m} × 0,9 = ${B}. Ta cible au circuit : ${A} à ${B} bpm.`)
+       :fb('f4',false,`Ta fourchette : ${m} × 0,8 = ${A} bpm et ${m} × 0,9 = ${B} bpm. Pour un pourcentage, on multiplie la FC max par 0,8 puis par 0,9.`);bilan()};
+
+function texte(){return `INTENSITÉ · âge ${st.age||'?'} · FC max ${fcmax()} bpm (calcul ${st.ok1?'juste':'faux'}) · exercices pouls ${st.okEx??'?'}/3 · FC mesurée ${st.fc||'?'} bpm (${st.moment||'?'}, calcul ${st.ok2?'juste':'faux'}) · ${st.pct??'?'} % FC max${st.zone>=0&&st.zone!=null?' ('+Z[st.zone][0]+')':''} · Borg ${st.borg??'?'} · cible circuit ${st.ok4?'juste':'fausse ou non faite'}`}
+function bilan(){if(!st.age||!st.fc)return;
+  $("bilan").innerHTML=`<div class="bilan"><b>Ton bilan</b><br>FC max estimée : ${fcmax()} bpm · FC mesurée : ${st.fc} bpm (${st.moment==='effort'?'après effort':'au repos'}) · ${st.pct} % de ta FC max${st.zone>=0?' · '+Z[st.zone][0]:''}${st.borg!=null?' · Borg '+st.borg:''}<br>Cible au circuit : ${Math.round(fcmax()*.8)} à ${Math.round(fcmax()*.9)} bpm.</div>`;
+  $("env").disabled=!!st.envoye}
+$("env").onclick=()=>$("dlg").showModal();$("no").onclick=()=>$("dlg").close();
+$("ok").onclick=async()=>{$("dlg").close();try{const m=await (await fetch('../data/modules.json')).json();suivi.init(m.suivi,m.version)}catch(e){}
+  suivi.noter('outil',{lecon:'calcule-intensite',titre:texte(),mode:'calcul intensité'});st.envoye=true;save();lock()};
+function lock(){$("env").disabled=true;$("msg").textContent="Résultat envoyé à ton formateur. Tu peux refaire les calculs pour t'entraîner."}
+if(st.age)$("age").value=st.age;if(st.bat)$("bat").value=st.bat;if(st.moment)$("moment").value=st.moment;
+draw();if(st.envoye)lock();
+</script></body></html>
