@@ -3326,14 +3326,18 @@
    "r": [
     "Le petit-déjeuner n'est pas une dette à « brûler » : c'est le carburant de toute la matinée. Ce qui compte, c'est la qualité et le moment, pas seulement le total."
    ],
-   "e": "Tu calcules ce que tu as mangé (portions × kcal), tu juges sa qualité avec la jauge du réservoir sur 5, tu mesures ta dépense sur le circuit avec les MET, puis tu compares et tu construis ton carburant pour une journée de surveillance.",
+   "e": "Tu calcules ton apport calorique (portions × kcal), tu juges la qualité de ton petit-déjeuner avec la jauge du réservoir sur 5, puis tu mesures une dépense avec les METs : en natation, en salle et sur le circuit.",
    "p": [
     "1 kcal = l'énergie qui chauffe 1 litre d'eau de 1 °C. Glucides et protéines apportent 4 kcal par gramme, les lipides 9.",
     "Trois carburants, trois rôles : les glucides pour l'effort intense, les lipides pour les efforts longs et modérés, les protéines pour construire et réparer.",
     "Calculer : je cherche la portion type, je compte combien j'en ai pris, je multiplie par les kcal d'une portion. Aliment absent ? Valeur pour 100 g × poids ÷ 100.",
     "La jauge du réservoir : 1 point pour un féculent, une protéine, un fruit entier, de l'eau, le bon moment (1 à 4 h avant). −1 pour un soda, une boisson énergisante ou plus de 2 produits très sucrés ou gras.",
-    "La dépense : kcal = MET × poids (kg) × durée (h). Pour 1 min à 70 kg, kcal ≈ MET × 1,17. Le calcul donne un ordre de grandeur (±25 %).",
-    "Le circuit du jour (4 tours complets) représente environ 300 kcal pour 70 kg, forfaits compris.",
+    "Le MET (équivalent métabolique) compare une activité au repos assis : 1 MET = la dépense assis, environ 1 kcal par kg et par heure (3,5 ml d'oxygène par kg et par minute). 8 MET = 8 fois plus.",
+    "Utiliser les METs : kcal = MET × poids (kg) × durée (h). 30 min de crawl moyen (8 MET) à 70 kg : 8 × 70 × 0,5 = 280 kcal. Pour 1 min à 70 kg : kcal ≈ MET × 1,17.",
+    "Trois niveaux : léger moins de 3 MET (étirements), modéré de 3 à 5,9 (nage de loisir, aquagym, musculation classique), vigoureux 6 et plus (crawl rapide, papillon, corde à sauter, HIIT).",
+    "En natation, c'est la vitesse et la nage qui font la dépense : brasse de loisir 5,3, crawl moyen 8, crawl rapide 10,5, papillon 13,8. La nage sur place rapide (rétropédalage) monte à 9,8 : c'est l'effort du sauveteur qui maintient une victime.",
+    "Un ordre de grandeur, pas une mesure (environ ±25 %) : technique, niveau et gabarit changent tout. Un nageur à l'aise dépense moins qu'un débutant à la même vitesse.",
+    "Le circuit (4 tours complets) représente environ 300 kcal pour 70 kg, forfaits compris.",
     "Pour une journée de surveillance au soleil : petites gorgées régulières sans attendre la soif, urines jaune pâle, pas d'alcool ni de boisson énergisante. Boire ne protège pas seul du coup de chaleur : chapeau, lunettes, crème, ombre, rotation."
    ],
    "s": [
@@ -3389,6 +3393,166 @@
        "Compendium 2011"
       ]
      ]
+    },
+    {
+     "h": "Les METs en natation (Compendium 2024)",
+     "tb": [
+      [
+       "Activité",
+       "MET",
+       "30 min à 70 kg"
+      ],
+      [
+       "Nage sur place, effort modéré",
+       "3,5",
+       "≈ 120 kcal"
+      ],
+      [
+       "Dos crawlé, loisir",
+       "4,8",
+       "≈ 170 kcal"
+      ],
+      [
+       "Brasse, loisir",
+       "5,3",
+       "≈ 190 kcal"
+      ],
+      [
+       "Crawl lent",
+       "5,8",
+       "≈ 200 kcal"
+      ],
+      [
+       "Nage de loisir, sans compter",
+       "6",
+       "≈ 210 kcal"
+      ],
+      [
+       "Nage sur le côté (indienne)",
+       "7",
+       "≈ 245 kcal"
+      ],
+      [
+       "Crawl moyen (≈ 45 m/min)",
+       "8",
+       "≈ 280 kcal"
+      ],
+      [
+       "Dos crawlé, entraînement",
+       "9,5",
+       "≈ 330 kcal"
+      ],
+      [
+       "Nage sur place, rapide",
+       "9,8",
+       "≈ 345 kcal"
+      ],
+      [
+       "Brasse, entraînement",
+       "10,3",
+       "≈ 360 kcal"
+      ],
+      [
+       "Crawl rapide (≈ 70 m/min)",
+       "10,5",
+       "≈ 370 kcal"
+      ],
+      [
+       "Papillon",
+       "13,8",
+       "≈ 485 kcal"
+      ],
+      [
+       "Aquagym",
+       "5,5",
+       "≈ 195 kcal"
+      ],
+      [
+       "Aquajogging, vigoureux",
+       "9,8",
+       "≈ 345 kcal"
+      ],
+      [
+       "Water-polo",
+       "10",
+       "≈ 350 kcal"
+      ]
+     ]
+    },
+    {
+     "h": "Les METs en salle et en musculation (Compendium 2024)",
+     "tb": [
+      [
+       "Activité",
+       "MET",
+       "30 min à 70 kg"
+      ],
+      [
+       "Étirements doux, yoga hatha",
+       "2,3",
+       "≈ 80 kcal"
+      ],
+      [
+       "Gainage, crunchs",
+       "2,8",
+       "≈ 100 kcal"
+      ],
+      [
+       "Musculation, 8 à 15 répétitions",
+       "3,5",
+       "≈ 120 kcal"
+      ],
+      [
+       "Squat, soulevé de terre",
+       "5",
+       "≈ 175 kcal"
+      ],
+      [
+       "Rameur, moins de 100 W",
+       "5",
+       "≈ 175 kcal"
+      ],
+      [
+       "Circuit de musculation en supersets",
+       "5,8",
+       "≈ 205 kcal"
+      ],
+      [
+       "Musculation intense",
+       "6",
+       "≈ 210 kcal"
+      ],
+      [
+       "Poids du corps, haute intensité",
+       "6,5",
+       "≈ 230 kcal"
+      ],
+      [
+       "Circuit training avec kettlebells",
+       "7,5",
+       "≈ 260 kcal"
+      ],
+      [
+       "Vélo elliptique, vigoureux",
+       "9",
+       "≈ 315 kcal"
+      ],
+      [
+       "Kettlebell swing",
+       "9,8",
+       "≈ 345 kcal"
+      ],
+      [
+       "Corde à sauter",
+       "11",
+       "≈ 385 kcal"
+      ],
+      [
+       "HIIT vigoureux (Tabata)",
+       "11",
+       "≈ 385 kcal"
+      ]
+     ]
     }
    ],
    "v": [
@@ -3398,7 +3562,7 @@
     ],
     [
      "MET",
-     "Équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET)."
+     "Équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET ≈ 1 kcal par kg et par heure)."
     ],
     [
      "Glucides",
@@ -3431,14 +3595,19 @@
     [
      "Ciqual",
      "Table officielle française de composition des aliments, publiée par l'ANSES."
+    ],
+    [
+     "Compendium",
+     "Recueil international des valeurs MET de plus de 1 000 activités (dernière mise à jour : 2024)."
     ]
    ],
-   "fe": "Tu comptes ce que tu as mangé. Tu regardes si ton petit-déjeuner est complet. Tu comptes ce que tu dépenses sur le circuit. Tu compares. Manger le matin, c'est faire le plein pour toute la matinée.",
+   "fe": "Tu comptes ce que tu as mangé. Tu regardes si ton petit-déjeuner est complet. Avec les METs, tu comptes ce que tu dépenses quand tu nages ou quand tu fais du sport. Tu compares. Manger le matin, c'est faire le plein pour toute la matinée.",
    "fp": [
     "Un petit-déjeuner complet : du pain ou des céréales, un laitage, un fruit, de l'eau.",
     "Mange 1 à 4 heures avant l'effort.",
     "Au soleil, bois souvent, par petites gorgées, sans attendre d'avoir soif.",
-    "Évite les sodas et les boissons énergisantes."
+    "Évite les sodas et les boissons énergisantes.",
+    "1 MET = assis au repos. Plus le chiffre est grand, plus tu dépenses."
    ]
   }
  },

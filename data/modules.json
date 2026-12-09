@@ -1,5 +1,5 @@
 {
-  "version": "1.8.1",
+  "version": "1.8.2",
   "themes": [
     {
       "id": "surveillance",
@@ -187,9 +187,9 @@
     "bc6-carburant": {
       "titre": "Le carburant du surveillant",
       "fichier": "bc6-carburant",
-      "desc": "Calories, jauge du petit-déj, dépense, journée au soleil",
+      "desc": "Calories, jauge du petit-déj, METs, dépense, journée au soleil",
       "difficulte": 2,
-      "nb": 20,
+      "nb": 25,
       "recent": true
     },
     "outil-carburant": {
@@ -449,7 +449,7 @@
       "niveau": {
         "bloc": "BC6",
         "libelle": "Législation, hygiène et prévention",
-        "faits": 9,
+        "faits": 10,
         "total": 21
       },
       "seances": [
@@ -659,16 +659,17 @@
         {
           "date": "2026-12-07",
           "bloc": "BC6",
-          "titre": "Le carburant du surveillant : alimentation et dépense",
-          "etat": "prochaine",
+          "titre": "Le carburant du surveillant : alimentation, dépense et METs",
+          "etat": "fait",
           "lecons": [
             "outil-carburant",
             "bc6-carburant"
           ],
           "vu": [
-            "Calculer la valeur calorique de ton petit-déjeuner",
-            "Évaluer sa qualité avec la jauge du réservoir",
-            "Comparer à la dépense du circuit (MET)"
+            "Calculer son apport calorique : le petit-déjeuner, portion par portion",
+            "L'alimentation du sportif : glucides, lipides, protéines et le bon moment",
+            "Les METs : définition, calcul de la dépense, tableaux natation et salle",
+            "Découverte de l'appli et présentation du module"
           ]
         },
         {

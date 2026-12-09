@@ -1,5 +1,5 @@
 // Outil BC6-M13 « Compose ton petit-déj · Calcule ta dépense » (6.3 Hygiène de vie et préparation physique).
-// Quatre onglets (v1.6, circuit du 7/12 : 6 ateliers, 4 tours de 45 s à 1 min 30) : mon petit-déj, ma dépense tour par tour, je compare, et un guide progressif (calorie → étiquette → saisie → jauge → MET → comparaison), la composition du petit-déjeuner
+// Six onglets (v1.7.7 : onglet METs ajouté ; v1.6, circuit du 7/12 : 6 ateliers, 4 tours de 45 s à 1 min 30) : mon petit-déj, ma dépense tour par tour, je compare, et un guide progressif (calorie → étiquette → saisie → jauge → MET → comparaison), la composition du petit-déjeuner
 // (kcal, glucides, protéines, jauge du réservoir sur 5) et le calcul de la dépense sur les ateliers du circuit (illustrations animées).
 // Données : tableau des portions types (ordres de grandeur Ciqual) et ateliers du circuit. Base de calcul 70 kg pour tous.
 import { esc } from './qcm.js';
@@ -29,6 +29,20 @@ const FRUITS = ['Banane', 'Pomme', 'Orange'];
 const BOISSONS_SUCREES = ['Soda sucré', 'Boisson énergisante'];
 const TRES_SUCRES = ['Croissant', 'Pain au chocolat', 'Brioche', 'Pâte à tartiner chocolat-noisette', 'Céréales chocolatées ou fourrées', 'Barre de céréales'];
 const MOMENTS = [['jeun', "À jeun, ou moins de 30 min avant l'effort", 0], ['court', '30 min à 1 h avant', 0], ['bon', '1 à 4 h avant', 1], ['long', 'Plus de 4 h avant', 0]];
+// ---------- Les METs (ajout du 7/12, après les échanges du groupe 75) ----------
+// Valeurs : 2024 Adult Compendium of Physical Activities (Herrmann et al., J Sport Health Sci 2024;13(1):6-12), pacompendium.com.
+// Vitesses converties des yards/min en m/min, arrondies.
+const METS = [
+  { g: 'Natation : les nages', l: [['Nage de loisir, sans compter les longueurs', 6.0], ['Crawl lent, effort modéré (27 à 41 m/min)', 5.8], ['Crawl à vitesse moyenne (environ 45 m/min)', 8.0], ['Crawl rapide (environ 70 m/min)', 10.5], ['Crawl, nageur élite en compétition (plus de 80 m/min)', 14.5],
+    ['Dos crawlé, loisir', 4.8], ['Dos crawlé, entraînement ou compétition', 9.5], ['Brasse, loisir', 5.3], ['Brasse, entraînement ou compétition', 10.3], ['Papillon', 13.8], ['Nage sur le côté (indienne)', 7.0]] },
+  { g: 'Natation : eau libre, sur place, sauvetage', l: [['Nage en lac, mer ou rivière', 6.0], ['Eau libre, 5 km', 10.5], ['Nage sur place (rétropédalage), effort modéré', 3.5], ['Nage sur place, rapide et vigoureuse', 9.8], ['Randonnée palmée', 5.0], ['Plongeon (tremplin, plateforme)', 3.0]] },
+  { g: 'Activités aquatiques', l: [['Aquagym, général', 5.5], ['Aquagym, renforcement', 3.8], ['Aquagym, haute intensité', 7.5], ['Aquajogging, effort vigoureux', 9.8], ["Marche dans l'eau, lente", 2.5], ["Marche dans l'eau, modérée", 4.8], ["Marche dans l'eau, rapide", 6.8], ['Water-polo', 10.0], ['Natation artistique (synchronisée)', 8.0]] },
+  { g: 'Salle : musculation', l: [['Musculation, plusieurs exercices, 8 à 15 répétitions', 3.5], ['Squat, soulevé de terre', 5.0], ['Circuit de musculation en supersets', 5.8], ['Musculation intense (force athlétique, bodybuilding)', 6.0], ['Poids du corps (squat, fente, pompe, crunch), général', 3.0], ['Poids du corps, haute intensité', 6.5], ['Gainage, crunchs (léger)', 2.8], ['Renforcement modéré (pompes, tractions, fentes)', 3.8], ['Renforcement vigoureux (burpees, jumping jacks)', 7.5], ['Kettlebell swing', 9.8]] },
+  { g: 'Salle : cardio et cours', l: [['Circuit training, léger', 3.5], ['Circuit training, modéré', 5.0], ['Circuit training au poids du corps', 6.0], ['Circuit training avec kettlebells, peu de repos', 7.5], ['Rameur, moins de 100 W', 5.0], ['Rameur, 100 à 149 W', 7.5], ['Rameur, 150 à 199 W', 11.0], ['Vélo elliptique, modéré', 5.0], ['Vélo elliptique, vigoureux', 9.0],
+    ['Step, marche de 15 à 20 cm', 7.3], ['Cours de renforcement en salle', 7.8], ['Corde à sauter', 11.0], ['HIIT, effort modéré', 7.0], ['HIIT vigoureux (burpees, Tabata)', 11.0], ['Étirements doux', 2.3], ['Yoga hatha', 2.3], ['Pilates', 2.8]] }];
+const virg = n => String(n).replace('.', ',');
+const niveauMet = m => m < 3 ? ['Léger', 'oc-ok'] : m < 6 ? ['Modéré', 'oc-warn'] : ['Vigoureux', 'oc-ko'];
+
 const ZONES = [[5, 'Plein complet', 'Tu pars avec tout ce qu’il faut.', 'ok'], [3, 'Plein partiel', 'Ajoute ce qui manque : souvent un laitage, un fruit ou de l’eau.', 'warn'], [0, 'Réserve', 'Tu risques de manquer d’énergie avant la fin de la matinée.', 'ko']];
 
 // ---------- Guide progressif : chaque étape = un titre, un contenu, et parfois une mini-question ----------
@@ -67,7 +81,7 @@ const GUIDE_COMPLET = [
   { t: 'Passer à la dépense : le MET', h: `<p>Le <b>MET</b> (équivalent métabolique) dit combien de fois une activité dépense plus que le repos assis (1 MET).</p>
       <div class="oc-ex"><b>kcal = MET × poids (kg) × durée (h)</b><br>On prend <b>70 kg pour tout le monde</b> : on ne pèse personne, on comprend un ordre de grandeur.</div>
       <p>Exemple : kettlebell swing (8 MET), 1 min = 1 ÷ 60 h. 8 × 70 ÷ 60 ≈ <b>9 kcal</b>. Astuce pour 1 min à 70 kg : <b>kcal ≈ MET × 1,17</b>.</p>` +
-      T(['Activité', 'MET', '10 min à 70 kg'], [['Assis au repos', '1', '≈ 12 kcal'], ['Marche normale', '3,5', '≈ 41 kcal'], ['Circuit training intense', '8', '≈ 93 kcal'], ['Nage crawl rapide', '10', '≈ 117 kcal']]) +
+      T(['Activité', 'MET', '10 min à 70 kg'], [['Assis au repos', '1', '≈ 12 kcal'], ['Marche normale', '3,5', '≈ 41 kcal'], ['Circuit training intense', '8', '≈ 93 kcal'], ['Nage crawl rapide', '10,5', '≈ 123 kcal']]) +
       `<p>Dans l'onglet <b>« Ma dépense »</b>, coche chaque atelier fait, tour par tour : l'appli calcule pour toi.</p>`,
     q: ['Un atelier à 4 MET pendant 1 min (kcal ≈ MET × 1,17) :', ['≈ 1 kcal', '≈ 5 kcal', '≈ 12 kcal', '≈ 30 kcal'], 1, '4 × 1,17 ≈ 4,7, soit environ 5 kcal.'] },
   { t: 'Comparer et conclure', h: `<p>Les 4 tours du circuit, avec l'échauffement, les changements, les récupérations et le retour au calme : environ <b>300 kcal</b> (environ 220 sans le 4e tour). Le petit-déjeuner de l'exemple : environ <b>600 kcal</b>.</p>
@@ -108,7 +122,7 @@ const CSS = `.oc-bloc{font-size:.8rem;color:var(--muted)}.oc-cat{margin:14px 0 6
 .oc-mini{margin-top:4px;font-size:.66rem;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .oc-circ{min-width:0}.oc-circ td:first-child{max-width:130px}@media (max-width:420px){.oc-atl small{display:none}.oc-atl .px{width:32px}.oc-case{width:40px;height:40px}.oc-circ td,.oc-circ th{padding:4px 2px}.oc-atl b{font-size:.85rem}}
 .oc-pills{flex-wrap:wrap;overflow:visible}
-.oc-champ{display:flex;flex-direction:column;gap:3px;margin:10px 0 0}.oc-champ small{color:var(--muted)}.oc-champ textarea{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);resize:vertical;width:100%;box-sizing:border-box}
+.oc-champ{display:flex;flex-direction:column;gap:3px;margin:10px 0 0}.oc-champ small{color:var(--muted)}.oc-champ textarea,.oc-champ select,.oc-champ input{font:inherit;min-height:44px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);resize:vertical;width:100%;box-sizing:border-box}
 .oc-jour{border-top:1px solid var(--line);padding:8px 0}.oc-jour summary,details.oc-j summary{cursor:pointer;font-weight:600}.oc-j+.oc-j,.oc-j+details{margin-top:10px}
 .oc-cmp{display:flex;justify-content:space-between;margin-top:8px}.oc-bar{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden;margin:4px 0 6px}.oc-bar i{display:block;height:100%;border-radius:7px}
 .oc-at .px{width:100%;padding:4px;height:auto;background:linear-gradient(#16224A,#0E1730);border-radius:10px}.oc-at b{font-weight:600;line-height:1.25}.oc-at small{color:var(--muted)}
@@ -267,6 +281,8 @@ export function renderOutilCarburant(main, quitter) {
         ${JOURNEE.map(([k, m]) => `<details class="oc-jour" ${['mange', 'boit', 'pourquoi'].some(x => (etat.carnet || {})[k + '-' + x]) ? 'open' : ''}><summary>${esc(m)}</summary>
           ${champ(k + '-mange', 'Ce que je mange', '', 1)}${champ(k + '-boit', 'Ce que je bois', '', 1)}${champ(k + '-pourquoi', 'Pourquoi', '', 1)}</details>`).join('')}
         <p class="note">Repères : petites gorgées régulières sans attendre la soif · urines jaune pâle · pas d'alcool ni de boisson énergisante · chapeau, lunettes, crème, ombre, rotation : boire ne protège pas seul du coup de chaleur.</p></div>
+      <div class="oc-j"><b>6 · Mes METs</b> (onglet METs)
+        ${champ('mets', 'Ma séance de natation ou de salle et sa dépense', 'Activité, MET, durée, kcal')}</div>
       <details class="oc-j"><summary><b>À garder : les repères de la séance</b></summary>${T(['Repère', 'Chiffre', 'Source'], REPERES)}</details>
       <div class="oc-nav"><button type="button" class="btn sec" data-a="raztout">Tout effacer</button><button type="button" class="btn gold" data-a="copier">Copier mon carnet</button></div>
       <p class="note" id="oc-copie" role="status"></p>`;
@@ -277,14 +293,46 @@ export function renderOutilCarburant(main, quitter) {
       `Petit-déjeuner : ≈ ${Math.round(t.kcal / 50) * 50} kcal (glucides ${Math.round(t.g)} g, protéines ${Math.round(t.p)} g) · jauge ${j.score}/5`,
       `Ce que j'ajouterais : ${v('ajout')}`, `Dépense sur le circuit : ≈ ${Math.round(d.total)} kcal (${d.tours} tour${d.tours > 1 ? 's' : ''})`,
       `Ce qui m'a manqué : ${v('manque')}`, `Ce qui était en trop : ${v('trop')}`, `Constat 1 : ${v('c1')}`, `Constat 2 : ${v('c2')}`, `Je change demain : ${v('demain')}`,
-      'Ma journée de surveillance :', ...JOURNEE.map(([k, m]) => `- ${m} : ${v(k + '-mange')} / ${v(k + '-boit')} / ${v(k + '-pourquoi')}`)].join('\n');
+      'Ma journée de surveillance :', ...JOURNEE.map(([k, m]) => `- ${m} : ${v(k + '-mange')} / ${v(k + '-boit')} / ${v(k + '-pourquoi')}`), `Mes METs : ${v('mets')}`].join('\n');
   }
-  const ONG = [['calc', '1 · Petit-déj'], ['dep', '2 · Dépense'], ['cmp', '3 · Compare'], ['carnet', '4 · Carnet'], ['guide', 'Guide']];
+  // ---------- Onglet METs : définition, utilisation, calculateur, tableaux natation puis salle ----------
+  const tousMets = METS.flatMap(g => g.l);
+  function calcMet() {
+    const m = etat.met || {}, act = tousMets[m.i ?? 3], kg = +m.kg || POIDS, min = +m.min || 30;
+    return { act, kg, min, kcal: Math.round(act[1] * kg * min / 60) };
+  }
+  function vueMets() {
+    const m = etat.met || {}, r = calcMet(), [niv, cl] = niveauMet(r.act[1]);
+    const opts = METS.map(g => `<optgroup label="${esc(g.g)}">${g.l.map(([n, v]) => { const i = tousMets.findIndex(x => x[0] === n); return `<option value="${i}" ${i === (m.i ?? 3) ? 'selected' : ''}>${esc(n)} · ${virg(v)}</option>`; }).join('')}</optgroup>`).join('');
+    const table = g => `<details class="oc-j" ${g.g.startsWith('Natation : les') ? 'open' : ''}><summary>${esc(g.g)}</summary>${T(['Activité', 'MET', '30 min à 70 kg'], g.l.map(([n, v]) => [esc(n), `<span class="${niveauMet(v)[1]}">${virg(v)}</span>`, `≈ ${Math.round(v * 7) * 5} kcal`]))}</details>`;
+    return `<h2>Les METs : mesurer la dépense d'une activité</h2>
+      <div class="oc-j"><b>1 · La définition</b>
+        <p>Le <b>MET</b> (équivalent métabolique) compare la dépense d'une activité à celle du <b>repos assis = 1 MET</b>. Une activité à 8 MET dépense 8 fois plus d'énergie que rester assis.</p>
+        <p><b>1 MET</b> ≈ <b>1 kcal par kg et par heure</b>, soit 3,5 ml d'oxygène par kg et par minute.</p></div>
+      <div class="oc-j"><b>2 · L'utilisation</b>
+        <div class="oc-ex"><b>kcal = MET × poids (kg) × durée (h)</b></div>
+        <p>Exemple : 30 min de crawl moyen (8 MET) pour 70 kg : 8 × 70 × 0,5 = <b>280 kcal</b>.</p>
+        ${T(['Niveau', 'MET', 'Exemples'], [['<span class="oc-ok">Léger</span>', 'moins de 3', 'étirements, marche lente dans l\'eau'], ['<span class="oc-warn">Modéré</span>', '3 à 5,9', 'nage de loisir, aquagym, musculation classique'], ['<span class="oc-ko">Vigoureux</span>', '6 et plus', 'crawl rapide, papillon, corde à sauter, HIIT']])}
+        <p class="note">Un ordre de grandeur, pas une mesure : la technique, le niveau, le gabarit et l'eau changent la dépense réelle. En natation surtout, un nageur à l'aise dépense moins qu'un débutant à la même vitesse.</p></div>
+      <div class="oc-j"><b>3 · Je calcule</b>
+        <label class="oc-champ"><b>Activité</b><select data-met="i">${opts}</select></label>
+        <div class="oc-cmp" style="gap:10px"><label class="oc-champ" style="flex:1"><b>Durée (min)</b><input type="number" inputmode="numeric" min="1" max="600" value="${r.min}" data-met="min"></label>
+          <label class="oc-champ" style="flex:1"><b>Poids (kg)</b><input type="number" inputmode="numeric" min="30" max="200" value="${r.kg}" data-met="kg"></label></div>
+        <p id="oc-met-res" class="oc-cle">${virg(r.act[1])} MET × ${r.kg} kg × ${r.min} min ÷ 60 ≈ <b>${r.kcal} kcal</b> · <span class="${cl}">${niv}</span></p>
+        <p class="note">Ton poids reste sur ton téléphone. Sans poids, on prend 70 kg.</p></div>
+      <div class="oc-j"><b>4 · Les tableaux</b> (natation d'abord, puis la salle)</div>
+      ${METS.map(table).join('')}
+      <p class="note">Source : 2024 Adult Compendium of Physical Activities (Herrmann et al., Journal of Sport and Health Science, 2024). Les ateliers du circuit gardent les valeurs du livret (Compendium 2011).</p>
+      <div class="oc-nav"><button type="button" class="btn gold" data-tab="carnet">Mon carnet ›</button></div>`;
+  }
+  const majMet = () => { const p = main.querySelector('#oc-met-res'); if (!p) return; const r = calcMet(), [niv, cl] = niveauMet(r.act[1]);
+    p.innerHTML = `${virg(r.act[1])} MET × ${r.kg} kg × ${r.min} min ÷ 60 ≈ <b>${r.kcal} kcal</b> · <span class="${cl}">${niv}</span>`; };
+  const ONG = [['calc', '1 · Petit-déj'], ['dep', '2 · Dépense'], ['cmp', '3 · Compare'], ['carnet', '4 · Carnet'], ['mets', 'METs'], ['guide', 'Guide']];
   function rendu() {
     main.innerHTML = `<div class="scr"><div class="act-top"><button type="button" class="round" data-a="quitter" aria-label="Quitter l'outil">‹</button><span class="act-titre">Compose ton petit-déj · Calcule ta dépense</span></div>
       <span class="oc-bloc">BC6 · 6.3 Hygiène de vie et préparation physique · Module M13 « Le carburant du surveillant »</span>
       <div class="pills oc-pills" role="tablist">${ONG.map(([k, l]) => `<button type="button" role="tab" class="pill ${etat.onglet === k ? 'on' : ''}" aria-selected="${etat.onglet === k}" data-tab="${k}">${l}</button>`).join('')}</div>
-      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'carnet' ? vueCarnet() : etat.onglet === 'calc' ? vueCalc() : etat.onglet === 'cmp' ? vueCmp() : vueDep()}</div>`;
+      ${etat.onglet === 'guide' ? vueGuide() : etat.onglet === 'mets' ? vueMets() : etat.onglet === 'carnet' ? vueCarnet() : etat.onglet === 'calc' ? vueCalc() : etat.onglet === 'cmp' ? vueCmp() : vueDep()}</div>`;
   }
   function clic(e) {
     const b = e.target.closest('button'); if (!b) return;
@@ -323,7 +371,9 @@ export function renderOutilCarburant(main, quitter) {
   rendu();
   // Écouteurs posés après le clic d'ouverture (sinon il remonte jusqu'ici)
   // Saisie du carnet : enregistrée à chaque frappe, sans redessiner l'écran
-  const saisie = e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; etat.carnet = etat.carnet || {}; etat.carnet[k] = e.target.value; sauver();
+  const saisie = e => { const mk = e.target.dataset && e.target.dataset.met;
+    if (mk) { etat.met = etat.met || {}; etat.met[mk] = +e.target.value; sauver(); majMet(); return; }
+    const k = e.target.dataset && e.target.dataset.k; if (!k) return; etat.carnet = etat.carnet || {}; etat.carnet[k] = e.target.value; sauver();
     main.querySelectorAll(`textarea[data-k="${k}"]`).forEach(x => { if (x !== e.target) x.value = e.target.value; }); };
   const tm = setTimeout(() => { main.addEventListener('click', clic); main.addEventListener('change', change); main.addEventListener('input', saisie); }, 0);
   return () => { clearTimeout(tm); main.removeEventListener('click', clic); main.removeEventListener('change', change); main.removeEventListener('input', saisie); };

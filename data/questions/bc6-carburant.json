@@ -459,5 +459,131 @@
   ],
   "explication": "Une boisson énergisante n'est pas une boisson d'hydratation. Pour tenir : eau, collation (fruit, laitage, pain) et déjeuner léger mais complet.",
   "definitions": []
+ },
+ {
+  "id": "M13-021",
+  "lecon": "bc6-carburant",
+  "notion": "Les METs",
+  "remediation": "Ouvre l'onglet METs de l'outil carburant : relis la définition et refais un calcul avec le calculateur.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "1 MET correspond à :",
+  "choix": [
+   "La dépense au repos assis",
+   "La dépense d'une heure de marche",
+   "La dépense maximale du corps",
+   "1 kcal par minute"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "1 MET = la dépense au repos assis, environ 1 kcal par kg et par heure (3,5 ml d'oxygène par kg et par minute).",
+  "definitions": [
+   [
+    "MET",
+    "équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET)."
+   ]
+  ]
+ },
+ {
+  "id": "M13-022",
+  "lecon": "bc6-carburant",
+  "notion": "Les METs",
+  "remediation": "Ouvre l'onglet METs de l'outil carburant : relis la définition et refais un calcul avec le calculateur.",
+  "format": "qcm",
+  "etiquette": "Calcul",
+  "enonce": "30 min de crawl à vitesse moyenne (8 MET), pour 70 kg. kcal = MET × poids × durée (h) :",
+  "choix": [
+   "≈ 140 kcal",
+   "≈ 280 kcal",
+   "≈ 560 kcal",
+   "≈ 2 400 kcal"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "8 × 70 × 0,5 = 280 kcal.",
+  "definitions": [
+   [
+    "MET",
+    "équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET)."
+   ]
+  ]
+ },
+ {
+  "id": "M13-023",
+  "lecon": "bc6-carburant",
+  "notion": "Les METs",
+  "remediation": "Ouvre l'onglet METs de l'outil carburant : relis la définition et refais un calcul avec le calculateur.",
+  "format": "qcm",
+  "etiquette": "QCM",
+  "enonce": "Quelle nage a la valeur MET la plus élevée ?",
+  "choix": [
+   "Brasse de loisir",
+   "Dos crawlé de loisir",
+   "Papillon",
+   "Nage sur le côté"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Papillon : 13,8 MET. Brasse loisir 5,3, dos loisir 4,8, nage sur le côté 7,0 (Compendium 2024).",
+  "definitions": [
+   [
+    "MET",
+    "équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET)."
+   ]
+  ]
+ },
+ {
+  "id": "M13-024",
+  "lecon": "bc6-carburant",
+  "notion": "Les METs",
+  "remediation": "Ouvre l'onglet METs de l'outil carburant : relis la définition et refais un calcul avec le calculateur.",
+  "format": "multi",
+  "etiquette": "Plusieurs réponses",
+  "enonce": "Quelles activités sont vigoureuses (6 MET et plus) ?",
+  "choix": [
+   "Corde à sauter",
+   "Étirements doux",
+   "Kettlebell swing",
+   "Musculation, 8 à 15 répétitions"
+  ],
+  "reponse": [
+   0,
+   2
+  ],
+  "explication": "Corde à sauter 11 MET et kettlebell swing 9,8 MET : vigoureux. Étirements 2,3 (léger), musculation classique 3,5 (modéré).",
+  "definitions": [
+   [
+    "MET",
+    "équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET)."
+   ]
+  ]
+ },
+ {
+  "id": "M13-025",
+  "lecon": "bc6-carburant",
+  "notion": "Les METs",
+  "remediation": "Ouvre l'onglet METs de l'outil carburant : relis la définition et refais un calcul avec le calculateur.",
+  "format": "qcm",
+  "etiquette": "Mini-cas",
+  "enonce": "Un stagiaire calcule 500 kcal pour sa séance de natation avec les METs. Que lui dis-tu ?",
+  "choix": [
+   "C'est sa dépense exacte au kcal près",
+   "C'est un ordre de grandeur : technique, niveau et gabarit changent la dépense réelle",
+   "Il faut doubler le chiffre dans l'eau",
+   "Le calcul ne marche pas en natation"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Les METs donnent un ordre de grandeur. En natation, un nageur à l'aise dépense moins qu'un débutant à la même vitesse.",
+  "definitions": [
+   [
+    "MET",
+    "équivalent métabolique : combien de fois une activité dépense plus que le repos assis (1 MET)."
+   ]
+  ]
  }
 ]
