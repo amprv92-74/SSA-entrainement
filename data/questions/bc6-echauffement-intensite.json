@@ -1,0 +1,465 @@
+[
+ {
+  "id": "BC6-EIR-001",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Échauffement",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Échauffement",
+  "enonce": "Quel est l'effet principal de l'échauffement sur le muscle ?",
+  "choix": [
+   "Il fait monter sa température : il devient plus souple et plus rapide",
+   "Il le refroidit",
+   "Il le fatigue pour la séance",
+   "Il le fait grossir"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "La température musculaire monte : le muscle est plus souple et se contracte plus vite.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-002",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Échauffement",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Échauffement",
+  "enonce": "Quelle durée vise-t-on pour un échauffement avant un circuit ?",
+  "choix": [
+   "1 à 2 minutes",
+   "10 à 15 minutes",
+   "45 minutes",
+   "Aucune, on commence direct"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "10 à 15 minutes, progressif.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-003",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "RAMP",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "RAMP",
+  "enonce": "Dans RAMP, que veut dire le R ?",
+  "choix": [
+   "Respirer",
+   "Récupérer",
+   "Élever (Raise) : faire monter progressivement l'effort",
+   "Relâcher"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Raise : on élève la température, la FC et la respiration par un effort léger qui monte.",
+  "definitions": [
+   [
+    "RAMP",
+    "Méthode d'échauffement en quatre temps : Raise (élever), Activate (activer), Mobilise (mobiliser), Potentiate (potentialiser, préparer à l'intensité de la séance)."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-004",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "RAMP",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "RAMP",
+  "enonce": "Des fentes avec rotation du buste et des cercles de hanches servent surtout à :",
+  "choix": [
+   "Mesurer la FC",
+   "Potentialiser",
+   "Récupérer",
+   "Mobiliser les articulations"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Ce sont des mouvements d'amplitude : temps Mobiliser.",
+  "definitions": [
+   [
+    "RAMP",
+    "Méthode d'échauffement en quatre temps : Raise (élever), Activate (activer), Mobilise (mobiliser), Potentiate (potentialiser, préparer à l'intensité de la séance)."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-005",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "RAMP",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "RAMP",
+  "enonce": "Deux ou trois accélérations à la fin de l'échauffement correspondent au temps :",
+  "choix": [
+   "Potentialiser",
+   "Activer",
+   "Mobiliser",
+   "Élever"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Potentialiser : monter vers l'intensité réelle de la séance.",
+  "definitions": [
+   [
+    "RAMP",
+    "Méthode d'échauffement en quatre temps : Raise (élever), Activate (activer), Mobilise (mobiliser), Potentiate (potentialiser, préparer à l'intensité de la séance)."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-006",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Échauffement",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Échauffement",
+  "enonce": "Dans quel ordre construit-on un échauffement ?",
+  "choix": [
+   "Du spécifique au général",
+   "Du général au spécifique, du facile au difficile",
+   "Du rapide au lent",
+   "Peu importe"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Du général au spécifique, du lent au rapide, du facile au difficile.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-007",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Échauffement",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Échauffement",
+  "enonce": "Que faut-il éviter juste avant un effort intense ?",
+  "choix": [
+   "Les montées de genoux",
+   "Les rotations d'épaules",
+   "Les étirements statiques longs",
+   "La corde à sauter"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Les étirements longs et statiques se gardent pour après la séance.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-008",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Échauffement",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Échauffement",
+  "enonce": "Justifier un exercice d'échauffement, c'est dire :",
+  "choix": [
+   "Son nom seulement",
+   "Ce que tu aimes",
+   "Combien de calories il brûle",
+   "L'exercice, le temps RAMP qu'il sert et l'atelier qu'il prépare"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Quoi, pour quoi, pour quel atelier.",
+  "definitions": [
+   [
+    "RAMP",
+    "Méthode d'échauffement en quatre temps : Raise (élever), Activate (activer), Mobilise (mobiliser), Potentiate (potentialiser, préparer à l'intensité de la séance)."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-009",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Intensité",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Intensité",
+  "enonce": "Tu comptes 18 battements en 15 secondes. Ta FC est de :",
+  "choix": [
+   "72 bpm",
+   "36 bpm",
+   "54 bpm",
+   "18 bpm"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "18 × 4 = 72 bpm.",
+  "definitions": [
+   [
+    "FC",
+    "Fréquence cardiaque : nombre de battements du cœur par minute (bpm)."
+   ],
+   [
+    "bpm",
+    "Battements par minute."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-010",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Intensité",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Intensité",
+  "enonce": "Avec la formule simple, la FC max estimée à 25 ans est :",
+  "choix": [
+   "200 bpm",
+   "195 bpm",
+   "220 bpm",
+   "245 bpm"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "220 − 25 = 195 bpm. C'est une estimation.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-011",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Intensité",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Intensité",
+  "enonce": "Sur l'échelle de Borg 0-10, quelle note vise-t-on sur les ateliers du circuit ?",
+  "choix": [
+   "1 à 2",
+   "3 à 4",
+   "7 à 8",
+   "10 à chaque tour"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Borg 7 à 8 : dur, mais tenable sur tous les tours.",
+  "definitions": [
+   [
+    "Borg",
+    "Échelle de Borg (CR10) : perception de l'effort notée de 0 (repos) à 10 (maximal), du nom du physiologiste Gunnar Borg."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-012",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Intensité",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Intensité",
+  "enonce": "Pendant l'effort, tu ne peux dire que quelques mots. Tu es environ à :",
+  "choix": [
+   "Borg 2",
+   "Borg 4",
+   "Borg 0",
+   "Borg 7-8"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Test de la parole : quelques mots = dur, Borg 7-8.",
+  "definitions": [
+   [
+    "Borg",
+    "Échelle de Borg (CR10) : perception de l'effort notée de 0 (repos) à 10 (maximal), du nom du physiologiste Gunnar Borg."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-013",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Intensité",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Intensité",
+  "enonce": "Tu es à Borg 9-10 dès le premier tour du circuit. Cela veut dire :",
+  "choix": [
+   "Tu pars trop vite, il faut ralentir",
+   "C'est parfait",
+   "Tu n'es pas assez échauffé, il faut s'arrêter",
+   "Il faut ajouter un atelier"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Tu ne tiendras pas les tours suivants : dose ton effort.",
+  "definitions": [
+   [
+    "Borg",
+    "Échelle de Borg (CR10) : perception de l'effort notée de 0 (repos) à 10 (maximal), du nom du physiologiste Gunnar Borg."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-014",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Intensité",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Intensité",
+  "enonce": "Avec une FC max de 200 bpm, la zone 2 (endurance, 60-70 %) se situe entre :",
+  "choix": [
+   "100 et 120 bpm",
+   "120 et 140 bpm",
+   "160 et 180 bpm",
+   "180 et 200 bpm"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "60 % de 200 = 120 ; 70 % = 140.",
+  "definitions": [
+   [
+    "FC max",
+    "Fréquence cardiaque maximale : le plus haut que le cœur puisse atteindre. Estimation simple : 220 − âge."
+   ],
+   [
+    "bpm",
+    "Battements par minute."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-015",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Récupération",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Récupération",
+  "enonce": "Combien de temps dure un retour au calme ?",
+  "choix": [
+   "1 heure",
+   "Aucun, on s'arrête net",
+   "5 à 10 minutes d'effort qui redescend",
+   "30 secondes"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "5 à 10 minutes pour laisser redescendre la FC et la respiration.",
+  "definitions": [
+   [
+    "FC",
+    "Fréquence cardiaque : nombre de battements du cœur par minute (bpm)."
+   ]
+  ]
+ },
+ {
+  "id": "BC6-EIR-016",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Récupération",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Récupération",
+  "enonce": "Pourquoi ne pas s'arrêter net après un effort intense ?",
+  "choix": [
+   "Ça fait perdre des points",
+   "Ce n'est pas un problème",
+   "Ça fait grossir",
+   "Le sang reste dans les jambes : risque de malaise ou de vertige"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "La redescente progressive aide le retour du sang vers le cœur.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-017",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Récupération",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Récupération",
+  "enonce": "Combien d'heures de sommeil pour un adulte, en repère ?",
+  "choix": [
+   "7 à 9 h",
+   "5 à 6 h",
+   "4 à 5 h",
+   "12 h"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "7 à 9 h pour un adulte, 8 à 10 h avant 18 ans.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-018",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Récupération",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Récupération",
+  "enonce": "Le meilleur signal simple d'une bonne hydratation est :",
+  "choix": [
+   "Avoir soif",
+   "Des urines claires",
+   "Des maux de tête",
+   "Avoir chaud"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Urines claires : bien hydraté. Soif et maux de tête sont déjà des signes de manque.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-019",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Récupération",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Récupération",
+  "enonce": "Quand faut-il boire ?",
+  "choix": [
+   "Seulement quand on a très soif",
+   "Une grande quantité d'un coup en fin de journée",
+   "Avant d'avoir soif, par petites quantités régulières",
+   "Jamais pendant le poste"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Petites quantités régulières, avant la soif.",
+  "definitions": []
+ },
+ {
+  "id": "BC6-EIR-020",
+  "lecon": "bc6-echauffement-intensite",
+  "notion": "Métier",
+  "remediation": "Reprends le support « Échauffement, intensité, récupération » dans l'appli (séance du 9 décembre), puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Métier",
+  "enonce": "Pourquoi la récupération compte pour un surveillant ?",
+  "choix": [
+   "Elle n'a pas de lien avec le poste",
+   "Pour avoir des pauses en plus",
+   "Elle sert seulement aux athlètes",
+   "Fatigué ou déshydraté, il voit moins bien et réagit plus lentement"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "La récupération fait partie de la vigilance.",
+  "definitions": []
+ }
+]

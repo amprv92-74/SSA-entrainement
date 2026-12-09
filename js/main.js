@@ -125,7 +125,7 @@ async function ecranSeance(g, d) {
   if (!s) return aller('groupe-' + g);
   const ici = `groupe-${g}/${d}`, bloc = (M.blocs && M.blocs[s.bloc]) || {};
   const act = id => { const l = M.lecons[id]; if (!l) return '';
-    if (l.format === 'fiche') return `<a class="lesson" href="#${l.lien || 'fiche/' + l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
+    if (l.format === 'fiche') return `<a class="lesson" href="${l.url ? esc(l.url) : '#' + (l.lien || 'fiche/' + l.fiche)}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
     if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
     const best = store.meilleur(id);
     return `<button type="button" class="lesson" data-l="${id}"><div class="grow"><h3>${l.format === '3d' ? '<span class="b3d">3D</span> ' : ''}${esc(l.titre)}</h3><p>Questionnaire · ${diff(l.difficulte || 1)}</p>
@@ -627,7 +627,7 @@ async function ecranModules() {
       const l = M.lecons[id];
       if (l.verrou) return `<div class="lesson locked"><div><h3>${esc(l.titre)}</h3><p>Se débloque après la séance</p></div><span aria-label="verrouillé">🔒</span></div>`;
       if (l.format === 'outil') return `<button type="button" class="lesson" data-o="${id}"><div class="grow"><h3><span class="b3d">OUTIL</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Outil interactif')}</p></div><span class="go">›</span></button>`;
-      if (l.format === 'fiche') return `<a class="lesson" href="#${l.lien || 'fiche/' + l.fiche}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
+      if (l.format === 'fiche') return `<a class="lesson" href="${l.url ? esc(l.url) : '#' + (l.lien || 'fiche/' + l.fiche)}"><div class="grow"><h3><span class="b3d">FICHE</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Fiche de préparation')}</p></div><span class="go">›</span></a>`;
       if (l.format === 'cours') return `<a class="lesson" href="#anatomie/${l.cours}"><div class="grow"><h3><span class="b3d">ATLAS 3D</span> ${esc(l.titre)}</h3><p>${esc(l.desc || 'Cours et missions dans l\'atlas')}</p></div><span class="go">›</span></a>`;
       const best = store.meilleur(id), n = nbQ(id);
       const info = `${l.format === '3d' ? 'Scène 3D' : n + ' questions'}${l.desc && l.format !== '3d' ? ' · ' + esc(l.desc) : ''}`;

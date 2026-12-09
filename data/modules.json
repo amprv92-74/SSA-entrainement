@@ -1,5 +1,5 @@
 {
-  "version": "1.7.7",
+  "version": "1.7.9",
   "themes": [
     {
       "id": "surveillance",
@@ -26,6 +26,7 @@
         "bc2-qui-suis-je",
         "bc6-positionnement",
         "bc2-la-saison",
+        "jeu-la-saison",
         "bc2-sauna-hammam",
         "bc6-litteratie",
         "bc6-histoire"
@@ -56,6 +57,8 @@
         "fiche-circuit",
         "fiche-atelier-vierge",
         "mon-circuit",
+        "support-echauffement",
+        "bc6-echauffement-intensite",
         "bc6-revision",
         "bc6-carburant",
         "outil-carburant",
@@ -359,6 +362,25 @@
       "desc": "Où le SSA te permet de travailler, les dossiers en règle, les échéances",
       "difficulte": 1,
       "nb": 20
+    },
+    "jeu-la-saison": {
+      "titre": "Les cartes du jeu « La Saison »",
+      "format": "fiche",
+      "url": "jeux/la-saison.html",
+      "desc": "Les 10 situations et les 8 personnages, avec la correction (touche C ou bouton Correction)"
+    },
+    "bc6-echauffement-intensite": {
+      "titre": "Échauffement, intensité, récupération",
+      "fichier": "bc6-echauffement-intensite",
+      "desc": "RAMP, fréquence cardiaque, Borg, zones d'effort, retour au calme, sommeil, hydratation",
+      "difficulte": 1,
+      "nb": 20
+    },
+    "support-echauffement": {
+      "titre": "Le support : échauffement, intensité, récupération",
+      "format": "fiche",
+      "url": "jeux/echauffement-intensite.html",
+      "desc": "Les diapositives du cours et le calculateur de zones cardiaques"
     }
   },
   "examen": {
@@ -645,16 +667,25 @@
         {
           "date": "2026-12-09",
           "bloc": "BC2",
-          "titre": "La Saison : puis-je travailler ici ?",
+          "titre": "La Saison, puis échauffement, intensité et récupération",
           "etat": "fait",
           "lecons": [
-            "bc2-la-saison"
+            "bc2-la-saison",
+            "support-echauffement",
+            "bc6-echauffement-intensite",
+            "mon-circuit"
           ],
           "vu": [
             "Où le SSA te permet de travailler, et où il ne suffit pas",
             "Surveiller oui, enseigner non",
             "Les unités en plus : eaux intérieures, littoral, bateau",
-            "Mon dossier est-il en règle ? Les trois échéances"
+            "Mon dossier est-il en règle ? Les trois échéances",
+            "Construire et justifier un échauffement (méthode RAMP)",
+            "Mesurer l'intensité : FC, échelle de Borg, zones d'effort",
+            "Récupérer : retour au calme, sommeil, hydratation"
+          ],
+          "plus": [
+            "jeu-la-saison"
           ]
         }
       ]

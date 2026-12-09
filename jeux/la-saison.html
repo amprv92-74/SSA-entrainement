@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Saison · cartes manches 1 et 2</title>
+<style>
+:root{--navy:#1F3864;--gold:#C9A84C;--bg:#0f1d36;--v:#2e9e5b;--o:#e08a1e;--r:#c8372d}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Calibri,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:#1b1b1b;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+header h1{font-family:Cambria,Georgia,serif;font-size:18px;margin:0;font-weight:700}
+header .sp{flex:1}
+button{font:inherit;border:1px solid var(--gold);background:transparent;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
+button.on{background:var(--gold);color:var(--navy);font-weight:700}
+main{flex:1;display:flex;gap:22px;padding:22px;min-height:0}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
+.card{width:min(100%,820px);aspect-ratio:3/2;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;border:6px solid var(--gold)}
+.card .top{background:var(--navy);color:var(--gold);padding:14px 26px;font-family:Cambria,Georgia,serif;letter-spacing:.08em;font-weight:700;display:flex;justify-content:space-between;font-size:clamp(14px,1.6vw,20px)}
+.card .body{flex:1;padding:22px 34px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.card h2{font-family:Cambria,Georgia,serif;color:var(--navy);margin:0;font-size:clamp(26px,3.4vw,44px)}
+.card p,.card li{font-size:clamp(17px,1.9vw,26px);line-height:1.35;margin:0}
+.card ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.card .ssa{color:#555;font-style:italic}
+.card .q{color:var(--navy);font-weight:700}
+.card .foot{padding:10px 26px;background:#f4efe1;font-size:clamp(13px,1.3vw,17px);color:var(--navy)}
+aside{width:380px;flex:none;background:#fff;border-radius:14px;padding:18px 20px;overflow:auto;border-left:6px solid var(--gold)}
+aside.hide{display:none}
+aside h3{margin:0 0 10px;font-family:Cambria,Georgia,serif;color:var(--navy)}
+.tok{display:inline-block;padding:6px 12px;border-radius:20px;color:#fff;font-weight:700;margin-bottom:12px}
+.tok.v{background:var(--v)}.tok.o{background:var(--o)}.tok.r{background:var(--r)}
+aside p{font-size:17px;line-height:1.45;margin:0 0 10px}
+.cover{text-align:center;color:#fff;max-width:860px}
+.cover h2{font-family:Cambria,Georgia,serif;color:var(--gold);font-size:clamp(34px,5vw,64px);margin:.2em 0}
+.cover p{font-size:clamp(18px,2vw,26px);line-height:1.5}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.legend span{padding:10px 16px;border-radius:10px;color:#fff;font-weight:700;font-size:clamp(15px,1.6vw,21px)}
+nav{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px;color:#cfd6e4}
+@media(max-width:800px){html,body{height:auto}nav{position:sticky;bottom:0;background:var(--bg)}main{flex-direction:column;padding:12px}aside{width:auto}.card{aspect-ratio:auto;min-height:60vh}header h1{font-size:15px}header{flex-wrap:wrap}}
+@media print{header,nav{display:none}}
+</style></head><body>
+<header><h1>« La Saison » · SSA · BC2 module 2.1</h1><a href="../index.html" style="color:var(--gold);text-decoration:none">‹ Appli</a><span class="sp"></span>
+<button id="b1">Manche 1</button><button id="b2">Manche 2</button>
+<button id="bc" title="Touche C">🔒 Correction</button></header>
+<main><div class="stage" id="stage"></div><aside id="cor" class="hide"></aside></main>
+<div id="lock" style="display:none;position:fixed;inset:0;background:rgba(10,20,40,.85);align-items:center;justify-content:center;z-index:9;padding:16px"><form id="lockf" style="background:#fff;border-radius:14px;padding:22px;max-width:360px;width:100%;border-top:6px solid var(--gold)"><h3 style="margin:0 0 8px;font-family:Cambria,Georgia,serif;color:var(--navy)">Correction verrouillée</h3><p style="margin:0 0 12px">Elle sera ouverte à la fin du jeu. Code formateur :</p><input id="lockin" autocomplete="off" style="font:inherit;font-size:16px;width:100%;padding:10px;border:1px solid #bbb;border-radius:8px"><p id="lockmsg" style="color:#c8372d;font-size:14px;min-height:1.2em;margin:8px 0"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="lockx" style="color:var(--navy)">Fermer</button><button type="submit" style="background:var(--navy)">Ouvrir</button></div></form></div>
+<nav><button id="prev">◀ Précédente</button><span id="pos"></span><button id="next">Suivante ▶</button></nav>
+<script>
+// Données des cartes : manche 1 (situations) et manche 2 (personnages), avec corrigé formateur
+const D={"m1": [["La piscine municipale", "La piscine de votre commune recrute un surveillant pour la saison. L'entrée coûte 4,50 €.", "Pouvez-vous prendre ce poste ?", "v", "Établissement de baignade d'accès payant (art. D. 322-12). Le SSA y est admis (D. 322-13, 2°). Déclaration au préfet obligatoire avant de commencer."], ["Le lac communal", "Une commune aménage une plage sur son lac. La baignade est gratuite, surveillée en juillet et août.", "Pouvez-vous tenir ce poste de secours ?", "o", "C'est bien dans le champ du SSA (D. 322-11), mais c'est du milieu naturel : l'unité complémentaire SSA EI (eaux intérieures) est nécessaire."], ["L'école de natation", "Un club de natation cherche quelqu'un pour faire nager les 6-10 ans le mercredi après-midi. C'est rémunéré.", "Pouvez-vous accepter ?", "r", "Enseigner contre rémunération relève de l'article L. 212-1 du code du sport. Le SSA ne l'autorise pas."], ["Le camping", "Un camping trois étoiles cherche un surveillant pour sa piscine. L'accès à la piscine est compris dans le prix du séjour, sans supplément.", "Est-ce un établissement d'accès payant ? Pouvez-vous y travailler ?", "v", "Le piège. L'article D. 322-12 vise un droit d'accès « qu'il soit ou non spécifique ». C'est donc un accès payant. Le SSA convient, sur déclaration."], ["L'aquabike", "Un centre aquatique privé vous propose d'animer les séances d'aquabike, trois soirs par semaine.", "Pouvez-vous accepter ?", "r", "Animer une activité sportive contre rémunération : article L. 212-1. Hors champ du SSA."], ["La plage", "Une commune du littoral recrute pour son poste de secours de plage, juillet-août.", "Pouvez-vous postuler ?", "o", "Milieu naturel littoral : l'unité complémentaire SSA L (littoral) est nécessaire."], ["Le bateau", "Sur une base de loisirs, on vous demande de piloter le bateau de sauvetage pendant les heures de surveillance.", "Pouvez-vous le faire ?", "o", "Il faut l'unité « pilotage des embarcations de sauvetage » (PES), une unité distincte."], ["L'hôtel", "Un hôtel recrute un surveillant pour sa piscine, de 14 h à 19 h. L'accès est réservé aux clients de l'hôtel.", "Pouvez-vous prendre ce poste ?", "v", "Même raisonnement que le camping : droit d'accès non spécifique, donc accès payant. SSA + déclaration au préfet."], ["Devenir formateur", "Un organisme vous propose de devenir formateur SSA l'an prochain. Vous aurez 17 ans et votre SSA sera à jour.", "Est-ce possible ?", "r", "La formation initiale de formateur au sauvetage aquatique est ouverte aux personnes majeures détenant le SSA à jour de formation continue."], ["Le remplacement", "Une piscine municipale veut vous embaucher trois semaines, le maître-nageur étant absent. Le directeur dit qu'il va « demander une dérogation au préfet ».", "Que répondez-vous ?", "v", "Double piège. La dérogation n'existe plus (art. D. 322-14 abrogé en 2023), mais vous n'en avez pas besoin : avec le SSA et la déclaration, vous pouvez surveiller cet établissement toute l'année."]], "m2": [["Karim", ["BNSSA obtenu en 2019.", "PSE1 à jour de formation continue.", "Pas de PSE2.", "Il vise un poste en piscine pour l'été 2027."], "Il lui manque les deux conditions de l'équivalence : le PSE2 (Premiers secours en équipe de niveau 2) et la formation continue d'adaptation (FCA). Le PSE2 d'abord, la FCA avant le 1er octobre 2029."], ["Sofia", ["BNSSA obtenu en 2024.", "PSE2 à jour de formation continue.", "Deux étés déjà travaillés en piscine.", "Elle vise le même poste à l'été 2027."], "Oui, elle peut travailler à l'été 2027 : son BNSSA vaut le SSA. Mais elle doit suivre la formation continue d'adaptation avant le 1er octobre 2029."], ["Mehdi", ["16 ans.", "Veut entrer en formation SSA en janvier 2027.", "Il nage bien et a commencé son PSE2."], "L'entrée en formation n'est pas fermée par l'âge dans le texte, mais le certificat n'est délivré qu'à 17 ans au moins. À vérifier avec l'organisme (public visé par son habilitation)."], ["Laura", ["En cours de BPJEPS natation et activités aquatiques.", "A validé le bloc 4.", "PSE2 à jour de formation continue.", "Doit-elle repasser une formation pour surveiller ?"], "Non : elle bénéficie de l'équivalence, à condition de justifier de son apprentissage en cours pour la totalité du programme du BPJEPS (Brevet professionnel de la jeunesse, de l'éducation populaire et du sport)."], ["Yanis", ["SSA obtenu en novembre 2026.", "N'a pas fait sa formation continue PSE2 cette année.", "On lui propose un poste en juillet 2027."], "Il n'est pas employable. Le texte conditionne l'employabilité à la formation continue annuelle d'équipier secouriste, comme pour les maîtres-nageurs."], ["Fatou", ["BNSSA obtenu en 2015.", "PSE2 à jour.", "Formation continue d'adaptation suivie en 2027.", "Elle décroche un poste en piscine payante."], "En règle côté qualification. Il lui reste la déclaration au préfet du lieu de son activité principale, à faire avant de prendre le poste."], ["L'association", ["L'association qui vous a formé est agréée depuis 1991.", "Au 1er avril 2027, elle n'a déposé aucune demande de nouvelle habilitation."], "Son agrément est caduc. Le texte laisse six mois à compter du 1er octobre 2026 pour demander une nouvelle habilitation (date du 1er avril 2027 calculée à partir de ce délai)."], ["Nadia", ["SSA à jour de formation continue.", "17 ans.", "Veut s'inscrire à la formation de formateur au sauvetage aquatique."], "Non. La formation initiale de formateur au sauvetage aquatique est ouverte aux personnes majeures."]]};
+const TOK={v:["🟢 VERT","Oui, avec le SSA seul"],o:["🟠 ORANGE","Oui, mais il faut autre chose"],r:["🔴 ROUGE","Non"]};
+// Construction de la liste des diapositives : couverture + cartes pour chaque manche
+const S=[];
+S.push({k:"cover",m:1});D.m1.forEach((c,i)=>S.push({k:"m1",i,c}));
+S.push({k:"cover",m:2});D.m2.forEach((c,i)=>S.push({k:"m2",i,c}));
+let n=0,showC=false;const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[x]))}
+function render(){
+ const s=S[n],st=$("stage"),co=$("cor");
+ $("b1").classList.toggle("on",(s.m||(s.k==="m1"?1:2))===1);$("b2").classList.toggle("on",(s.m||(s.k==="m1"?1:2))===2);
+ $("bc").classList.toggle("on",showC);$("pos").textContent=(n+1)+" / "+S.length;
+ if(s.k==="cover"&&s.m===1){st.innerHTML=`<div class="cover"><p>Manche 1</p><h2>« Puis-je travailler ici ? »</h2><p>10 situations. Pour chacune, votre équipe tranche puis justifie.<br>Réponse dans le chat au signal, toutes les équipes en même temps.</p><div class="legend"><span style="background:var(--v)">🟢 Oui, avec le SSA seul</span><span style="background:var(--o)">🟠 Oui, mais il faut autre chose</span><span style="background:var(--r)">🔴 Non</span></div><p style="font-size:18px;margin-top:18px">1 point pour la bonne couleur · +2 si vous donnez la raison exacte</p></div>`;co.innerHTML="<h3>Règle</h3><p>30 s de concertation par carte, réponse simultanée dans le chat, correction en 30 s. Si deux équipes divergent, les faire argumenter avant de trancher.</p><p><b>À installer :</b> surveiller oui, enseigner non ; le milieu naturel demande une unité en plus ; la déclaration au préfet n'est pas facultative.</p>";}
+ else if(s.k==="cover"){st.innerHTML=`<div class="cover"><p>Manche 2</p><h2>« Mon dossier est-il en règle ? »</h2><p>8 personnages. Trois questions pour chacun :<br><b>Peut-il travailler à l'été 2027 ?</b> · <b>Que lui manque-t-il ?</b> · <b>Avant quelle date ?</b></p><div class="legend"><span style="background:var(--navy);border:2px solid var(--gold)">1er oct. 2026 · le SSA remplace le BNSSA</span><span style="background:var(--navy);border:2px solid var(--gold)">1er avr. 2027 · fin du délai d'habilitation des organismes</span><span style="background:var(--navy);border:2px solid var(--gold)">1er oct. 2029 · fin du délai de formation d'adaptation</span></div></div>`;co.innerHTML="<h3>Règle</h3><p>Une équipe répond à voix haute. Les autres peuvent contester : si la contestation est juste, elles prennent le point.</p><p><b>Phrase à faire sortir :</b> avoir le diplôme ne suffit pas. Il faut l'avoir, le maintenir à jour, et l'avoir déclaré. Trois choses, trois dates.</p>";}
+ else if(s.k==="m1"){const [t,txt,q,tk,why]=s.c;
+  st.innerHTML=`<div class="card"><div class="top"><span>SITUATION ${s.i+1}</span><span>Manche 1</span></div><div class="body"><h2>${esc(t)}</h2><p>${esc(txt)}</p><p class="ssa">Vous avez le SSA, à jour.</p><p class="q">${esc(q)}</p></div><div class="foot">🟢 Oui, avec le SSA seul · 🟠 Oui, mais il faut autre chose · 🔴 Non</div></div>`;
+  co.innerHTML=`<h3>Correction · Situation ${s.i+1}</h3><span class="tok ${tk}">${TOK[tk][0]} · ${TOK[tk][1]}</span><p>${esc(why)}</p>`;}
+ else{const [t,lines,ans]=s.c;
+  st.innerHTML=`<div class="card"><div class="top"><span>PERSONNAGE ${s.i+1}</span><span>Manche 2</span></div><div class="body"><h2>${esc(t)}</h2><ul>${lines.map(l=>"<li>"+esc(l)+"</li>").join("")}</ul></div><div class="foot">Peut-il travailler à l'été 2027 ? · Que lui manque-t-il ? · Avant quelle date ?</div></div>`;
+  co.innerHTML=`<h3>Correction · Personnage ${s.i+1}</h3><p>${esc(ans)}</p>`;}
+ co.classList.toggle("hide",!showC);
+}
+function go(d){n=Math.max(0,Math.min(S.length-1,n+d));render()}
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+const CODE="SAISON75";let ok=false;try{ok=localStorage.getItem("ssa-saison-ok")==="1"}catch(e){}
+function toggleC(){if(!ok){const f=$("lock");f.style.display="flex";$("lockin").value="";$("lockin").focus();return}showC=!showC;render()}
+$("bc").onclick=toggleC;
+$("lockf").onsubmit=e=>{e.preventDefault();if($("lockin").value.trim().toUpperCase()===CODE){ok=true;try{localStorage.setItem("ssa-saison-ok","1")}catch(e){}$("lock").style.display="none";showC=true;render()}else{$("lockmsg").textContent="Code incorrect. La correction sera ouverte par ton formateur à la fin du jeu."}};
+$("lockx").onclick=()=>{$("lock").style.display="none"};
+$("b1").onclick=()=>{n=0;render()};$("b2").onclick=()=>{n=D.m1.length+1;render()};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" ")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key.toLowerCase()==="c"&&e.target.tagName!=="INPUT"){toggleC()}});
+render();
+</script></body></html>
