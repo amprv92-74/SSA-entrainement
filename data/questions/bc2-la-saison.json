@@ -1,0 +1,565 @@
+[
+ {
+  "id": "BC2-SAISON-001",
+  "lecon": "bc2-la-saison",
+  "notion": "Accès payant",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Accès payant",
+  "enonce": "La piscine municipale (entrée 4,50 €) recrute un surveillant. Avec ton SSA à jour, tu peux :",
+  "choix": [
+   "Prendre le poste, après ta déclaration au préfet",
+   "Prendre le poste seulement avec un maître-nageur à côté",
+   "Refuser : il faut le BPJEPS",
+   "Prendre le poste sans aucune démarche"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Baignade d'accès payant : le SSA y est admis (D. 322-13). La déclaration au préfet est obligatoire avant de commencer.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ],
+   [
+    "D. 322-13",
+    "Article du code du sport qui liste les diplômes permettant de surveiller une baignade d'accès payant ; le SSA y figure, sous réserve d'une déclaration au préfet."
+   ],
+   [
+    "Accès payant",
+    "Baignade où l'on paie un droit d'entrée, qu'il soit spécifique (ticket de piscine) ou non (compris dans le prix d'un séjour d'hôtel ou de camping)."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-002",
+  "lecon": "bc2-la-saison",
+  "notion": "Milieu naturel",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Milieu naturel",
+  "enonce": "Un lac communal, baignade gratuite surveillée l'été. Avec le SSA seul :",
+  "choix": [
+   "C'est interdit au SSA",
+   "Tu peux y aller sans rien d'autre",
+   "Il faut d'abord le BPJEPS",
+   "Il te faut l'unité complémentaire SSA EI"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "C'est dans le champ du SSA, mais c'est du milieu naturel : il faut l'unité « eaux intérieures ».",
+  "definitions": [
+   [
+    "SSA EI",
+    "Unité complémentaire « eaux intérieures » du SSA : nécessaire pour surveiller un lac, un étang ou une rivière aménagés."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-003",
+  "lecon": "bc2-la-saison",
+  "notion": "Enseigner",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Enseigner",
+  "enonce": "Un club te propose de faire nager les 6-10 ans le mercredi, contre rémunération. Avec le SSA :",
+  "choix": [
+   "Oui, c'est ton métier",
+   "Non : enseigner contre rémunération demande un diplôme d'éducateur",
+   "Oui, si tu as le PSE2",
+   "Oui, si le club est une association"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Surveiller oui, enseigner non. L'enseignement rémunéré relève de l'article L. 212-1.",
+  "definitions": [
+   [
+    "L. 212-1",
+    "Article du code du sport qui réserve l'enseignement et l'animation d'une activité sportive contre rémunération aux titulaires d'un diplôme d'éducateur sportif."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-004",
+  "lecon": "bc2-la-saison",
+  "notion": "Accès payant",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Accès payant",
+  "enonce": "Un camping trois étoiles : la piscine est comprise dans le prix du séjour. Juridiquement, c'est :",
+  "choix": [
+   "Une baignade gratuite",
+   "Une baignade privée hors champ",
+   "Une baignade d'accès payant",
+   "Une baignade naturelle"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le piège : le droit d'accès n'a pas besoin d'être spécifique. Compris dans le séjour, il reste payant. Le SSA convient, sur déclaration.",
+  "definitions": [
+   [
+    "Accès payant",
+    "Baignade où l'on paie un droit d'entrée, qu'il soit spécifique (ticket de piscine) ou non (compris dans le prix d'un séjour d'hôtel ou de camping)."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-005",
+  "lecon": "bc2-la-saison",
+  "notion": "Enseigner",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Enseigner",
+  "enonce": "Un centre privé te propose d'animer l'aquabike trois soirs par semaine. Avec le SSA seul :",
+  "choix": [
+   "Non, c'est de l'animation rémunérée",
+   "Oui, c'est de la surveillance active",
+   "Oui, si tu es aussi dans l'eau",
+   "Oui, pendant la saison seulement"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Animer une activité sportive contre rémunération : article L. 212-1, hors champ du SSA.",
+  "definitions": [
+   [
+    "L. 212-1",
+    "Article du code du sport qui réserve l'enseignement et l'animation d'une activité sportive contre rémunération aux titulaires d'un diplôme d'éducateur sportif."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-006",
+  "lecon": "bc2-la-saison",
+  "notion": "Milieu naturel",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Milieu naturel",
+  "enonce": "Poste de secours sur une plage du littoral. Il te faut en plus :",
+  "choix": [
+   "Le PSE1",
+   "Le BPJEPS",
+   "Rien de plus",
+   "L'unité complémentaire SSA L"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Milieu naturel littoral : unité complémentaire « littoral ».",
+  "definitions": [
+   [
+    "SSA L",
+    "Unité complémentaire « littoral » du SSA : nécessaire pour surveiller une plage en bord de mer."
+   ],
+   [
+    "PSE1",
+    "Premiers secours en équipe de niveau 1 : premier niveau d'équipier secouriste."
+   ],
+   [
+    "BPJEPS",
+    "Brevet professionnel de la jeunesse, de l'éducation populaire et du sport : diplôme d'éducateur sportif (ici, mention activités aquatiques et de la natation)."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-007",
+  "lecon": "bc2-la-saison",
+  "notion": "Les unités",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les unités",
+  "enonce": "On te demande de piloter le bateau de sauvetage. Que faut-il ?",
+  "choix": [
+   "Le permis voiture suffit",
+   "L'unité PES, distincte des autres",
+   "Le SSA EI",
+   "Rien, le SSA couvre tout"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Le pilotage des embarcations de sauvetage est une unité à part.",
+  "definitions": [
+   [
+    "PES",
+    "Pilotage des embarcations de sauvetage : unité distincte qui autorise à piloter le bateau de sauvetage."
+   ],
+   [
+    "SSA EI",
+    "Unité complémentaire « eaux intérieures » du SSA : nécessaire pour surveiller un lac, un étang ou une rivière aménagés."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-008",
+  "lecon": "bc2-la-saison",
+  "notion": "Accès payant",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Accès payant",
+  "enonce": "Un hôtel : piscine réservée aux clients, surveillance 14 h-19 h. Avec le SSA :",
+  "choix": [
+   "Impossible : c'est privé",
+   "Possible seulement avec un MNS",
+   "C'est un accès payant : SSA + déclaration au préfet",
+   "Il faut une dérogation préfectorale"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Même raisonnement que le camping : accès compris dans le prix de la chambre, donc payant.",
+  "definitions": [
+   [
+    "Accès payant",
+    "Baignade où l'on paie un droit d'entrée, qu'il soit spécifique (ticket de piscine) ou non (compris dans le prix d'un séjour d'hôtel ou de camping)."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-009",
+  "lecon": "bc2-la-saison",
+  "notion": "Formateur",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Formateur",
+  "enonce": "Tu auras 17 ans et ton SSA à jour. Peux-tu devenir formateur SSA ?",
+  "choix": [
+   "Oui, dès l'obtention du SSA",
+   "Oui, avec le PSE2",
+   "Oui, si l'organisme t'emploie",
+   "Non : il faut être majeur"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "La formation de formateur au sauvetage aquatique est ouverte aux personnes majeures, SSA à jour.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : formation d'équipier secouriste, avec une formation continue annuelle obligatoire."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-010",
+  "lecon": "bc2-la-saison",
+  "notion": "La dérogation",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "La dérogation",
+  "enonce": "Un directeur veut t'embaucher « par dérogation préfectorale ». Tu réponds :",
+  "choix": [
+   "La dérogation n'existe plus, et tu n'en as pas besoin avec le SSA",
+   "Il faut attendre la dérogation",
+   "C'est la seule façon de travailler",
+   "Seul le maître-nageur peut la demander"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Double piège : la dérogation (ancien D. 322-14) est abrogée depuis 2023. Avec le SSA et ta déclaration, tu peux surveiller toute l'année.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-011",
+  "lecon": "bc2-la-saison",
+  "notion": "Équivalence",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Équivalence",
+  "enonce": "Pour que ton BNSSA vaille le SSA, il faut :",
+  "choix": [
+   "Rien, c'est automatique",
+   "Le PSE2 et la formation continue d'adaptation",
+   "Repasser l'examen SSA",
+   "Le PSE1 seulement"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Deux conditions : le PSE2 à jour et la FCA.",
+  "definitions": [
+   [
+    "BNSSA",
+    "Brevet national de sécurité et de sauvetage aquatique : ancien diplôme de surveillance, remplacé par le SSA au 1er octobre 2026."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : formation d'équipier secouriste, avec une formation continue annuelle obligatoire."
+   ],
+   [
+    "FCA",
+    "Formation continue d'adaptation : formation que les titulaires du BNSSA doivent suivre pour que leur diplôme vaille le SSA durablement."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-012",
+  "lecon": "bc2-la-saison",
+  "notion": "Les échéances",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les échéances",
+  "enonce": "Avant quelle date la formation continue d'adaptation doit-elle être faite ?",
+  "choix": [
+   "1er octobre 2026",
+   "1er avril 2027",
+   "1er octobre 2029",
+   "31 décembre 2027"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Le texte laisse trois ans à partir du 1er octobre 2026.",
+  "definitions": [
+   [
+    "FCA",
+    "Formation continue d'adaptation : formation que les titulaires du BNSSA doivent suivre pour que leur diplôme vaille le SSA durablement."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-013",
+  "lecon": "bc2-la-saison",
+  "notion": "Les échéances",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les échéances",
+  "enonce": "Le 1er octobre 2026, c'est :",
+  "choix": [
+   "La fin des agréments",
+   "La date où le SSA remplace le BNSSA",
+   "La date limite de la FCA",
+   "La création du PSE2"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Date de bascule du BNSSA vers le SSA.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ],
+   [
+    "BNSSA",
+    "Brevet national de sécurité et de sauvetage aquatique : ancien diplôme de surveillance, remplacé par le SSA au 1er octobre 2026."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-014",
+  "lecon": "bc2-la-saison",
+  "notion": "Les échéances",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Les échéances",
+  "enonce": "Un organisme agréé depuis 1991 n'a rien demandé au 1er avril 2027. Son agrément :",
+  "choix": [
+   "Reste valable à vie",
+   "Est prolongé d'un an",
+   "Est caduc",
+   "Devient automatiquement une habilitation"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "Six mois à compter du 1er octobre 2026 pour demander une nouvelle habilitation, sinon l'agrément tombe.",
+  "definitions": []
+ },
+ {
+  "id": "BC2-SAISON-015",
+  "lecon": "bc2-la-saison",
+  "notion": "Dossier",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Dossier",
+  "enonce": "Karim : BNSSA 2019, PSE1 à jour, pas de PSE2. Pour l'été 2027, il lui manque :",
+  "choix": [
+   "Le PSE2, puis la FCA avant le 1er octobre 2029",
+   "Rien du tout",
+   "Seulement la déclaration au préfet",
+   "Le BPJEPS"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Les deux conditions de l'équivalence manquent : le PSE2 d'abord, la FCA ensuite.",
+  "definitions": [
+   [
+    "PSE1",
+    "Premiers secours en équipe de niveau 1 : premier niveau d'équipier secouriste."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : formation d'équipier secouriste, avec une formation continue annuelle obligatoire."
+   ],
+   [
+    "FCA",
+    "Formation continue d'adaptation : formation que les titulaires du BNSSA doivent suivre pour que leur diplôme vaille le SSA durablement."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-016",
+  "lecon": "bc2-la-saison",
+  "notion": "Dossier",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Dossier",
+  "enonce": "Sofia : BNSSA 2024, PSE2 à jour. Peut-elle travailler à l'été 2027 ?",
+  "choix": [
+   "Non, son BNSSA n'est plus valable",
+   "Seulement en milieu naturel",
+   "Non, elle doit repasser le SSA",
+   "Oui, mais elle devra faire la FCA avant le 1er octobre 2029"
+  ],
+  "reponse": [
+   3
+  ],
+  "explication": "Son BNSSA vaut le SSA ; la FCA reste à faire avant l'échéance.",
+  "definitions": [
+   [
+    "BNSSA",
+    "Brevet national de sécurité et de sauvetage aquatique : ancien diplôme de surveillance, remplacé par le SSA au 1er octobre 2026."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : formation d'équipier secouriste, avec une formation continue annuelle obligatoire."
+   ],
+   [
+    "FCA",
+    "Formation continue d'adaptation : formation que les titulaires du BNSSA doivent suivre pour que leur diplôme vaille le SSA durablement."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-017",
+  "lecon": "bc2-la-saison",
+  "notion": "Dossier",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Dossier",
+  "enonce": "Yanis a le SSA depuis novembre 2026 mais n'a pas fait sa formation continue PSE2 cette année. Il est :",
+  "choix": [
+   "Employable sans problème",
+   "Employable seulement l'été",
+   "Non employable",
+   "Employable avec un maître-nageur"
+  ],
+  "reponse": [
+   2
+  ],
+  "explication": "L'employabilité dépend de la formation continue annuelle d'équipier secouriste.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : formation d'équipier secouriste, avec une formation continue annuelle obligatoire."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-018",
+  "lecon": "bc2-la-saison",
+  "notion": "Dossier",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Dossier",
+  "enonce": "Fatou : BNSSA 2015, PSE2 à jour, FCA faite. Elle décroche un poste en piscine payante. Il lui reste :",
+  "choix": [
+   "Rien",
+   "La déclaration au préfet du lieu de son activité principale",
+   "Un nouveau PSE1",
+   "Une dérogation"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Qualification en règle : reste la déclaration, avant de prendre le poste.",
+  "definitions": [
+   [
+    "BNSSA",
+    "Brevet national de sécurité et de sauvetage aquatique : ancien diplôme de surveillance, remplacé par le SSA au 1er octobre 2026."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : formation d'équipier secouriste, avec une formation continue annuelle obligatoire."
+   ],
+   [
+    "FCA",
+    "Formation continue d'adaptation : formation que les titulaires du BNSSA doivent suivre pour que leur diplôme vaille le SSA durablement."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-019",
+  "lecon": "bc2-la-saison",
+  "notion": "Dossier",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Dossier",
+  "enonce": "Laura est en cours de BPJEPS activités aquatiques, bloc 4 validé, PSE2 à jour. Pour surveiller :",
+  "choix": [
+   "Elle doit passer le SSA",
+   "Elle bénéficie de l'équivalence, si elle justifie de sa formation BPJEPS en cours",
+   "Elle ne peut pas surveiller avant la fin du BPJEPS",
+   "Il lui faut une dérogation"
+  ],
+  "reponse": [
+   1
+  ],
+  "explication": "Équivalence possible, sous condition de justifier de l'apprentissage en cours pour tout le programme.",
+  "definitions": [
+   [
+    "BPJEPS",
+    "Brevet professionnel de la jeunesse, de l'éducation populaire et du sport : diplôme d'éducateur sportif (ici, mention activités aquatiques et de la natation)."
+   ],
+   [
+    "PSE2",
+    "Premiers secours en équipe de niveau 2 : formation d'équipier secouriste, avec une formation continue annuelle obligatoire."
+   ]
+  ]
+ },
+ {
+  "id": "BC2-SAISON-020",
+  "lecon": "bc2-la-saison",
+  "notion": "Synthèse",
+  "remediation": "Reprends les cartes du jeu « La Saison » (corrections) et la frise des échéances, puis refais la question.",
+  "format": "qcm",
+  "etiquette": "Synthèse",
+  "enonce": "« Avoir le diplôme ne suffit pas. » Quelles sont les trois choses à réunir ?",
+  "choix": [
+   "L'avoir, le maintenir à jour, l'avoir déclaré",
+   "L'avoir, l'encadrer, le photocopier",
+   "L'avoir, un contrat, une mutuelle",
+   "L'avoir, le BPJEPS, un MNS"
+  ],
+  "reponse": [
+   0
+  ],
+  "explication": "Trois choses différentes, trois dates différentes : diplôme, formation continue, déclaration au préfet.",
+  "definitions": [
+   [
+    "SSA",
+    "Surveillant-sauveteur aquatique : certificat de compétences de sécurité civile qui remplace le BNSSA au 1er octobre 2026."
+   ]
+  ]
+ }
+]
