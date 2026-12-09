@@ -1,5 +1,5 @@
 {
-  "version": "1.7.9",
+  "version": "1.8.0",
   "themes": [
     {
       "id": "surveillance",
@@ -59,6 +59,7 @@
         "mon-circuit",
         "support-echauffement",
         "bc6-echauffement-intensite",
+        "echauffement-profil",
         "bc6-revision",
         "bc6-carburant",
         "outil-carburant",
@@ -381,6 +382,12 @@
       "format": "fiche",
       "url": "jeux/echauffement-intensite.html",
       "desc": "Les diapositives du cours et le calculateur de zones cardiaques"
+    },
+    "echauffement-profil": {
+      "titre": "Mon échauffement adapté à un profil",
+      "format": "fiche",
+      "url": "jeux/mon-echauffement.html",
+      "desc": "Choisis un profil (âge, public, pathologie) ou le tien, construis un échauffement RAMP et envoie-le"
     }
   },
   "examen": {
@@ -673,7 +680,7 @@
             "bc2-la-saison",
             "support-echauffement",
             "bc6-echauffement-intensite",
-            "mon-circuit"
+            "echauffement-profil"
           ],
           "vu": [
             "Où le SSA te permet de travailler, et où il ne suffit pas",
@@ -682,10 +689,12 @@
             "Mon dossier est-il en règle ? Les trois échéances",
             "Construire et justifier un échauffement (méthode RAMP)",
             "Mesurer l'intensité : FC, échelle de Borg, zones d'effort",
-            "Récupérer : retour au calme, sommeil, hydratation"
+            "Récupérer : retour au calme, sommeil, hydratation",
+            "Produire un échauffement adapté à un profil : public, âge, pathologie"
           ],
           "plus": [
-            "jeu-la-saison"
+            "jeu-la-saison",
+            "mon-circuit"
           ]
         }
       ]

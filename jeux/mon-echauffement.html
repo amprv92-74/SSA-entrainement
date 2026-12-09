@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon échauffement adapté</title>
+<style>
+:root{--navy:#1F3864;--gold:#C9A84C;--bg:#F3F7FF}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);font:16px/1.5 Calibri,"Segoe UI",system-ui,sans-serif;color:#1b1b1b}
+header{background:var(--navy);color:#fff;padding:12px 16px;border-bottom:3px solid var(--gold);display:flex;gap:10px;align-items:center}
+header a{color:var(--gold);text-decoration:none}header h1{font:700 18px Cambria,Georgia,serif;margin:0}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h2{font:700 22px Cambria,Georgia,serif;color:var(--navy);margin:22px 0 8px}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.p{background:#fff;border:2px solid #d8deea;border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit}
+.p b{color:var(--navy);display:block;font-size:17px}.p small{color:#555}
+.p.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.35)}
+.box{background:#fff;border-radius:12px;padding:14px;margin:10px 0;border-left:5px solid var(--gold)}
+.box h3{margin:0 0 6px;color:var(--navy);font-size:17px}.box p.h{margin:0 0 8px;color:#555;font-size:15px}
+label{display:block;font-size:15px;margin-top:8px;color:#333}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:9px;border:1px solid #b8c0d0;border-radius:8px;background:#fff}
+textarea{min-height:64px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.hint{background:#f4efe1;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:var(--navy);color:#fff;cursor:pointer;min-height:44px}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.msg{font-weight:700;color:var(--navy);margin-top:10px}
+dialog{border:0;border-radius:14px;max-width:420px;padding:20px}
+.def{font-size:14px;color:#555}
+</style></head><body>
+<header><a href="../index.html">‹ Appli</a><h1>Mon échauffement adapté à un profil</h1></header>
+<div class="w">
+<p>Tu construis un échauffement <b>RAMP</b> de 10 à 15 minutes pour une personne précise. Choisis un profil (ou le tien), puis remplis les quatre temps. Pour chaque exercice, dis <b>ce que tu as adapté</b> à cette personne.</p>
+<p class="def"><b>RAMP</b> : Raise (élever), Activate (activer), Mobilise (mobiliser), Potentiate (potentialiser : préparer à l'intensité de la séance).</p>
+<h2>1 · Le profil</h2><div class="pr" id="pr"></div>
+<div id="moi" class="box" hidden><h3>Mon propre profil</h3><label>Âge<input id="m_age" type="number" min="14" max="90"></label><label>Type de public (ex. adulte sportif, débutant…)<input id="m_pub"></label><label>Pathologie, blessure ou contrainte (ou « aucune »)<input id="m_pat"></label></div>
+<div id="hintp" class="hint" hidden></div>
+<h2>2 · Mon échauffement</h2><div id="ramp"></div>
+<h2>3 · La sécurité</h2>
+<div class="box"><label>Le signe qui me fait arrêter ou adapter l'échauffement pour cette personne<textarea id="stop"></textarea></label><label>Durée totale (minutes)<input id="duree" type="number" min="5" max="30"></label></div>
+<p class="def">Rappel : pour une personne avec une pathologie, l'activité se fait dans le cadre de l'avis médical. Ici, tu proposes un échauffement prudent, tu ne poses pas de diagnostic.</p>
+<button class="btn" id="env">Envoyer à mon formateur</button> <button class="btn alt" id="cop">Copier mon texte</button>
+<div class="msg" id="msg"></div>
+</div>
+<dialog id="dlg"><p><b>Envoyer ton échauffement ?</b><br>Une fois envoyé, il ne sera plus modifiable.</p><button class="btn" id="ok">Envoyer</button> <button class="btn alt" id="no">Revenir</button></dialog>
+<script type="module">
+import { suivi } from '../js/core/suivi.js';
+// Profils : public, âge, pathologie, et une piste de vigilance (aide au raisonnement, pas une prescription)
+const P=[
+["Léa","9 ans","Enfant, club de natation","Aucune","Échauffement court et ludique (jeux, poursuites), consignes simples, beaucoup de variété. Pas d'étirements longs."],
+["Kevin","16 ans","Adolescent, joueur de foot","Asthme d'effort","Montée en intensité très progressive et plus longue, pauses possibles, son traitement à portée de main selon sa prescription. Surveiller essoufflement anormal, sifflement, toux."],
+["Sarah","28 ans","Adulte sportive","Ancienne entorse de la cheville","Mobilité et proprioception de la cheville (équilibre unipodal, appuis instables doux) avant tout saut ou changement de direction."],
+["Marc","45 ans","Adulte sédentaire, reprise du sport","Surpoids","Sans sauts ni impacts au départ, préserver genoux et chevilles, intensité basse (Borg 3-4) au début, test de la parole."],
+["Nadia","34 ans","Adulte active","Enceinte de 5 mois","Intensité modérée (parler doit rester facile), pas de position allongée sur le dos prolongée, pas d'impacts ni de torsions fortes, s'hydrater, éviter la chaleur."],
+["Jean","68 ans","Senior, aquagym deux fois par semaine","Arthrose du genou","Mobilisation douce et sans douleur, travail en amplitude confortable, pas d'impacts, plus long que pour un jeune. Équilibre et appuis stables."],
+["Malik","52 ans","Adulte, marche nordique","Hypertension traitée","Montée progressive, pas de blocage de la respiration (pas d'apnée en effort), éviter les efforts statiques intenses et les positions tête en bas."],
+["Lucie","22 ans","Étudiante, natation loisir","Lombalgie chronique (mal de dos)","Activer la ceinture abdominale et les fessiers, mobilité du bassin douce, pas de flexions brusques du dos ni de torsions chargées."],
+["Mon profil","","Le tien","","Remplis ton âge, ton type de public et ta pathologie ou contrainte."]];
+const T=[["R · Élever","Faire monter température, fréquence cardiaque et respiration"],["A · Activer","Réveiller les muscles qui vont travailler"],["M · Mobiliser","Donner de l'amplitude aux articulations, en mouvement"],["P · Potentialiser","Monter vers l'intensité de la séance"]];
+const K='ssa-echauffement-profil';const $=id=>document.getElementById(id);
+let st={p:null,ex:T.map(()=>({e:'',d:'',a:''})),stop:'',duree:'',m:{age:'',pub:'',pat:''},envoye:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function drawP(){$("pr").innerHTML=P.map((p,i)=>`<button class="p${st.p===i?' on':''}" data-i="${i}"><b>${esc(p[0])}${p[1]?' · '+esc(p[1]):''}</b><small>${esc(p[2])}${p[3]?'<br>'+esc(p[3]):''}</small></button>`).join('');
+ $("moi").hidden=st.p!==8;const h=$("hintp");if(st.p!==null&&st.p<8){h.hidden=false;h.innerHTML='<b>Point de vigilance :</b> '+esc(P[st.p][4])}else h.hidden=true}
+$("pr").onclick=e=>{const b=e.target.closest('.p');if(!b||st.envoye)return;st.p=+b.dataset.i;save();drawP()};
+$("ramp").innerHTML=T.map((t,i)=>`<div class="box"><h3>${t[0]}</h3><p class="h">${t[1]}</p><div class="row"><label>Exercice<input data-i="${i}" data-k="e"></label><label>Durée<input data-i="${i}" data-k="d" placeholder="ex. 3 min"></label></div><label>Ce que j'ai adapté à ce profil, et pourquoi<textarea data-i="${i}" data-k="a"></textarea></label></div>`).join('');
+document.querySelectorAll('#ramp [data-k]').forEach(el=>{el.value=st.ex[el.dataset.i][el.dataset.k]||'';el.oninput=()=>{st.ex[el.dataset.i][el.dataset.k]=el.value;save()}});
+[["stop","stop"],["duree","duree"]].forEach(([id,k])=>{$(id).value=st[k]||'';$(id).oninput=()=>{st[k]=$(id).value;save()}});
+[["m_age","age"],["m_pub","pub"],["m_pat","pat"]].forEach(([id,k])=>{$(id).value=st.m[k]||'';$(id).oninput=()=>{st.m[k]=$(id).value;save()}});
+function texte(){const p=st.p===8?['Mon profil',st.m.age+' ans',st.m.pub,st.m.pat]:P[st.p];
+ return `PROFIL : ${p[0]} · ${p[1]} · ${p[2]} · ${p[3]}\n`+T.map((t,i)=>`${t[0]} : ${st.ex[i].e} (${st.ex[i].d}) — adaptation : ${st.ex[i].a}`).join('\n')+`\nSÉCURITÉ : ${st.stop}\nDURÉE TOTALE : ${st.duree} min`}
+function lock(){document.querySelectorAll('input,textarea').forEach(x=>x.disabled=true);$("env").disabled=true;$("msg").textContent="Échauffement envoyé à ton formateur. Merci !"}
+$("env").onclick=()=>{if(st.p===null){$("msg").textContent="Choisis d'abord un profil.";return}if(st.ex.some(x=>!x.e.trim())){$("msg").textContent="Remplis au moins un exercice pour chacun des quatre temps.";return}$("dlg").showModal()};
+$("no").onclick=()=>$("dlg").close();
+$("ok").onclick=async()=>{$("dlg").close();try{const m=await (await fetch('../data/modules.json')).json();suivi.init(m.suivi,m.version)}catch(e){}suivi.noter('fiche',{lecon:'echauffement-profil',titre:texte(),mode:'échauffement adapté'});st.envoye=true;save();lock()};
+$("cop").onclick=async()=>{if(st.p===null)return;try{await navigator.clipboard.writeText(texte());$("msg").textContent="Texte copié."}catch(e){$("msg").textContent="Copie impossible sur cet appareil."}};
+drawP();if(st.envoye)lock();
+</script></body></html>
