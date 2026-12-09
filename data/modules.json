@@ -1,5 +1,5 @@
 {
-  "version": "1.7.7",
+  "version": "1.7.8",
   "themes": [
     {
       "id": "surveillance",
@@ -26,6 +26,7 @@
         "bc2-qui-suis-je",
         "bc6-positionnement",
         "bc2-la-saison",
+        "jeu-la-saison",
         "bc2-sauna-hammam",
         "bc6-litteratie",
         "bc6-histoire"
@@ -359,6 +360,12 @@
       "desc": "Où le SSA te permet de travailler, les dossiers en règle, les échéances",
       "difficulte": 1,
       "nb": 20
+    },
+    "jeu-la-saison": {
+      "titre": "Les cartes du jeu « La Saison »",
+      "format": "fiche",
+      "url": "jeux/la-saison.html",
+      "desc": "Les 10 situations et les 8 personnages, avec la correction (touche C ou bouton Correction)"
     }
   },
   "examen": {
@@ -655,6 +662,9 @@
             "Surveiller oui, enseigner non",
             "Les unités en plus : eaux intérieures, littoral, bateau",
             "Mon dossier est-il en règle ? Les trois échéances"
+          ],
+          "plus": [
+            "jeu-la-saison"
           ]
         }
       ]
