@@ -3441,5 +3441,195 @@
     "Évite les sodas et les boissons énergisantes."
    ]
   }
+ },
+ {
+  "id": "la-saison",
+  "bloc": "BC2",
+  "titre": "La Saison : puis-je travailler ici ?",
+  "syn": {
+   "r": [
+    "Un diplôme dit ce que tu as le droit de faire : avec le SSA, tu surveilles, tu n'enseignes pas. Il faut l'avoir, le maintenir à jour et l'avoir déclaré."
+   ],
+   "e": "Pour chaque poste, tu décides si le SSA suffit, s'il faut autre chose, ou si c'est non, puis tu vérifies des dossiers à l'été 2027.",
+   "p": [
+    "Baignade d'accès payant (piscine, mais aussi hôtel ou camping où l'accès est compris dans le prix) : le SSA suffit, avec une déclaration au préfet avant de commencer.",
+    "Milieu naturel : une unité en plus (SSA EI pour lac et rivière, SSA L pour le littoral). Bateau de sauvetage : unité PES.",
+    "Enseigner ou animer contre rémunération (école de natation, aquabike) : interdit avec le SSA seul (article L. 212-1 du code du sport).",
+    "Trois dates : 1er octobre 2026 (le SSA remplace le BNSSA), 1er avril 2027 (fin du délai pour les organismes), 1er octobre 2029 (fin du délai de la formation continue d'adaptation)."
+   ],
+   "t": [
+    {
+     "h": "Puis-je travailler ici ? Les 10 situations",
+     "tb": [
+      [
+       "Situation",
+       "Réponse",
+       "Pourquoi"
+      ],
+      [
+       "Piscine municipale payante",
+       "Oui, SSA seul",
+       "Accès payant, déclaration au préfet"
+      ],
+      [
+       "Lac communal",
+       "Oui, avec SSA EI",
+       "Milieu naturel intérieur"
+      ],
+      [
+       "École de natation payée",
+       "Non",
+       "Enseigner : L. 212-1"
+      ],
+      [
+       "Camping, piscine comprise",
+       "Oui, SSA seul",
+       "Accès payant même non spécifique"
+      ],
+      [
+       "Aquabike",
+       "Non",
+       "Animer contre rémunération"
+      ],
+      [
+       "Plage",
+       "Oui, avec SSA L",
+       "Littoral"
+      ],
+      [
+       "Bateau de sauvetage",
+       "Oui, avec PES",
+       "Unité distincte"
+      ],
+      [
+       "Hôtel",
+       "Oui, SSA seul",
+       "Accès payant non spécifique"
+      ],
+      [
+       "Formateur à 17 ans",
+       "Non",
+       "Il faut être majeur"
+      ],
+      [
+       "« Dérogation préfectorale »",
+       "Oui, SSA seul",
+       "La dérogation n'existe plus, inutile"
+      ]
+     ]
+    }
+   ],
+   "v": [
+    [
+     "SSA",
+     "Surveillant-sauveteur aquatique : certificat qui remplace le BNSSA au 1er octobre 2026."
+    ],
+    [
+     "BNSSA",
+     "Brevet national de sécurité et de sauvetage aquatique : l'ancien diplôme."
+    ],
+    [
+     "PSE2",
+     "Premiers secours en équipe de niveau 2, avec formation continue annuelle obligatoire."
+    ],
+    [
+     "FCA",
+     "Formation continue d'adaptation : à suivre par les titulaires du BNSSA avant le 1er octobre 2029."
+    ],
+    [
+     "SSA EI / SSA L",
+     "Unités complémentaires du SSA : eaux intérieures (lac, rivière) / littoral (mer)."
+    ],
+    [
+     "PES",
+     "Pilotage des embarcations de sauvetage."
+    ]
+   ],
+   "fe": "Tu as vu où tu peux travailler avec ton SSA. Surveiller, oui. Enseigner, non.",
+   "fp": [
+    "Piscine, hôtel, camping payants : le SSA suffit, avec une déclaration au préfet.",
+    "Lac, mer, bateau : il faut une unité en plus."
+   ]
+  }
+ },
+ {
+  "id": "echauffement-intensite",
+  "bloc": "BC6",
+  "titre": "Échauffement, intensité, récupération",
+  "syn": {
+   "r": [
+    "Un effort se prépare (échauffement RAMP), se dose (FC, Borg, test de la parole) et se termine (retour au calme, sommeil, hydratation)."
+   ],
+   "e": "Tu construis un échauffement RAMP, tu mesures ton intensité avec la FC et le Borg, tu récupères, puis tu adaptes un échauffement à une personne précise.",
+   "p": [
+    "Échauffement RAMP, 10 à 15 min : élever, activer, mobiliser, potentialiser. Du général au spécifique, du facile au difficile. Pas d'étirements statiques longs avant l'effort.",
+    "Intensité : FC max estimée = 220 − âge. Sur le circuit, on vise Borg 7 à 8 (quelques mots possibles seulement).",
+    "Après : 5 à 10 min de retour au calme, étirements doux, sommeil (7 à 9 h), boire avant d'avoir soif (urines claires)."
+   ],
+   "t": [
+    {
+     "h": "Mes zones d'effort",
+     "tb": [
+      [
+       "Zone",
+       "% FC max",
+       "Borg"
+      ],
+      [
+       "Z1 · Récupération",
+       "50 à 60 %",
+       "1-2"
+      ],
+      [
+       "Z2 · Endurance",
+       "60 à 70 %",
+       "3-4"
+      ],
+      [
+       "Z3 · Tempo",
+       "70 à 80 %",
+       "5-6"
+      ],
+      [
+       "Z4 · Seuil",
+       "80 à 90 %",
+       "7-8"
+      ],
+      [
+       "Z5 · Maximal",
+       "90 à 100 %",
+       "9-10"
+      ]
+     ]
+    }
+   ],
+   "v": [
+    [
+     "RAMP",
+     "Raise, Activate, Mobilise, Potentiate : élever, activer, mobiliser, potentialiser."
+    ],
+    [
+     "FC",
+     "Fréquence cardiaque, en battements par minute (bpm)."
+    ],
+    [
+     "FC max",
+     "Fréquence cardiaque maximale, estimée par 220 − âge."
+    ],
+    [
+     "Échelle de Borg",
+     "Effort ressenti noté de 0 (repos) à 10 (maximal)."
+    ]
+   ],
+   "fe": "Tu as appris à t'échauffer, à mesurer ton effort et à récupérer.",
+   "fp": [
+    "Échauffe-toi 10 à 15 minutes, du facile au difficile.",
+    "Sur le circuit, vise un effort de 7 ou 8 sur 10.",
+    "Après l'effort : marche, étirements doux, dors bien, bois souvent."
+   ],
+   "s": [
+    "moments"
+   ]
+  }
  }
 ]
