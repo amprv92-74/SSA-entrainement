@@ -1,5 +1,5 @@
 {
-  "version": "1.8.3",
+  "version": "1.8.4",
   "themes": [
     {
       "id": "surveillance",
@@ -722,7 +722,7 @@
       "niveau": {
         "bloc": "BC6",
         "libelle": "Législation, hygiène et prévention",
-        "faits": 5,
+        "faits": 6,
         "total": 12
       },
       "seances": [
@@ -803,6 +803,21 @@
             "fiche-atelier-vierge",
             "fiche-circuit",
             "anat-atlas-s1"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "bloc": "BC6",
+          "titre": "Le carburant du surveillant : alimentation, dépense et METs",
+          "etat": "fait",
+          "lecons": [
+            "outil-carburant",
+            "bc6-carburant"
+          ],
+          "vu": [
+            "Calculer son apport calorique : le petit-déjeuner, portion par portion",
+            "L'alimentation du sportif : glucides, lipides, protéines et le bon moment",
+            "Les METs : définition, calcul de la dépense, tableaux natation et salle"
           ]
         }
       ]
